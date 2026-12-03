@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% load static wagtailcore_tags wagtailimages_tags %}
+
+{% block title %}{{ page.title }} | Resident E-Services{% endblock %}
+
+{% block content %}
+<!-- Page Header Start -->
+{% if 'visitor' in page.slug %}
+<div class="page-header" style="background-image: url('{% static 'images/generated/feature-visitor-management.jpg' %}'); background-position: center center !important; background-size: cover !important;">
+{% elif 'payment' in page.slug %}
+<div class="page-header" style="background-image: url('{% static 'images/generated/feature-e-payments.jpg' %}'); background-position: center center !important; background-size: cover !important;">
+{% else %}
+<div class="page-header" style="background-image: url('{% static 'images/generated/feature-data-driven-insights.jpg' %}'); background-position: center center !important; background-size: cover !important;">
+{% endif %}
+<div class="container">
+<div class="row align-items-center">
+<div class="col-lg-12">
+<div class="page-header-box">
+<h1 class="text-anime-style-3 one-line-heading" data-cursor="-opaque" style="font-size: clamp(20px, 2vw, 32px) !important;">{{ page.title }}</h1>
+<nav class="wow fadeInUp">
+<ol class="breadcrumb">
+<li class="breadcrumb-item"><a href="/">home</a></li>
+<li class="breadcrumb-item"><a href="/blog/">blog</a></li>
+<li aria-current="page" class="breadcrumb-item active">{{ page.title }}</li>
+</ol>
+</nav>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Page Header End -->
+
+<!-- Blog Single Start -->
+<div class="blog-single-post" style="padding: 60px 0;">
+<div class="container">
+<div class="row">
+<div class="col-lg-10 offset-lg-1">
+<div class="post-content wow fadeInUp" style="background: #ffffff; padding: 40px; border-radius: 16px; box-shadow: 0 10px 30px rgba(11, 20, 68, 0.06); border: 1px solid #e2e8f0;">
+<div class="post-meta" style="display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 24px; padding-bottom: 18px; border-bottom: 1px solid #e2e8f0; color: #475569; font-size: 14px; font-weight: 500;">
+{% if page.date %}<span><i class="fa-solid fa-calendar-days" style="color: #3450A3; margin-right: 6px;"></i> {{ page.date|date:"F j, Y" }}</span>{% endif %}
+{% if page.author %}<span><i class="fa-solid fa-user" style="color: #3450A3; margin-right: 6px;"></i> {{ page.author }}</span>{% endif %}
+<span><i class="fa-solid fa-tag" style="color: #3450A3; margin-right: 6px;"></i> Smart Community Insights</span>
+</div>
+{% if page.intro %}
+<p class="lead" style="font-size: 18px; color: #0B1444; font-weight: 500; line-height: 1.6; margin-bottom: 24px; padding: 16px 20px; background: #f8fafc; border-left: 4px solid #3450A3; border-radius: 0 8px 8px 0;">
+{{ page.intro }}
+</p>
+{% endif %}
+<div class="post-body" style="font-size: 16px; line-height: 1.8; color: #334155;">
+{{ page.body|richtext }}
+</div>
+<div class="mt-5 pt-4" style="border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+<div>
+<strong style="color: #0B1444; display: block;">Ready to modernize your housing society?</strong>
+<span style="color: #64748b; font-size: 14px;">Explore all 12 Resident eServices modules or schedule a live demo.</span>
+</div>
+<div style="display: flex; gap: 12px;">
+<a href="/features/" class="btn-default">Explore Features</a>
+<a href="/contact/" class="btn-default btn-highlighted">Schedule Demo</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Blog Single End -->
+{% endblock %}

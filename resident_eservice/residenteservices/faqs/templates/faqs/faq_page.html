@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% load static wagtailcore_tags wagtailimages_tags %}
+
+{% block title %}FAQs | Resident E-Services{% endblock %}
+
+{% block content %}
+<!-- Page Header Start -->
+<div class="page-header parallaxie">
+<div class="container">
+<div class="row align-items-center">
+<div class="col-lg-12">
+<div class="page-header-box">
+<h1 class="text-anime-style-3" data-cursor="-opaque">Frequently Asked Questions</h1>
+<nav class="wow fadeInUp">
+<ol class="breadcrumb">
+<li class="breadcrumb-item"><a href="/">home</a></li>
+<li aria-current="page" class="breadcrumb-item active">FAQ</li>
+</ol>
+</nav>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Page Header End -->
+
+<!-- Page Faqs Start -->
+<div class="page-faqs">
+<div class="container">
+<div class="row">
+<div class="col-lg-4">
+<div class="faq-sidebar">
+<div class="faq-catagery-list wow fadeInUp">
+<ul>
+{% regroup page.faq_items.all by category as category_list %}
+{% for category in category_list %}
+<li><a href="#{{ category.list.0.category_slug }}">{{ category.grouper }}</a></li>
+{% endfor %}
+</ul>
+</div>
+<div class="sidebar-cta-box wow fadeInUp" data-wow-delay="0.2s">
+<div class="sidebar-cta-title"><h2>contact info</h2></div>
+<div class="sidebar-cta-contact">
+<div class="sidebar-cta-contact-item">
+<div class="icon-box"><img alt="" src="{% static 'images/icon-location.svg' %}"/></div>
+<div class="cta-contact-item-content"><p>{{ page.sidebar_address }}</p></div>
+</div>
+{% if page.sidebar_phone %}
+<div class="sidebar-cta-contact-item">
+<div class="icon-box"><img alt="" src="{% static 'images/icon-phone.svg' %}"/></div>
+<div class="cta-contact-item-content"><p>{{ page.sidebar_phone }}</p></div>
+</div>
+{% endif %}
+<div class="sidebar-cta-contact-item">
+<div class="icon-box"><img alt="" src="{% static 'images/icon-mail.svg' %}"/></div>
+<div class="cta-contact-item-content"><p>{{ page.sidebar_email }}</p></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-lg-8">
+<div class="page-faqs-catagery">
+{% regroup page.faq_items.all by category as category_list %}
+{% for category in category_list %}
+<div class="faq-accordion page-faq-accordion" id="{{ category.list.0.category_slug }}">
+<div class="section-title">
+<h2 class="text-anime-style-3" data-cursor="-opaque">{{ category.grouper }}</h2>
+</div>
+<div class="faq-accordion" id="accordion_{{ forloop.counter }}">
+{% for item in category.list %}
+<div class="accordion-item wow fadeInUp" {% if not forloop.first %}data-wow-delay="0.{{ forloop.counter0|add:forloop.counter0 }}s"{% endif %}>
+<h2 class="accordion-header" id="faq_heading_{{ forloop.parentloop.counter }}_{{ forloop.counter }}">
+<button aria-controls="faq_collapse_{{ forloop.parentloop.counter }}_{{ forloop.counter }}" aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}" class="accordion-button{% if not forloop.first %} collapsed{% endif %}" data-bs-target="#faq_collapse_{{ forloop.parentloop.counter }}_{{ forloop.counter }}" data-bs-toggle="collapse" type="button">
+<span>{{ forloop.counter }}.</span> {{ item.question }}
+</button>
+</h2>
+<div aria-labelledby="faq_heading_{{ forloop.parentloop.counter }}_{{ forloop.counter }}" class="accordion-collapse collapse{% if forloop.first %} show{% endif %}" data-bs-parent="#accordion_{{ forloop.parentloop.counter }}" id="faq_collapse_{{ forloop.parentloop.counter }}_{{ forloop.counter }}">
+<div class="accordion-body">
+<p>{{ item.answer }}</p>
+</div>
+</div>
+</div>
+{% endfor %}
+</div>
+</div>
+{% endfor %}
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Page Faqs End -->
+{% endblock %}

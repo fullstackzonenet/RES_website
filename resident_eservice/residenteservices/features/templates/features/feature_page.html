@@ -1,0 +1,272 @@
+{% extends "base.html" %}
+{% load static wagtailcore_tags wagtailimages_tags %}
+
+{% block title %}Features | Resident E-Services{% endblock %}
+
+{% block extra_css %}
+<style>
+/*
+ * Feature cards — built on top of the theme's native .contact-info-item
+ * structure (same aspect-ratio, overflow, hover-scale).
+ * The only addition is an absolute-positioned overlay at the bottom
+ * that shows the tagline + feature name directly on the image.
+ */
+
+/* Wrapper mirrors .contact-info-item but position:relative for overlay */
+.feature-info-item {
+    height: calc(100% - 30px);
+    margin-bottom: 30px;
+    position: relative;
+}
+
+/* Image container — identical rules to .contact-info-img */
+.feature-info-img {
+    overflow: hidden;
+    position: relative;   /* needed for the overlay child */
+}
+
+/* Image — identical rules to .contact-info-img img */
+.feature-info-img img {
+    width: 100%;
+    aspect-ratio: 1 / 0.97;   /* same square-ish ratio as contact cards */
+    object-fit: contain;       /* contain keeps illustrations fully visible */
+    background-color: #0d1325; /* dark navy fill — same colour as contact card bg */
+    transition: all 0.4s ease-in-out;
+    display: block;
+}
+
+/* Hover zoom — identical to .contact-info-item:hover img */
+.feature-info-item:hover .feature-info-img img {
+    transform: scale(1.06);
+}
+
+/* Gradient overlay — fades bottom of image to dark so text is readable */
+.feature-info-img::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(6, 11, 38, 0.92) 0%,
+        rgba(6, 11, 38, 0.50) 35%,
+        rgba(6, 11, 38, 0.08) 62%,
+        transparent 100%
+    );
+    pointer-events: none;
+}
+
+/* Text strip pinned to bottom of image */
+.feature-info-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 18px 20px 20px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+    z-index: 2;
+}
+
+.feature-info-overlay__text {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Tagline — small uppercase label */
+.feature-info-tagline {
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: rgba(255, 255, 255, 0.60);
+    margin-bottom: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Feature name */
+.feature-info-title {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.25;
+    margin: 0;
+}
+
+/* Arrow circle */
+.feature-info-arrow {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 0.75rem;
+    transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+    margin-bottom: 2px;
+}
+.feature-info-item:hover .feature-info-arrow {
+    background: var(--accent-color, #2684ff);
+    border-color: transparent;
+    transform: translateX(3px);
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Page Header Start -->
+<div class="page-header parallaxie">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-12">
+                <div class="page-header-box">
+                    <h1 class="text-anime-style-3" data-cursor="-opaque">{{ page.subtitle }}</h1>
+                    <nav class="wow fadeInUp">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="/">Home</a></li>
+                            <li aria-current="page" class="breadcrumb-item active">Features</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Page Header End -->
+
+<!-- Features Listing Start -->
+<div class="page-contact-us">
+    <div class="container">
+
+        <!-- Section heading -->
+        <div class="row section-row">
+            <div class="col-lg-8 mx-auto text-center">
+                <div class="section-title">
+                    <div class="wow fadeInUp section-subtitle text-uppercase">{{ page.subtitle }}</div>
+                    <h2 class="text-anime-style-3 one-line-heading" data-cursor="-opaque">{{ page.heading }}</h2>
+                    {% if page.description %}
+                    <p class="wow fadeInUp" data-wow-delay="0.2s">{{ page.description }}</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Feature cards — identical structure to contact-info-item cards -->
+        <div class="row">
+            {% for feature in features %}
+            <div class="col-lg-4 col-md-6">
+                <a href="{% pageurl feature %}"
+                   class="feature-info-item wow fadeInUp d-block text-decoration-none"
+                   data-wow-delay="0.{{ forloop.counter0|add:forloop.counter0 }}s"
+                   data-cursor-text="View"
+                   id="fi-{{ feature.pk }}">
+
+                    <!-- Image — same as contact-info-img -->
+                    <div class="feature-info-img">
+                        <figure class="image-anime">
+                            <img alt="{{ feature.title }}"
+                                 src="{% static 'images/generated/feature-' %}{{ feature.slug }}.jpg"
+                                 loading="lazy"
+                                 style="object-fit:cover;"/>
+                        </figure>
+
+                        <!-- Overlay: tagline + name on the image -->
+                        <div class="feature-info-overlay">
+                            <div class="feature-info-overlay__text">
+                                <span class="feature-info-tagline">{{ feature.tagline|default:"Smart Society Solution" }}</span>
+                                <h3 class="feature-info-title">{{ feature.title }}</h3>
+                            </div>
+                            <span class="feature-info-arrow">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                </a>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <p>No features published yet.</p>
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+</div>
+<!-- Features Listing End -->
+
+<!-- Call To Action Section Start -->
+<div class="cta-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 order-lg-1 order-md-2 order-2">
+                <div class="cta-box-image">
+                    <img alt="Contact Resident E-Services" src="{% static 'images/generated/features-cta.jpg' %}" style="border-radius: 16px; width: 100%; object-fit: cover;"/>
+                </div>
+            </div>
+            <div class="col-lg-6 order-lg-2 order-md-1 order-1">
+                <div class="cta-box-content">
+                    <div class="icon-box wow fadeInUp">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+                    <div class="section-title">
+                        <h2 class="text-anime-style-3 one-line-heading" data-cursor="-opaque">{{ page.cta_title }}</h2>
+                        <p class="wow fadeInUp" data-wow-delay="0.2s">{{ page.cta_description }}</p>
+                    </div>
+                    <div class="cta-btn mt-4">
+                        <a class="btn-default btn-highlighted" href="/contact/">Get Started Today</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Call To Action Section End -->
+
+<!-- Our Work Section Start -->
+<div class="our-work">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <div class="our-work-image">
+                    <div class="our-work-img-1" style="width: 100%;">
+                        <figure class="image-anime reveal"><img alt="Why Choose Resident eServices" src="{% static 'images/generated/features-why-us.jpg' %}" style="width: 100%; border-radius: 16px; object-fit: cover;"/></figure>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="our-work-content">
+                    <div class="section-title">
+                        <div class="wow fadeInUp section-subtitle">Why Choose Us</div>
+                        <h2 class="text-anime-style-3 one-line-heading" data-cursor="-opaque">Why Resident eServices is the right choice</h2>
+                        <p class="wow fadeInUp" data-wow-delay="0.2s">Partner with a company dedicated to excellence in community management, ensuring each operation is handled with precision, speed, and transparency.</p>
+                    </div>
+                    <div class="work-content-body">
+                        <div class="our-work-list wow fadeInUp" data-wow-delay="0.4s">
+                            <ul>
+                                <li>Enhanced Operational Efficiency</li>
+                                <li>Real-time Transparency &amp; Audit Trails</li>
+                                <li>Intuitive, User-Friendly Mobile &amp; Web App</li>
+                                <li>Tailored &amp; Customizable Modules</li>
+                            </ul>
+                        </div>
+                        <div class="our-work-btn wow fadeInUp" data-wow-delay="0.6s">
+                            <a class="btn-default" href="/contact/">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Our Work Section End -->
+
+{% endblock %}

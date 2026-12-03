@@ -1,0 +1,39 @@
+# Environments & Package Managers
+venv/
+env/
+.venv/
+ENV/
+bin/
+lib/
+
+# Python Artifacts & Caches
+**/__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Secrets & Local Configurations
+.env
+.env.*
+!.env.example
+
+# Database Files & Raw Backups
+*.sqlite3
+*.db
+*.dump
+*.sql
+
+# Temporary / Scratch & One-off Scripts
+scratch/
+cleanup_project.ps1
+*.log
+
+# IDE & Agent State
+.agents/
+.vscode/
+.idea/
+
+# Excluded Root Documentation (Keep AGENTS.md)
+GEMINI.md
+PROJECT_STRUCTURE.md
+README.md

@@ -1,0 +1,597 @@
+{% extends "base.html" %}
+{% load static wagtailcore_tags wagtailimages_tags %}
+
+{% block title %}About Us | Resident E-Services{% endblock %}
+
+{% block extra_css %}
+<style>
+/* ================================================================
+   ABOUT PAGE — Extra sections for old-site content, uniquely styled
+   ================================================================ */
+
+/* ---- Company Story Strip ---- */
+.company-story {
+    background: linear-gradient(135deg, #f0f4ff 0%, #eaf0ff 100%);
+    padding: 70px 0;
+    border-bottom: 1px solid #dde5f7;
+    position: relative;
+    overflow: hidden;
+}
+.company-story::before {
+    content: '';
+    position: absolute;
+    right: -120px; top: -120px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: rgba(0,82,204,0.04);
+    pointer-events: none;
+}
+.company-story-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--primary-color);
+    margin-bottom: 14px;
+}
+.company-story-eyebrow::before {
+    content: ''; width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--primary-color);
+}
+.company-story-title {
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 900;
+    color: var(--heading-color);
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+.company-story-body {
+    font-size: 1.02rem;
+    color: #5a6a8a;
+    line-height: 1.85;
+    margin-bottom: 22px;
+}
+.story-year-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--primary-color);
+    color: #fff;
+    border-radius: 50px;
+    padding: 10px 22px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    margin-top: 6px;
+}
+.story-year-badge i { font-size: 1rem; }
+
+/* ---- Key Capabilities Grid ---- */
+.capabilities-section {
+    padding: 80px 0 70px;
+}
+.capabilities-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 45px;
+}
+.cap-card {
+    background: #ffffff;
+    border: 1px solid #e8edf5;
+    border-radius: 18px;
+    padding: 30px 26px;
+    transition: all 0.35s ease;
+    position: relative;
+    overflow: hidden;
+}
+.cap-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--primary-color);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+    border-radius: 3px 3px 0 0;
+}
+.cap-card:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 10px 32px rgba(0,82,204,0.09);
+    transform: translateY(-4px);
+}
+.cap-card:hover::before { transform: scaleX(1); }
+.cap-icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    background: rgba(0,82,204,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-color);
+    font-size: 1.3rem;
+    margin-bottom: 18px;
+}
+.cap-card h4 {
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: var(--heading-color);
+    margin-bottom: 10px;
+}
+.cap-card p {
+    font-size: 0.9rem;
+    color: #64748b;
+    line-height: 1.65;
+    margin: 0;
+}
+
+/* ---- Ultimate Solution Block ---- */
+.ultimate-solution-section {
+    background: linear-gradient(135deg, #0a1232 0%, #1a2f6e 100%);
+    padding: 80px 0;
+    position: relative;
+    overflow: hidden;
+}
+.ultimate-solution-section::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 380px; height: 380px;
+    border-radius: 50%;
+    background: rgba(38,132,255,0.08);
+    pointer-events: none;
+}
+.ultimate-solution-section::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -80px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: rgba(38,132,255,0.06);
+    pointer-events: none;
+}
+.ult-eyebrow {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 14px;
+    display: block;
+}
+.ult-title {
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+.ult-body {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.72);
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+.ult-features-list {
+    list-style: none;
+    padding: 0; margin: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+.ult-features-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: rgba(255,255,255,0.85);
+    font-size: 0.93rem;
+    line-height: 1.5;
+}
+.ult-features-list li i {
+    color: #4a9eff;
+    font-size: 0.85rem;
+    margin-top: 3px;
+    flex-shrink: 0;
+}
+.ult-divider {
+    width: 1px;
+    background: rgba(255,255,255,0.12);
+    align-self: stretch;
+}
+
+/* ---- FAQ Accordion ---- */
+.about-faq-section {
+    padding: 80px 0;
+    background: #f8fafc;
+}
+.about-faq-item {
+    background: #ffffff;
+    border: 1px solid #e8edf5;
+    border-radius: 14px;
+    margin-bottom: 14px;
+    overflow: hidden;
+    transition: box-shadow 0.3s ease;
+}
+.about-faq-item:hover {
+    box-shadow: 0 6px 24px rgba(0,82,204,0.07);
+}
+.about-faq-toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    gap: 16px;
+}
+.about-faq-toggle span {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--heading-color);
+    line-height: 1.4;
+}
+.about-faq-toggle .faq-icon {
+    width: 30px; height: 30px;
+    min-width: 30px;
+    border-radius: 50%;
+    background: rgba(0,82,204,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-color);
+    font-size: 0.8rem;
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+.about-faq-item.open .about-faq-toggle .faq-icon {
+    background: var(--primary-color);
+    color: #fff;
+    transform: rotate(45deg);
+}
+.about-faq-body {
+    padding: 0 24px 22px;
+    font-size: 0.96rem;
+    color: #5a6a8a;
+    line-height: 1.8;
+    display: none;
+}
+.about-faq-item.open .about-faq-body {
+    display: block;
+}
+
+@media (max-width: 991px) {
+    .capabilities-grid { grid-template-columns: repeat(2, 1fr); }
+    .ult-features-list { grid-template-columns: 1fr; }
+    .ult-divider { display: none; }
+}
+@media (max-width: 576px) {
+    .capabilities-grid { grid-template-columns: 1fr; }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Page Header Start -->
+<div class="page-header parallaxie">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-12">
+                <div class="page-header-box">
+                    <h1 class="text-anime-style-3" data-cursor="-opaque">About Us</h1>
+                    <nav class="wow fadeInUp">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="/">Home</a></li>
+                            <li aria-current="page" class="breadcrumb-item active">About Us</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Page Header End -->
+
+<!-- About Us Section Start -->
+<div class="about-us page-about-us">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <div class="about-us-image">
+                    <div class="about-image">
+                        <figure class="image-anime reveal"><img alt="About Resident E-Services" src="{% static 'images/generated/faq-support.jpg' %}" style="border-radius: 16px; width: 100%; height: 420px; object-fit: cover;"/></figure>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="about-us-content">
+                    <div class="section-title">
+                        <div class="wow fadeInUp section-subtitle">{{ page.about_subtitle }}</div>
+                        <h2 class="text-anime-style-3 one-line-heading" data-cursor="-opaque">{{ page.about_title }}</h2>
+                        <p class="wow fadeInUp" data-wow-delay="0.2s">{{ page.about_description }}</p>
+                    </div>
+                    <div class="about-item-box">
+                        <div class="about-us-item wow fadeInUp" data-wow-delay="0.4s">
+                            <div class="icon-box">
+                                <svg width="46" height="46" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                    <path d="M24 5L8 12V23C8 33.5 14.8 41.9 24 44C33.2 41.9 40 33.5 40 23V12L24 5Z" stroke="#3450A3" stroke-width="2" stroke-linejoin="round"/>
+                                    <path d="M18 24L22 28L30 19" stroke="#3450A3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <div class="about-item-content">
+                                <h3 class="h4">{{ page.mission_title }}</h3>
+                                <p>{{ page.mission_description }}</p>
+                            </div>
+                        </div>
+                        <div class="about-us-item wow fadeInUp" data-wow-delay="0.6s">
+                            <div class="icon-box">
+                                <svg width="46" height="46" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                    <path d="M24 6C17.4 6 12 11.4 12 18C12 22.4 14.4 26.3 18 28.4V33H30V28.4C33.6 26.3 36 22.4 36 18C36 11.4 30.6 6 24 6Z" stroke="#3450A3" stroke-width="2" stroke-linejoin="round"/>
+                                    <path d="M19 37H29M21 41H27" stroke="#3450A3" stroke-width="2" stroke-linecap="round"/>
+                                    <path d="M24 14V22M20 18H28" stroke="#3450A3" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <div class="about-item-content">
+                                <h3 class="h4">{{ page.vision_title }}</h3>
+                                <p>{{ page.vision_description }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-us-btn wow fadeInUp" data-wow-delay="0.8s">
+                        <a class="btn-default" href="/contact/">Contact Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- About Us Section End -->
+
+<!-- ============================================================
+     COMPANY STORY — Old-site content, freshly presented
+     ============================================================ -->
+<div class="company-story">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <span class="company-story-eyebrow wow fadeInUp">{{ page.story_eyebrow }}</span>
+                <h2 class="company-story-title one-line-heading wow fadeInUp" data-wow-delay="0.05s">
+                    {{ page.story_title }}
+                </h2>
+                <p class="company-story-body wow fadeInUp" data-wow-delay="0.1s">
+                    {{ page.story_body_1 }}
+                </p>
+                <p class="company-story-body wow fadeInUp" data-wow-delay="0.15s">
+                    {{ page.story_body_2 }}
+                </p>
+                <span class="story-year-badge wow fadeInUp" data-wow-delay="0.2s">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    {{ page.story_established }}
+                </span>
+            </div>
+            <div class="col-lg-6">
+                <div class="about-us-image">
+                    <figure class="image-anime reveal">
+                        <img alt="Resident eServices Story" src="{% static 'images/generated/features-why-us.jpg' %}" style="border-radius: 16px; width: 100%; height: 380px; object-fit: cover;"/>
+                    </figure>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Company Story End -->
+
+<!-- ============================================================
+     KEY CAPABILITIES GRID
+     ============================================================ -->
+<div class="capabilities-section">
+    <div class="container">
+        <div class="row section-row">
+            <div class="col-lg-8 mx-auto text-center">
+                <div class="section-title">
+                    <div class="wow fadeInUp section-subtitle">{{ page.capabilities_subtitle }}</div>
+                    <h2 class="text-anime-style-3 one-line-heading" data-cursor="-opaque">{{ page.capabilities_title }}</h2>
+                    <p class="wow fadeInUp" data-wow-delay="0.2s">{{ page.capabilities_description }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="capabilities-grid">
+            {% for cap in page.capabilities.all %}
+            <div class="cap-card wow fadeInUp" data-wow-delay="0.{{ forloop.counter0 }}5s">
+                <div class="cap-icon"><i class="{{ cap.icon_class }}"></i></div>
+                <h3>{{ cap.title }}</h3>
+                <p>{{ cap.description }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+<!-- Key Capabilities End -->
+
+<!-- ============================================================
+     ULTIMATE SOLUTION BLOCK (dark section)
+     ============================================================ -->
+<div class="ultimate-solution-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <span class="ult-eyebrow wow fadeInUp">{{ page.solution_eyebrow }}</span>
+                <h2 class="ult-title one-line-heading wow fadeInUp" data-wow-delay="0.05s">
+                    {{ page.solution_title }}
+                </h2>
+                <p class="ult-body wow fadeInUp" data-wow-delay="0.1s">
+                    {{ page.solution_body }}
+                </p>
+                <a href="{{ page.solution_cta_link }}" class="btn-default btn-highlighted wow fadeInUp" data-wow-delay="0.15s">
+                    {{ page.solution_cta_text }}
+                </a>
+            </div>
+            <div class="col-lg-1 d-none d-lg-flex justify-content-center">
+                <div class="ult-divider"></div>
+            </div>
+            <div class="col-lg-5">
+                <ul class="ult-features-list wow fadeInUp" data-wow-delay="0.1s">
+                    {% for feat in page.solution_features.all %}
+                    <li><i class="fa-solid fa-circle-check"></i> {{ feat.title }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Ultimate Solution End -->
+
+<!-- Our Work Section Start -->
+<div class="our-work">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <div class="our-work-image">
+                    <div class="our-work-img-1" style="width: 100%;">
+                        <figure class="image-anime reveal"><img alt="Why Choose Resident eServices" src="{% static 'images/generated/features-tablet.jpg' %}" style="width: 100%; border-radius: 16px; object-fit: cover;"/></figure>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="our-work-content">
+                    <div class="section-title">
+                        <div class="wow fadeInUp section-subtitle">{{ page.why_subtitle }}</div>
+                        <h2 class="text-anime-style-3 one-line-heading" data-cursor="-opaque">{{ page.why_title }}</h2>
+                        <p class="wow fadeInUp" data-wow-delay="0.2s">{{ page.why_description }}</p>
+                    </div>
+                    <div class="work-content-body">
+                        <div class="our-work-list wow fadeInUp" data-wow-delay="0.4s">
+                            <ul>
+                                {% for item in page.benefit_items.all %}
+                                <li>{{ item.title }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        <div class="our-work-btn wow fadeInUp" data-wow-delay="0.6s">
+                            <a class="btn-default" href="/contact/">Learn More</a>
+                        </div>
+                    </div>
+                    <div class="work-counter-list">
+                        <div class="work-counter-item">
+                            <div class="h3"><span class="counter">{{ page.counter1_value }}</span>{{ page.counter1_suffix }}</div>
+                            <p>{{ page.counter1_label }}</p>
+                        </div>
+                        <div class="work-counter-item">
+                            <div class="h3"><span class="counter">{{ page.counter2_value }}</span>{{ page.counter2_suffix }}</div>
+                            <p>{{ page.counter2_label }}</p>
+                        </div>
+                        <div class="work-counter-item">
+                            <div class="h3"><span class="counter">{{ page.counter3_value }}</span>{{ page.counter3_suffix }}</div>
+                            <p>{{ page.counter3_label }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Our Work Section End -->
+
+<!-- ============================================================
+     FAQ / INTRODUCTION SECTION (old site accordion content)
+     ============================================================ -->
+<div class="about-faq-section">
+    <div class="container">
+        <div class="row section-row">
+            <div class="col-lg-8 mx-auto text-center">
+                <div class="section-title">
+                    <div class="wow fadeInUp section-subtitle">{{ page.faq_subtitle }}</div>
+                    <h2 class="text-anime-style-3" data-cursor="-opaque">{{ page.faq_title }}</h2>
+                    <p class="wow fadeInUp" data-wow-delay="0.2s">{{ page.faq_description }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-9 mx-auto">
+                {% for item in page.faq_items.all %}
+                <div class="about-faq-item wow fadeInUp {% if forloop.first %}open{% endif %}" data-wow-delay="0.{{ forloop.counter0 }}5s">
+                    <button class="about-faq-toggle" aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}">
+                        <span>{{ item.question }}</span>
+                        <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+                    </button>
+                    <div class="about-faq-body">
+                        {{ item.answer }}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+<!-- FAQ Section End -->
+
+<!-- Testimonials Section Start -->
+<div class="our-testimonial parallaxie">
+    <div class="container">
+        <div class="row section-row align-items-center">
+            <div class="col-lg-6">
+                <div class="section-title">
+                    <div class="wow fadeInUp section-subtitle">client testimonials</div>
+                    <h2 class="text-anime-style-3 one-line-heading" data-cursor="-opaque">What our clients say about us</h2>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="testimonial-slider">
+                    <div class="swiper">
+                        <div class="swiper-wrapper" data-cursor-text="Drag">
+                            {% for item in page.testimonial_items.all %}
+                            <div class="swiper-slide">
+                                <div class="testimonial-item">
+                                    <div class="testimonial-header">
+                                        <div class="testimonial-quote-img"><figure><img alt="" src="{% static 'images/quote-img.svg' %}"/></figure></div>
+                                        <div class="testimonial-rating">
+                                            {% for i in "12345" %}{% if forloop.counter <= item.rating %}<i class="fa-solid fa-star"></i>{% endif %}{% endfor %}
+                                        </div>
+                                    </div>
+                                    <div class="testimonial-content"><p>{{ item.content }}</p></div>
+                                    <div class="testimonial-author">
+                                        <div class="author-image"><figure class="image-anime"><img alt="" src="{% static 'images/author-' %}{{ forloop.counter }}.jpg"/></figure></div>
+                                        <div class="author-content"><h3>{{ item.author_name }}</h3></div>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        <div class="swiper-pagination"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Testimonials Section End -->
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+/* Simple FAQ accordion toggle */
+document.querySelectorAll('.about-faq-toggle').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+        var item = this.closest('.about-faq-item');
+        var isOpen = item.classList.contains('open');
+        /* Close all */
+        document.querySelectorAll('.about-faq-item').forEach(function(i) {
+            i.classList.remove('open');
+            i.querySelector('.about-faq-toggle').setAttribute('aria-expanded', 'false');
+        });
+        /* Open clicked if it was closed */
+        if (!isOpen) {
+            item.classList.add('open');
+            this.setAttribute('aria-expanded', 'true');
+        }
+    });
+});
+</script>
+{% endblock %}

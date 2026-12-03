@@ -1,0 +1,331 @@
+{% extends "base.html" %}
+{% load static wagtailcore_tags wagtailimages_tags %}
+
+{% block title %}Contact Us | Resident E-Services{% endblock %}
+
+{% block extra_css %}
+<style>
+/* ============================================================
+   CONTACT PAGE — Premium Unique Redesign
+   ============================================================ */
+
+.contact-cards-section {
+    padding: 80px 0 50px;
+    background-color: #f4f7fc;
+}
+
+.contact-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 35px 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    height: calc(100% - 30px);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    text-align: center;
+}
+
+.contact-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color) 0%, var(--accent-color) 100%);
+    z-index: -1;
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+    transform-origin: left;
+}
+
+.contact-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 82, 204, 0.1);
+}
+
+.contact-card:hover::after {
+    transform: scaleX(1);
+}
+
+.contact-icon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 20px;
+    background: rgba(0, 82, 204, 0.08);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    transition: all 0.3s ease;
+}
+
+.contact-card:hover .contact-icon {
+    background: var(--primary-color);
+    color: #ffffff;
+}
+
+.contact-card h4 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--heading-color);
+    margin-bottom: 12px;
+}
+
+.contact-card p {
+    font-size: 0.95rem;
+    color: #64748b;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.contact-card a {
+    color: var(--primary-color);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.contact-card a:hover {
+    color: var(--accent-color);
+}
+
+/* Form Section Styles */
+.contact-form-section {
+    padding: 80px 0;
+    position: relative;
+    background: #ffffff;
+}
+
+.form-wrapper {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 50px;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.06);
+    position: relative;
+    z-index: 2;
+}
+
+.form-title {
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--heading-color);
+    margin-bottom: 30px;
+}
+
+.form-control {
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 15px 20px;
+    font-size: 0.95rem;
+    background: #f8fafc;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    background: #ffffff;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(0, 82, 204, 0.1);
+}
+
+.map-wrapper {
+    border-radius: 24px;
+    overflow: hidden;
+    height: 100%;
+    min-height: 500px;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.06);
+}
+
+.map-wrapper iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.form-btn {
+    background: var(--primary-color);
+    color: #fff;
+    border: none;
+    padding: 16px 35px;
+    border-radius: 50px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    width: 100%;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.form-btn:hover {
+    background: var(--heading-color);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+@media (max-width: 991px) {
+    .map-wrapper {
+        min-height: 400px;
+        margin-top: 40px;
+    }
+    .form-wrapper {
+        padding: 40px 30px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Page Header Start -->
+<div class="page-header parallaxie">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-12">
+                <div class="page-header-box">
+                    <h1 class="text-anime-style-3" data-cursor="-opaque">Contact Us</h1>
+                    <nav class="wow fadeInUp">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="/">Home</a></li>
+                            <li aria-current="page" class="breadcrumb-item active">Contact Us</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Page Header End -->
+
+<!-- Contact Cards Section Start -->
+<div class="contact-cards-section">
+    <div class="container">
+        <div class="row section-row">
+            <div class="col-lg-8 mx-auto text-center">
+                <div class="section-title">
+                    <div class="wow fadeInUp section-subtitle text-uppercase">{{ page.section_subtitle }}</div>
+                    <h2 class="text-anime-style-3" data-cursor="-opaque">{{ page.section_title }}</h2>
+                    <p class="wow fadeInUp" data-wow-delay="0.2s">Get in touch with us across our global offices or send us a message online.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row">
+            {% for loc in page.locations.all %}
+            <div class="col-lg-3 col-md-6">
+                <div class="contact-card wow fadeInUp" data-wow-delay="0.{{ forloop.counter0|add:1 }}s">
+                    <div class="contact-icon"><i class="{{ loc.icon_class }}"></i></div>
+                    <h3>{{ loc.title }}</h3>
+                    <p>{{ loc.description|safe }}</p>
+                    {% if loc.sub_description %}
+                    <p class="mt-2 text-muted" style="font-size: 0.85rem;">{{ loc.sub_description }}</p>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+<!-- Contact Cards Section End -->
+
+<!-- Form & Map Section Start -->
+<div class="contact-form-section" id="contact-form-section">
+    <div class="container">
+        <div class="row">
+            <!-- Form Area -->
+            <div class="col-lg-6 mb-5 mb-lg-0">
+                <div class="form-wrapper wow fadeInLeft" data-wow-delay="0.2s">
+                    <h2 class="form-title">{{ page.form_title }}</h2>
+                    <p class="mb-4 text-muted">{{ page.form_subtitle }}</p>
+                    
+                    <style>
+                        .form-btn:hover, .form-btn:focus {
+                            background-color: #3450A3 !important;
+                            color: #ffffff !important;
+                            border-color: #3450A3 !important;
+                        }
+                    </style>
+                    <form action="/submit-contact/" id="contactForm" method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="form-group col-md-6 mb-4">
+                                <input name="name" class="form-control" id="name" placeholder="Full Name *" type="text" required>
+                            </div>
+                            <div class="form-group col-md-6 mb-4">
+                                <input name="email" class="form-control" id="email" placeholder="Email Address *" type="email" required>
+                            </div>
+                            <div class="form-group col-md-6 mb-4">
+                                <input name="phone" class="form-control" id="phone" placeholder="Phone Number" type="text">
+                            </div>
+                            <div class="form-group col-md-6 mb-4">
+                                <input name="subject" class="form-control" id="subject" placeholder="Subject *" type="text" required>
+                            </div>
+                            <div class="form-group col-md-12 mb-4">
+                                <textarea name="message" class="form-control" id="message" placeholder="How can we help you? *" rows="5" required></textarea>
+                            </div>
+                            <div class="form-group col-md-12 mb-4">
+                                <label for="attachment" style="font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 6px; display: block;">
+                                    <i class="fa-solid fa-paperclip me-1"></i> Attach Document (PDF or Image, optional)
+                                </label>
+                                <input name="attachment" class="form-control" id="attachment" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp" style="padding: 10px 14px;">
+                            </div>
+                            <div class="col-md-12">
+                                <button class="form-btn" id="submit" type="submit">
+                                    <i class="fa-solid fa-paper-plane me-2"></i> Send Message
+                                </button>
+                                <div id="msgSubmit" class="h5 text-center hidden mt-3"></div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Map Area -->
+            <div class="col-lg-6">
+                <div class="map-wrapper wow fadeInRight" data-wow-delay="0.4s">
+                    <iframe allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d23357.44019234654!2d-78.7378090598784!3d42.96394696686101!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89d30eb9f310c36f%3A0x6f7f027064c0d277!2sWilliamsville%2C%20NY%2014221%2C%20USA!5e0!3m2!1sen!2s!4v1712315675120!5m2!1sen!2s"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Form & Map Section End -->
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+$(document).ready(function() {
+    $('#contactForm').on('submit', function(e) {
+        e.preventDefault();
+        var form = $(this);
+        var name = $('#name').val().trim();
+        var email = $('#email').val().trim();
+        var subject = $('#subject').val().trim();
+        var message = $('#message').val().trim();
+        if (!name || !email || !subject || !message) {
+            $('#msgSubmit').removeClass('hidden text-success').addClass('text-danger').text('Please fill in all required fields.');
+            return;
+        }
+        var formData = new FormData(this);
+        $.ajax({
+            url: form.attr('action'),
+            method: 'POST',
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function(response) {
+                $('#msgSubmit').removeClass('hidden text-danger').addClass('text-success').text(response.message);
+                form[0].reset();
+            },
+            error: function(xhr) {
+                var errMsg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'An error occurred. Please try again.';
+                $('#msgSubmit').removeClass('hidden text-success').addClass('text-danger').text(errMsg);
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

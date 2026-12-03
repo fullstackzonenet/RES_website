@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% load static wagtailcore_tags wagtailimages_tags %}
+
+{% block title %}Our Blogs | Resident E-Services{% endblock %}
+
+{% block content %}
+<!-- Page Header Start -->
+<div class="page-header parallaxie">
+<div class="container">
+<div class="row align-items-center">
+<div class="col-lg-12">
+<div class="page-header-box">
+<h1 class="text-anime-style-3" data-cursor="-opaque">Our Blog</h1>
+<nav class="wow fadeInUp">
+<ol class="breadcrumb">
+<li class="breadcrumb-item"><a href="/">home</a></li>
+<li aria-current="page" class="breadcrumb-item active">Blog</li>
+</ol>
+</nav>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Page Header End -->
+
+<!-- Blog Listing Start -->
+<div class="latest-news">
+<div class="container">
+<div class="row section-row">
+<div class="col-lg-12">
+<div class="section-title">
+<h3 class="wow fadeInUp">latest news</h3>
+<h2 class="text-anime-style-3 one-line-heading" data-cursor="-opaque">{{ page.intro }}</h2>
+</div>
+</div>
+</div>
+<div class="row">
+{% for post in blog_posts %}
+<div class="col-lg-4 col-md-6">
+<div class="post-item wow fadeInUp" data-wow-delay="0.{{ forloop.counter0|add:forloop.counter0 }}s">
+<div class="post-featured-image">
+<a data-cursor-text="View" href="{% pageurl post %}">
+<figure class="image-anime">
+{% if 'visitor' in post.slug %}
+<img alt="{{ post.title }}" src="{% static 'images/generated/feature-visitor-management.jpg' %}" style="width:100%; height:240px; object-fit:cover;"/>
+{% elif 'payment' in post.slug %}
+<img alt="{{ post.title }}" src="{% static 'images/generated/feature-e-payments.jpg' %}" style="width:100%; height:240px; object-fit:cover;"/>
+{% else %}
+<img alt="{{ post.title }}" src="{% static 'images/generated/feature-data-driven-insights.jpg' %}" style="width:100%; height:240px; object-fit:cover;"/>
+{% endif %}
+</figure>
+</a>
+</div>
+<div class="post-item-body">
+<div class="post-item-content">
+<h2 style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 18px;" title="{{ post.title }}"><a href="{% pageurl post %}">{{ post.title }}</a></h2>
+<p>{{ post.intro|truncatewords:20 }}</p>
+</div>
+<div class="post-item-btn">
+<a href="{% pageurl post %}">Read more</a>
+</div>
+</div>
+</div>
+</div>
+{% empty %}
+<div class="col-lg-12 text-center">
+<p>No blog posts yet. Check back soon!</p>
+</div>
+{% endfor %}
+</div>
+</div>
+</div>
+<!-- Blog Listing End -->
+{% endblock %}

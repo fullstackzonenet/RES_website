@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+
+<html lang="zxx">
+<head>
+<!-- Meta -->
+<meta charset="utf-8"/>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1" name="viewport"/>
+<meta content="" name="description"/>
+<meta content="" name="keywords"/>
+<meta content="Awaiken" name="author"/>
+<!-- Page Title -->
+<title>Resident E-Services</title>
+<!-- Favicon Icon -->
+<link href="images/favicon.png" rel="shortcut icon" type="image/x-icon"/>
+<!-- Google Fonts Css-->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap" rel="stylesheet"/>
+<!-- Bootstrap Css -->
+<link href="css/bootstrap.min.css" media="screen" rel="stylesheet"/>
+<!-- SlickNav Css -->
+<link href="css/slicknav.min.css" rel="stylesheet"/>
+<!-- Swiper Css -->
+<link href="css/swiper-bundle.min.css" rel="stylesheet"/>
+<!-- Font Awesome Icon Css-->
+<link href="css/all.min.css" media="screen" rel="stylesheet"/>
+<!-- Animated Css -->
+<link href="css/animate.css" rel="stylesheet"/>
+<!-- Magnific Popup Core Css File -->
+<link href="css/magnific-popup.css" rel="stylesheet"/>
+<!-- Mouse Cursor Css File -->
+<link href="css/mousecursor.css" rel="stylesheet"/>
+<!-- Main Custom Css -->
+<link href="css/custom.css" media="screen" rel="stylesheet"/>
+<style>
+    /* Isolated Partner Page Styles - Won't affect other elements */
+    .partner-page-wrapper {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    
+    .partner-page-hero {
+        position: relative;
+        background: linear-gradient(135deg, #0A1628 0%, #1a2a4e 100%);
+        padding: 120px 0 100px;
+        overflow: hidden;
+    }
+    
+    .partner-page-hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        opacity: 0.4;
+    }
+    
+    .partner-page-hero .container {
+        position: relative;
+        z-index: 2;
+    }
+    
+    .partner-page-title {
+        font-size: 4rem;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 20px;
+        letter-spacing: -1px;
+        text-align: center;
+    }
+    
+    .partner-page-subtitle {
+        font-size: 1.25rem;
+        color: rgba(255, 255, 255, 0.85);
+        max-width: 700px;
+        margin: 0 auto 40px;
+        font-weight: 300;
+        text-align: center;
+    }
+    
+    .partner-page-stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 40px;
+        margin-top: 60px;
+    }
+    
+    .partner-page-stat-item {
+        text-align: center;
+        padding: 30px 20px;
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: all 0.3s ease;
+    }
+    
+    .partner-page-stat-item:hover {
+        background: rgba(255, 255, 255, 0.08);
+        transform: translateY(-5px);
+    }
+    
+    .partner-page-stat-number {
+        font-size: 3rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #00B8D9 0%, #2684FF 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 10px;
+        display: block;
+    }
+    
+    .partner-page-stat-label {
+        font-size: 0.95rem;
+        color: rgba(255, 255, 255, 0.8);
+        font-weight: 500;
+    }
+    
+    .partner-page-content {
+        padding: 100px 0;
+        background: #ffffff;
+    }
+    
+    .partner-page-section-header {
+        text-align: center;
+        max-width: 800px;
+        margin: 0 auto 80px;
+    }
+    
+    .partner-page-badge {
+        display: inline-block;
+        padding: 8px 20px;
+        background: linear-gradient(135deg, rgba(0, 82, 204, 0.1) 0%, rgba(38, 132, 255, 0.1) 100%);
+        color: #0052CC;
+        border-radius: 50px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+    }
+    
+    .partner-page-section-title {
+        font-size: 3rem;
+        font-weight: 700;
+        color: #172B4D;
+        margin-bottom: 20px;
+        letter-spacing: -1px;
+    }
+    
+    .partner-page-section-desc {
+        font-size: 1.15rem;
+        color: #5E6C84;
+        line-height: 1.8;
+    }
+    
+    .partner-page-card {
+        position: relative;
+        background: #ffffff;
+        border-radius: 24px;
+        overflow: hidden;
+        margin-bottom: 50px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        border: 1px solid #DFE1E6;
+    }
+    
+    .partner-page-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 4px;
+        height: 100%;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+    
+    .partner-page-card:nth-child(1)::before { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+    .partner-page-card:nth-child(2)::before { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+    .partner-page-card:nth-child(3)::before { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+    .partner-page-card:nth-child(4)::before { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+    .partner-page-card:nth-child(5)::before { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+    .partner-page-card:nth-child(6)::before { background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); }
+    
+    .partner-page-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+    }
+    
+    .partner-page-card:hover::before {
+        opacity: 1;
+    }
+    
+    .partner-page-card-inner {
+        display: flex;
+        align-items: center;
+        padding: 30px;
+        gap: 50px;
+    }
+    
+    .partner-page-logo-wrapper {
+        flex-shrink: 0;
+        width: 280px;
+        height: 200px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        border-radius: 20px;
+        padding: 30px;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .partner-page-logo-wrapper::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.4) 0%, transparent 70%);
+        animation: partner-page-shimmer 3s infinite;
+    }
+    
+    @keyframes partner-page-shimmer {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+    
+    .partner-page-logo-wrapper img {
+        position: relative;
+        z-index: 2;
+        max-width: 100%;
+        max-height: 140px;
+        filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.1));
+    }
+    
+    .partner-page-content-inner {
+        flex: 1;
+    }
+    
+    .partner-page-category {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 18px;
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+        color: #667eea;
+        border-radius: 50px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+    }
+    
+    .partner-page-card:nth-child(2) .partner-page-category {
+        background: linear-gradient(135deg, rgba(240, 147, 251, 0.1) 0%, rgba(245, 87, 108, 0.1) 100%);
+        color: #f5576c;
+    }
+    
+    .partner-page-card:nth-child(3) .partner-page-category {
+        background: linear-gradient(135deg, rgba(79, 172, 254, 0.1) 0%, rgba(0, 242, 254, 0.1) 100%);
+        color: #4facfe;
+    }
+    
+    .partner-page-card:nth-child(4) .partner-page-category {
+        background: linear-gradient(135deg, rgba(67, 233, 123, 0.1) 0%, rgba(56, 249, 215, 0.1) 100%);
+        color: #43e97b;
+    }
+    
+    .partner-page-card:nth-child(5) .partner-page-category {
+        background: linear-gradient(135deg, rgba(250, 112, 154, 0.1) 0%, rgba(254, 225, 64, 0.1) 100%);
+        color: #fa709a;
+    }
+    
+    .partner-page-card:nth-child(6) .partner-page-category {
+        background: linear-gradient(135deg, rgba(48, 207, 208, 0.1) 0%, rgba(51, 8, 103, 0.1) 100%);
+        color: #30cfd0;
+    }
+    
+    .partner-page-card-title {
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: #172B4D;
+        margin-bottom: 20px;
+        line-height: 1.3;
+    }
+    
+    .partner-page-meta {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        margin-bottom: 25px;
+        flex-wrap: wrap;
+    }
+    
+    .partner-page-meta-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.9rem;
+        color: #5E6C84;
+    }
+    
+    .partner-page-meta-item i {
+        color: #0052CC;
+        font-size: 1.1rem;
+    }
+    
+    .partner-page-description {
+        font-size: 1.05rem;
+        color: #5E6C84;
+        line-height: 1.8;
+        margin-bottom: 25px;
+    }
+    
+    .partner-page-read-more {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 30px;
+        background: linear-gradient(135deg, #0052CC 0%, #2684FF 100%);
+        color: #ffffff;
+        text-decoration: none;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0, 82, 204, 0.3);
+    }
+    
+    .partner-page-read-more:hover {
+        transform: translateX(5px);
+        box-shadow: 0 6px 20px rgba(0, 82, 204, 0.4);
+        color: #ffffff;
+    }
+    
+    .partner-page-read-more i {
+        transition: transform 0.3s ease;
+    }
+    
+    .partner-page-read-more:hover i {
+        transform: translateX(5px);
+    }
+    
+    .partner-page-cta {
+        background: linear-gradient(135deg, #0A1628 0%, #1a2a4e 100%);
+        padding: 100px 0;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .partner-page-cta::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+    }
+    
+    .partner-page-cta-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+    }
+    
+    .partner-page-cta-title {
+        font-size: 3rem;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 20px;
+        letter-spacing: -1px;
+    }
+    
+    .partner-page-cta-desc {
+        font-size: 1.25rem;
+        color: rgba(255, 255, 255, 0.85);
+        margin-bottom: 40px;
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    .partner-page-cta-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 18px 45px;
+        background: #ffffff;
+        color: #0052CC;
+        text-decoration: none;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 30px rgba(255, 255, 255, 0.2);
+    }
+    
+    .partner-page-cta-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 40px rgba(255, 255, 255, 0.3);
+        color: #0052CC;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 1200px) {
+        .partner-page-card-inner {
+            padding: 40px;
+            gap: 40px;
+        }
+        
+        .partner-page-logo-wrapper {
+            width: 240px;
+            height: 180px;
+        }
+    }
+    
+    @media (max-width: 992px) {
+        .partner-page-stats-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+        
+        .partner-page-card-inner {
+            flex-direction: column;
+            padding: 40px 30px;
+            gap: 30px;
+        }
+        
+        .partner-page-logo-wrapper {
+            width: 100%;
+            max-width: 300px;
+        }
+        
+        .partner-page-title {
+            font-size: 3rem;
+        }
+        
+        .partner-page-section-title {
+            font-size: 2.5rem;
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .partner-page-hero {
+            padding: 80px 0 60px;
+        }
+        
+        .partner-page-title {
+            font-size: 2.5rem;
+        }
+        
+        .partner-page-subtitle {
+            font-size: 1.1rem;
+        }
+        
+        .partner-page-stats-grid {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        
+        .partner-page-stat-number {
+            font-size: 2.5rem;
+        }
+        
+        .partner-page-content {
+            padding: 60px 0;
+        }
+        
+        .partner-page-section-header {
+            margin-bottom: 50px;
+        }
+        
+        .partner-page-section-title {
+            font-size: 2rem;
+        }
+        
+        .partner-page-card {
+            margin-bottom: 30px;
+        }
+        
+        .partner-page-card-inner {
+            padding: 30px 20px;
+        }
+        
+        .partner-page-card-title {
+            font-size: 1.5rem;
+        }
+        
+        .partner-page-meta {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        
+        .partner-page-cta {
+            padding: 60px 0;
+        }
+        
+        .partner-page-cta-title {
+            font-size: 2rem;
+        }
+        
+        .partner-page-cta-desc {
+            font-size: 1.1rem;
+        }
+    }
+</style>
+</head>
+<body>
+<!-- Preloader Start -->
+<div class="preloader">
+<div class="loading-container">
+<div class="loading"></div>
+<div id="loading-icon"><img alt="" src="images/loader.svg"/></div>
+</div>
+</div>
+<!-- Preloader End -->
+<!-- Topbar Section Start -->
+<div class="topbar">
+<div class="container">
+<div class="row align-items-center">
+<div class="col-lg-12 col-md-12">
+<!-- Topbar Contact Information Start -->
+<div class="topbar-contact-info">
+<ul class="justify-content-start">
+<li><a href="#"><img alt="" src="images/icon-location.svg"/>989 Market St Williamsville, New York</a></li>
+<li><a href="#"><img alt="" src="images/icon-mail.svg"/>info@residenteservices.com</a></li>
+</ul>
+</div>
+<!-- Topbar Contact Information End -->
+</div>
+</div>
+</div>
+</div>
+<!-- Topbar Section End -->
+<!-- Header Start -->
+<header class="main-header">
+<div class="header-sticky">
+<nav class="navbar navbar-expand-lg">
+<div class="container">
+<!-- Logo Start -->
+<a class="navbar-brand" href="contact.html">
+<img alt="Logo" src="images/res-logo.png"/>
+</a>
+<!-- Logo End -->
+<!-- Main Menu Start -->
+<div class="collapse navbar-collapse main-menu">
+<div class="nav-menu-wrapper">
+<ul class="navbar-nav mr-auto" id="menu"><li class="nav-item"><a class="nav-link" href="index.html">Home</a></li><li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li><li class="nav-item"><a class="nav-link" href="services.html">Features</a></li><li class="nav-item"><a class="nav-link" href="blog.html">Blogs</a></li><li class="nav-item"><a class="nav-link" href="faqs.html">FAQs</a></li><li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li></ul>
+</div>
+<!-- Header Social Icons Start -->
+<div class="header-social-icons">
+<ul>
+<li><a href="#"><i class="fa-brands fa-dribbble"></i></a></li>
+<li><a href="#"><i class="fa-brands fa-instagram"></i></a></li>
+<li><a href="#"><i class="fa-brands fa-x-twitter"></i></a></li>
+</ul>
+</div>
+<!-- Header Social Icons End -->
+</div>
+<!-- Main Menu End -->
+<div class="navbar-toggle"></div>
+</div>
+</nav>
+<div class="responsive-menu"></div>
+</div>
+</header>
+<!-- Header End -->
+<!-- Page Header Start -->
+<div class="page-header parallaxie">
+<div class="container">
+<div class="row align-items-center">
+<div class="col-lg-12">
+<!-- Page Header Box Start -->
+<div class="page-header-box">
+<h1 class="text-anime-style-3" data-cursor="-opaque">Partner</h1>
+<nav class="wow fadeInUp">
+<ol class="breadcrumb">
+<li class="breadcrumb-item"><a href="contact.html">home</a></li>
+<li aria-current="page" class="breadcrumb-item active">partner</li>
+</ol>
+</nav>
+</div>
+<!-- Page Header Box End -->
+</div>
+</div>
+</div>
+</div>
+<!-- Page Header End -->
+<!-- Page partner Start -->
+<!-- Partner Page Body Content Starts Here -->
+<div class="partner-page-wrapper">
+<!-- Partners Content Section -->
+<section class="partner-page-content">
+<div class="container">
+<div class="partner-page-section-header">
+<span class="partner-page-badge">Our Partners</span>
+<h2 class="partner-page-section-title">Trusted by Industry Leaders</h2>
+<p class="partner-page-section-desc">We're proud to work alongside forward-thinking organizations that share our commitment to excellence, innovation, and creating meaningful impact in their respective industries.</p>
+</div>
+<!-- Partner 1 -->
+<div class="partner-page-card">
+<div class="partner-page-card-inner">
+<div class="partner-page-logo-wrapper">
+<img alt="PESTCO" src="https://www.fullstackzone.net/storage/app/uploads/public/62d/7d5/502/62d7d5502fb22202927583.png"/>
+</div>
+<div class="partner-page-content-inner">
+<span class="partner-page-category">
+<i class="fas fa-shield-alt"></i>
+                                Lead IT organization
+                            </span>
+<h3 class="partner-page-card-title">Fullstackzone PVT. Ltd</h3>
+<div class="partner-page-meta">
+<div class="partner-page-meta-item">
+<i class="fas fa-map-marker-alt"></i>
+<span>Global Operations</span>
+</div>
+<div class="partner-page-meta-item">
+<i class="fas fa-calendar-alt"></i>
+<span>Partner Since 2019</span>
+</div>
+</div>
+<p class="partner-page-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. <a class="partner-page-read-more mt-2" href="#">
+                                Read more
+                                <i class="fas fa-arrow-right"></i>
+</a></p>
+</div>
+</div>
+</div>
+<!-- Partner 2 -->
+<div class="partner-page-card">
+<div class="partner-page-card-inner">
+<div class="partner-page-logo-wrapper">
+<img alt="Mbah BEDJO" src="https://www.fullstackzone.net/storage/app/uploads/public/62d/7d5/502/62d7d5502fb22202927583.png"/>
+</div>
+<div class="partner-page-content-inner">
+<span class="partner-page-category">
+<i class="fas fa-user-tie"></i>
+                                Lead IT organization
+                            </span>
+<h3 class="partner-page-card-title">Fullstackzone PVT. Ltd</h3>
+<div class="partner-page-meta">
+<div class="partner-page-meta-item">
+<i class="fas fa-map-marker-alt"></i>
+<span>Global Operations</span>
+</div>
+<div class="partner-page-meta-item">
+<i class="fas fa-calendar-alt"></i>
+<span>Partner Since 2020</span>
+</div>
+</div>
+<p class="partner-page-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. <a class="partner-page-read-more mt-2" href="#">
+                                Read more
+                                <i class="fas fa-arrow-right"></i>
+</a></p>
+</div>
+</div>
+</div>
+<!-- Partner 1 -->
+<div class="partner-page-card">
+<div class="partner-page-card-inner">
+<div class="partner-page-logo-wrapper">
+<img alt="PESTCO" src="https://www.fullstackzone.net/storage/app/uploads/public/62d/7d5/502/62d7d5502fb22202927583.png"/>
+</div>
+<div class="partner-page-content-inner">
+<span class="partner-page-category">
+<i class="fas fa-shield-alt"></i>
+                                Lead IT organization
+                            </span>
+<h3 class="partner-page-card-title">Fullstackzone PVT. Ltd</h3>
+<div class="partner-page-meta">
+<div class="partner-page-meta-item">
+<i class="fas fa-map-marker-alt"></i>
+<span>Global Operations</span>
+</div>
+<div class="partner-page-meta-item">
+<i class="fas fa-calendar-alt"></i>
+<span>Partner Since 2019</span>
+</div>
+</div>
+<p class="partner-page-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. <a class="partner-page-read-more mt-2" href="#">
+                                Read more
+                                <i class="fas fa-arrow-right"></i>
+</a></p>
+</div>
+</div>
+</div>
+<!-- Partner 2 -->
+<div class="partner-page-card">
+<div class="partner-page-card-inner">
+<div class="partner-page-logo-wrapper">
+<img alt="Mbah BEDJO" src="https://www.fullstackzone.net/storage/app/uploads/public/62d/7d5/502/62d7d5502fb22202927583.png"/>
+</div>
+<div class="partner-page-content-inner">
+<span class="partner-page-category">
+<i class="fas fa-user-tie"></i>
+                                Lead IT organization
+                            </span>
+<h3 class="partner-page-card-title">Fullstackzone PVT. Ltd</h3>
+<div class="partner-page-meta">
+<div class="partner-page-meta-item">
+<i class="fas fa-map-marker-alt"></i>
+<span>Global Operations</span>
+</div>
+<div class="partner-page-meta-item">
+<i class="fas fa-calendar-alt"></i>
+<span>Partner Since 2020</span>
+</div>
+</div>
+<p class="partner-page-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. <a class="partner-page-read-more mt-2" href="#">
+                                Read more
+                                <i class="fas fa-arrow-right"></i>
+</a></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="partner-page-cta">
+<div class="container">
+<div class="partner-page-cta-content">
+<h2 class="partner-page-cta-title">Join Our Partner Network</h2>
+<p class="partner-page-cta-desc">Discover how a strategic partnership with us can accelerate your growth and open new opportunities in the global marketplace</p>
+<a class="partner-page-cta-btn" href="#">
+                        Become a Partner
+                        <i class="fas fa-arrow-right"></i>
+</a>
+</div>
+</div>
+</section>
+</div>
+<!-- Partner Page Body Content Ends Here -->
+<!-- Page partner End -->
+<!-- Footer Ticker Start -->
+<div class="footer-ticker">
+<div class="container-fluid">
+<div class="row">
+<div class="col-lg-12">
+<!-- Scrolling Ticker Start -->
+<div class="scrolling-ticker">
+<!-- Scrolling Ticker Box Start -->
+<div class="scrolling-ticker-box">
+<!-- Scrolling Ticker Content Start -->
+<div class="scrolling-content">
+<span>Schedule a Free Consultation for Window and Door Replacement</span>
+<span>Schedule a Free Consultation for Window and Door Replacement</span>
+</div>
+<!-- Scrolling Ticker Content End -->
+<!-- Scrolling Ticker Content Start -->
+<div class="scrolling-content">
+<span>Schedule a Free Consultation for Window and Door Replacement</span>
+<span>Schedule a Free Consultation for Window and Door Replacement</span>
+</div>
+<!-- Scrolling Ticker Content End -->
+</div>
+<!-- Scrolling Ticker Box End -->
+<!-- Schedule Now BUtton Start -->
+<div class="schedule-now-btn">
+<a class="schedule-btn" href="contact.html">get schedule now</a>
+</div>
+<!-- Schedule Now BUtton End -->
+</div>
+<!-- Scrolling Ticker End -->
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Ticker End -->
+<!-- Footer Start -->
+<footer class="main-footer">
+<div class="container">
+<div class="row">
+<div class="col-lg-12">
+<!-- Footer Header Start -->
+<div class="footer-header">
+<div class="row align-items-center">
+<div class="col-lg-6 col-md-8">
+<div class="footer-header-title">
+<!-- Section Title Start -->
+<div class="section-title dark-section">
+<h2 class="text-anime-style-3" data-cursor="-opaque">Empowering Communities with Smart Technology</h2>
+</div>
+<!-- Section Title End -->
+</div>
+</div>
+<div class="col-lg-6 col-md-4">
+<!-- Footer Contact Button Start -->
+<div class="footer-contact-btn">
+<a class="btn-default btn-highlighted" href="contact.html">contact us today</a>
+</div>
+<!-- Footer Contact Button End -->
+</div>
+</div>
+</div>
+<!-- Footer Header End -->
+</div>
+<div class="col-lg-3 col-md-6">
+<!-- About Footer Start -->
+<div class="about-footer">
+<!-- Footer Logo Start -->
+<div class="footer-logo">
+<img alt="" src="images/res-logo.png"/>
+</div>
+<!-- Footer Logo End -->
+<!-- About Footer Content Start -->
+<div class="about-footer-content">
+<p>Transforming Your Lifestyle with Seamless Convenience</p>
+</div>
+<!-- About Footer Content End -->
+<!-- Footer Social Link Start -->
+<div class="footer-social-links">
+<ul>
+<li><a href="#"><i class="fa-brands fa-dribbble"></i></a></li>
+<li><a href="#"><i class="fa-brands fa-facebook-f"></i></a></li>
+<li><a href="#"><i class="fa-brands fa-instagram"></i></a></li>
+</ul>
+</div>
+<!-- Footer Social Link End -->
+</div>
+<!-- About Footer End -->
+</div>
+<div class="col-lg-3 col-md-6">
+<!-- Footer Links Start -->
+<div class="footer-links">
+<h3>quick links</h3>
+<ul>
+<li><a href="index.html">Home Page</a></li>
+<li><a href="about.html">About Us</a></li>
+<li><a href="services.html">Features</a></li>
+<li><a href="contact.html">Contact Us</a></li>
+</ul>
+</div>
+<!-- Footer Links End -->
+</div>
+<div class="col-lg-3 col-md-6">
+<!-- Footer Contact Box Start -->
+<div class="footer-contact-box footer-links">
+<h3>contact us</h3>
+<!-- Footer Contact Item Start -->
+<div class="footer-contact-item">
+<div class="icon-box">
+<img alt="" src="images/icon-mail.svg"/>
+</div>
+<div class="footer-contact-content">
+<p>info@residenteservices.com</p>
+</div>
+</div>
+<!-- Footer Contact Item End -->
+<!-- Footer Contact Item Start -->
+<!-- Footer Contact Item End -->
+<!-- Footer Contact Item Start -->
+<div class="footer-contact-item">
+<div class="icon-box">
+<img alt="" src="images/icon-location.svg"/>
+</div>
+<div class="footer-contact-content">
+<p>989 Market St Williamsville, New York</p>
+</div>
+</div>
+<!-- Footer Contact Item End -->
+</div>
+<!-- Footer Contact Box End -->
+</div>
+<div class="col-lg-3 col-md-6">
+<!-- Footer Newsletter Box Start -->
+<div class="footer-newsletter-box footer-links">
+<h3>get the latest trending news</h3>
+<!-- Newsletter Form start -->
+<div class="footer-latest-news-form">
+<form action="#" id="latestnewsForm" method="POST">
+<div class="form-group">
+<input class="form-control" id="mail" name="email" placeholder="Enter your email" required="" type="email"/>
+<button class="latestnews-btn" type="submit"><img alt="" src="images/arrow-white.svg"/></button>
+</div>
+</form>
+</div>
+<!-- Newsletter Form end -->
+</div>
+<!-- Footer Newsletter Box End -->
+</div>
+</div>
+<!-- Footer Copyright Section Start -->
+<div class="footer-copyright">
+<div class="row align-items-center">
+<div class="col-lg-12">
+<!-- Footer Copyright Start -->
+<div class="footer-copyright-text">
+<p>Copyright 2026 Resident eServices. All Rights Reserved. A subsidiary of Full Stack Zone (Pvt) Ltd.</p>
+</div>
+<!-- Footer Copyright End -->
+</div>
+</div>
+</div>
+<!-- Footer Copyright Section End -->
+</div>
+</footer>
+<!-- Footer End -->
+<!-- Jquery Library File -->
+<script src="js/jquery-3.7.1.min.js"></script>
+<!-- Bootstrap js file -->
+<script src="js/bootstrap.min.js"></script>
+<!-- Validator js file -->
+<script src="js/validator.min.js"></script>
+<!-- SlickNav js file -->
+<script src="js/jquery.slicknav.js"></script>
+<!-- Swiper js file -->
+<script src="js/swiper-bundle.min.js"></script>
+<!-- Counter js file -->
+<script src="js/jquery.waypoints.min.js"></script>
+<script src="js/jquery.counterup.min.js"></script>
+<!-- Isotop js file -->
+<script src="js/isotope.min.js"></script>
+<!-- Magnific js file -->
+<script src="js/jquery.magnific-popup.min.js"></script>
+<!-- SmoothScroll -->
+<script src="js/SmoothScroll.js"></script>
+<!-- Parallax js -->
+<script src="js/parallaxie.js"></script>
+<!-- MagicCursor js file -->
+<script src="js/gsap.min.js"></script>
+<script src="js/magiccursor.js"></script>
+<!-- Text Effect js file -->
+<script src="js/SplitText.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<!-- YTPlayer js File -->
+<script src="js/jquery.mb.YTPlayer.min.js"></script>
+<!-- Wow js file -->
+<script src="js/wow.min.js"></script>
+<!-- Main Custom js file -->
+<script src="js/function.js"></script>
+</body>
+</html>

@@ -1,0 +1,344 @@
+{% extends "base.html" %}
+{% load static wagtailcore_tags wagtailimages_tags %}
+
+{% block content %}
+<!-- Hero Section Start -->
+<div class="hero parallaxie" style="background-image: url('{% static 'images/generated/hero-community.jpg' %}');">
+<div class="container">
+<div class="row">
+<div class="col-lg-8">
+<div class="hero-content">
+<div class="section-title dark-section">
+<div class="wow fadeInUp section-subtitle">{{ page.hero_subtitle }}</div>
+<h1 class="text-anime-style-3 one-line-heading hero-one-line" data-cursor="-opaque">{{ page.hero_title }}</h1>
+<p class="wow fadeInUp" data-wow-delay="0.2s">{{ page.hero_description }}</p>
+</div>
+<div class="hero-btn wow fadeInUp" data-wow-delay="0.4s">
+<a class="btn-default" href="{{ page.hero_cta_link }}">{{ page.hero_cta_text }}</a>
+<a class="btn-default btn-highlighted" href="/contact/#contact-form-section">{{ page.hero_cta2_text }}</a>
+</div>
+<div class="hero-content-body">
+<div class="hero-counter-box">
+<p>{{ page.hero_tagline }}</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Hero Section End -->
+
+<!-- About Us Section Start -->
+<div class="about-us">
+<div class="container">
+<div class="row align-items-center">
+<div class="col-lg-6 d-none d-lg-block">
+<div class="about-us-image">
+<div class="about-image">
+<figure class="image-anime reveal">{% if page.about_image %}{% image page.about_image original %}{% else %}<img alt="About Resident eServices community management" src="{% static 'images/generated/about-community.jpg' %}"/>{% endif %}</figure>
+</div>
+</div>
+</div>
+<div class="col-lg-6">
+<div class="about-us-content">
+<div class="section-title">
+<div class="wow fadeInUp section-subtitle">{{ page.about_subtitle }}</div>
+<h2 class="text-anime-style-3 one-line-heading" data-cursor="-opaque">{{ page.about_title }}</h2>
+<p class="wow fadeInUp" data-wow-delay="0.2s">{{ page.about_description }}</p>
+<div class="d-block d-lg-none my-4">
+<img alt="About Resident eServices community management" src="{% static 'images/generated/about-community.jpg' %}" style="width: 100%; border-radius: 16px; object-fit: cover;"/>
+</div>
+</div>
+<div class="about-item-box">
+<div class="about-us-item wow fadeInUp" data-wow-delay="0.4s">
+<div class="icon-box"><i class="fa-solid fa-clipboard-check" style="font-size: 36px; color: #3450A3;"></i></div>
+<div class="about-item-content">
+<h3>{{ page.about_item1_title }}</h3>
+<p>{{ page.about_item1_desc }}</p>
+</div>
+</div>
+<div class="about-us-item wow fadeInUp" data-wow-delay="0.6s">
+<div class="icon-box"><i class="fa-solid fa-credit-card" style="font-size: 36px; color: #3450A3;"></i></div>
+<div class="about-item-content">
+<h3>{{ page.about_item2_title }}</h3>
+<p>{{ page.about_item2_desc }}</p>
+</div>
+</div>
+</div>
+<div class="about-us-btn wow fadeInUp" data-wow-delay="0.8s">
+<a class="btn-default" href="/about/">read more</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- About Us Section End -->
+
+<!-- Our Service Section Start -->
+<div class="our-services" id="features">
+<div class="container">
+<div class="row section-row">
+<div class="col-lg-12">
+<div class="section-title">
+<div class="wow fadeInUp section-subtitle">{{ page.features_subtitle }}</div>
+<h2 class="text-anime-style-3" data-cursor="-opaque" style="font-size: 34px;">{{ page.features_title }}</h2>
+<p class="wow fadeInUp mt-3" data-wow-delay="0.2s" style="max-width: 720px;">{{ page.features_description }}</p>
+<div class="mt-3 d-none d-lg-block">
+<a class="btn-default" href="/features/">View All 12 Features <i class="fa-solid fa-arrow-right ml-2"></i></a>
+</div>
+</div>
+</div>
+</div>
+<div class="row align-items-center" style="position: relative; z-index: 1;">
+<div class="row align-items-center" style="position: relative; z-index: 1;">
+<div class="col-lg-4 col-md-6 order-lg-1 order-md-1">
+<div class="service-content-box left-side-features">
+{% for item in page.feature_items.all %}
+{% if forloop.counter <= 3 %}
+<div class="service-box-item wow fadeInUp" {% if forloop.counter > 1 %}data-wow-delay="0.{{ forloop.counter0|add:forloop.counter0 }}s"{% endif %} style="display: flex; align-items: flex-start; margin-bottom: 40px; border-bottom: none; padding-bottom: 0;">
+<div class="icon-box" style="margin-right: 20px; flex-shrink: 0; width: 60px; height: 60px; background: transparent; display: flex; align-items: center; justify-content: center; box-shadow: none;">
+{% if item.icon_image %}
+    {% image item.icon_image original style="max-width: 100%; max-height: 100%; object-fit: contain;" %}
+{% else %}
+    {% if 'Complaint' in item.title %}
+        <i class="fa-solid fa-gavel" style="font-size: 32px; color: #58658a; opacity: 0.85;"></i>
+    {% elif 'Payment' in item.title %}
+        <i class="fa-solid fa-credit-card" style="font-size: 32px; color: #58658a; opacity: 0.85;"></i>
+    {% elif 'Medical' in item.title %}
+        <i class="fa-solid fa-staff-snake" style="font-size: 32px; color: #58658a; opacity: 0.85;"></i>
+    {% elif 'SOS' in item.title %}
+        <i class="fa-solid fa-phone-volume" style="font-size: 32px; color: #58658a; opacity: 0.85;"></i>
+    {% elif 'Communication' in item.title %}
+        <i class="fa-solid fa-tower-broadcast" style="font-size: 32px; color: #58658a; opacity: 0.85;"></i>
+    {% elif 'Visitor' in item.title %}
+        <i class="fa-solid fa-users" style="font-size: 32px; color: #58658a; opacity: 0.85;"></i>
+    {% else %}
+        <i class="fa-solid fa-check-circle" style="font-size: 32px; color: #58658a; opacity: 0.85;"></i>
+    {% endif %}
+{% endif %}
+</div>
+<div class="service-item-content">
+<h3 style="font-size: 20px; font-weight: 700; color: #14183E; margin-bottom: 5px;"><a href="/features/" style="color: inherit; text-decoration: none;">{{ item.title }}</a></h3>
+<p style="font-size: 15px; color: #474749; line-height: 1.4; margin-bottom: 0;">{{ item.description }}</p>
+</div>
+</div>
+{% endif %}
+{% endfor %}
+</div>
+</div>
+<div class="col-lg-4 order-first order-lg-2 text-center">
+<div class="service-box-image" style="position: relative; padding: 10px; background: transparent; border: none; box-shadow: none;">
+    <img alt="Resident eServices Society Management Tablet Dashboard" src="{% static 'images/generated/features-tablet.jpg' %}" class="img-fluid" style="max-height: 350px; width: auto; max-width: 100%; object-fit: contain; margin: 0 auto; mix-blend-mode: multiply; box-shadow: none;"/>
+    <div class="mt-3 d-block d-lg-none">
+        <a class="btn-default" href="/features/">View All 12 Features <i class="fa-solid fa-arrow-right ml-2"></i></a>
+    </div>
+</div>
+</div>
+<div class="col-lg-4 col-md-6 order-lg-3 order-md-2">
+<div class="service-content-box right-side-features">
+{% for item in page.feature_items.all %}
+{% if forloop.counter > 3 and forloop.counter <= 6 %}
+<div class="service-box-item wow fadeInUp" data-wow-delay="0.{{ forloop.counter0|add:forloop.counter0 }}s" style="display: flex; align-items: flex-start; margin-bottom: 40px; border-bottom: none; padding-bottom: 0;">
+<div class="icon-box" style="margin-right: 20px; flex-shrink: 0; width: 60px; height: 60px; background: transparent; display: flex; align-items: center; justify-content: center; box-shadow: none;">
+{% if item.icon_image %}
+    {% image item.icon_image original style="max-width: 100%; max-height: 100%; object-fit: contain;" %}
+{% else %}
+    {% if 'Complaint' in item.title %}
+        <i class="fa-solid fa-gavel" style="font-size: 32px; color: #58658a; opacity: 0.85;"></i>
+    {% elif 'Payment' in item.title %}
+        <i class="fa-solid fa-credit-card" style="font-size: 32px; color: #58658a; opacity: 0.85;"></i>
+    {% elif 'Medical' in item.title %}
+        <i class="fa-solid fa-staff-snake" style="font-size: 32px; color: #58658a; opacity: 0.85;"></i>
+    {% elif 'SOS' in item.title %}
+        <i class="fa-solid fa-phone-volume" style="font-size: 32px; color: #58658a; opacity: 0.85;"></i>
+    {% elif 'Communication' in item.title %}
+        <i class="fa-solid fa-tower-broadcast" style="font-size: 32px; color: #58658a; opacity: 0.85;"></i>
+    {% elif 'Visitor' in item.title %}
+        <i class="fa-solid fa-users" style="font-size: 32px; color: #58658a; opacity: 0.85;"></i>
+    {% else %}
+        <i class="fa-solid fa-check-circle" style="font-size: 32px; color: #58658a; opacity: 0.85;"></i>
+    {% endif %}
+{% endif %}
+</div>
+<div class="service-item-content">
+<h3 style="font-size: 20px; font-weight: 700; color: #14183E; margin-bottom: 5px;"><a href="/features/" style="color: inherit; text-decoration: none;">{{ item.title }}</a></h3>
+<p style="font-size: 15px; color: #474749; line-height: 1.4; margin-bottom: 0;">{{ item.description }}</p>
+</div>
+</div>
+{% endif %}
+{% endfor %}
+</div>
+</div>
+</div>
+</div>
+<!-- Our Service Section End -->
+
+<!-- Our Work Section Start -->
+<div class="our-work">
+<div class="container">
+<div class="row align-items-center">
+<div class="col-lg-6 order-2 order-lg-1 d-none d-lg-block">
+<div class="our-work-image">
+<div class="our-work-img-1" style="width: 85%; max-width: 460px; margin: 0 auto;">
+<figure class="image-anime reveal" style="width: 100%; border-radius: 16px;">{% if page.benefits_image_1 %}{% image page.benefits_image_1 original %}{% else %}<img alt="Smart community management benefits" src="{% static 'images/generated/benefit-security.jpg' %}" style="width: 100%; height: 480px; object-fit: cover; border-radius: 16px;"/>{% endif %}</figure>
+</div>
+</div>
+</div>
+<div class="col-lg-6 order-1 order-lg-2">
+<div class="our-work-content">
+<div class="section-title">
+<div class="wow fadeInUp section-subtitle">{{ page.benefits_subtitle }}</div>
+<h2 class="text-anime-style-3 one-line-heading" data-cursor="-opaque">{{ page.benefits_title }}</h2>
+<p class="wow fadeInUp" data-wow-delay="0.2s">{{ page.benefits_description }}</p>
+<div class="d-block d-lg-none my-4">
+<img alt="Smart community management benefits" src="{% static 'images/generated/benefit-security.jpg' %}" style="width: 100%; height: 340px; object-fit: cover; border-radius: 16px;"/>
+</div>
+</div>
+<div class="work-content-body">
+<div class="our-work-list wow fadeInUp" data-wow-delay="0.4s">
+<ul>
+{% for item in page.benefit_items.all %}
+<li>{{ item.title }}</li>
+{% endfor %}
+</ul>
+</div>
+<div class="our-work-btn wow fadeInUp" data-wow-delay="0.6s">
+<a class="btn-default" href="/contact/">learn more</a>
+</div>
+</div>
+<div class="work-counter-list">
+<div class="work-counter-item">
+<h3><span class="counter">{{ page.counter1_value }}</span>{{ page.counter1_suffix }}</h3>
+<p>{{ page.counter1_label }}</p>
+</div>
+<div class="work-counter-item">
+<h3><span class="counter">{{ page.counter2_value }}</span>{{ page.counter2_suffix }}</h3>
+<p>{{ page.counter2_label }}</p>
+</div>
+<div class="work-counter-item">
+<h3><span class="counter">{{ page.counter3_value }}</span>{{ page.counter3_suffix }}</h3>
+<p>{{ page.counter3_label }}</p>
+</div>
+</div>
+</div>
+</div>
+<div class="col-lg-12">
+<div class="work-facility-list">
+{% for item in page.work_facility_items.all %}
+<div class="work-facility-item wow fadeInUp" {% if forloop.counter > 1 %}data-wow-delay="0.{{ forloop.counter0|add:forloop.counter0 }}s"{% endif %}>
+<div class="icon-box">{% if item.icon_image %}{% image item.icon_image original %}{% endif %}</div>
+<div class="work-facility-content">
+<h3>{{ item.title }}</h3>
+<p>{{ item.description }}</p>
+</div>
+</div>
+{% endfor %}
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Our Work Section End -->
+
+<!-- Our Client Testimonial Start -->
+<div class="our-testimonial parallaxie">
+<div class="container">
+<div class="row section-row align-items-center">
+<div class="col-lg-12">
+<div class="section-title">
+<div class="wow fadeInUp section-subtitle">{{ page.testimonials_subtitle }}</div>
+<h2 class="text-anime-style-3 one-line-heading" data-cursor="-opaque">{{ page.testimonials_title }}</h2>
+</div>
+</div>
+<div class="col-lg-12">
+<div class="section-title-content">
+<p class="wow fadeInUp" data-wow-delay="0.2s">{{ page.testimonials_description }}</p>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-lg-12">
+<div class="testimonial-slider">
+<div class="swiper">
+<div class="swiper-wrapper" data-cursor-text="Drag">
+{% for item in page.testimonial_items.all %}
+<div class="swiper-slide">
+<div class="testimonial-item">
+<div class="testimonial-header">
+<div class="testimonial-quote-img">
+<figure><img alt="" src="{% static 'images/quote-img.svg' %}"/></figure>
+</div>
+<div class="testimonial-rating">
+{% for i in "12345" %}
+{% if forloop.counter <= item.rating %}
+<i class="fa-solid fa-star"></i>
+{% endif %}
+{% endfor %}
+</div>
+</div>
+<div class="testimonial-content">
+<p>{{ item.content }}</p>
+</div>
+<div class="testimonial-author">
+<div class="author-image">
+<figure class="image-anime">{% if item.author_image %}{% image item.author_image original %}{% else %}<img alt="{{ item.author_name }}" src="{% static 'images/author-' %}{{ forloop.counter }}.jpg"/>{% endif %}</figure>
+</div>
+<div class="author-content">
+<h3>{{ item.author_name }}</h3>
+</div>
+</div>
+</div>
+</div>
+{% endfor %}
+</div>
+<div class="swiper-pagination"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Our Client Testimonial End -->
+
+<!-- Our Faqs Section Start -->
+<div class="our-faqs">
+<div class="container">
+<div class="row align-items-center">
+<div class="col-lg-6">
+<div class="our-faqs-img">
+<figure class="image-anime reveal">{% if page.faq_image %}{% image page.faq_image original %}{% else %}<img alt="Frequently Asked Questions about Resident eServices" src="{% static 'images/generated/faq-support.jpg' %}"/>{% endif %}</figure>
+</div>
+</div>
+<div class="col-lg-6">
+<div class="our-faqs-content">
+<div class="section-title dark-section">
+<div class="wow fadeInUp section-subtitle">{{ page.faq_subtitle }}</div>
+<h2 class="text-anime-style-3 one-line-heading" data-cursor="-opaque" style="margin-bottom: 24px;">{{ page.faq_title }}</h2>
+</div>
+<div class="faq-accordion" id="accordion">
+{% for item in page.home_faq_items.all %}
+<div class="accordion-item wow fadeInUp" {% if not forloop.first %}data-wow-delay="0.{{ forloop.counter0|add:forloop.counter0 }}s"{% endif %}>
+<h3 class="accordion-header" id="heading{{ forloop.counter }}">
+<button aria-controls="collapse{{ forloop.counter }}" aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}" class="accordion-button{% if not forloop.first %} collapsed{% endif %}" data-bs-target="#collapse{{ forloop.counter }}" data-bs-toggle="collapse" type="button">
+<span>{{ forloop.counter }}.</span> {{ item.question }}
+</button>
+</h3>
+<div aria-labelledby="heading{{ forloop.counter }}" class="accordion-collapse collapse{% if forloop.first %} show{% endif %}" data-bs-parent="#accordion" id="collapse{{ forloop.counter }}">
+<div class="accordion-body">
+<p>{{ item.answer }}</p>
+</div>
+</div>
+</div>
+{% endfor %}
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Our Faqs Section End -->
+</div>
+</div>
+{% endblock %}
