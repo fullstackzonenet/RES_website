@@ -289,8 +289,18 @@ class GlobalSettings(BaseSiteSetting):
     linkedin_url = models.URLField(blank=True, default="https://www.linkedin.com/pulse/resident-eservices-resident-eservices-3vylf/")
     instagram_url = models.URLField(blank=True, default="")
     twitter_url = models.URLField(blank=True, default="")
+    site_favicon = models.ForeignKey(
+        "wagtailimages.Image",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+    )
 
     panels = [
+        MultiFieldPanel([
+            FieldPanel('site_favicon'),
+        ], heading="Branding"),
         MultiFieldPanel([
             FieldPanel('footer_ticker_text'),
             FieldPanel('footer_tagline'),

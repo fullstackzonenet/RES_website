@@ -100,8 +100,16 @@
 </script>
 {% endblock %}
 <!-- Favicon Icon -->
-<link href="{% static 'images/favicon.png' %}?v=2" rel="icon" type="image/png"/>
-<link href="{% static 'images/favicon.png' %}?v=2" rel="shortcut icon" type="image/png"/>
+{% if settings.home.GlobalSettings.site_favicon %}
+  {% image settings.home.GlobalSettings.site_favicon fill-32x32 format-png as fav_32 %}
+  {% image settings.home.GlobalSettings.site_favicon fill-180x180 format-png as fav_apple %}
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ fav_32.url }}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ fav_apple.url }}">
+{% else %}
+  <link rel="icon" type="image/x-icon" href="{% static 'images/favicon.ico' %}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{% static 'images/favicon-32x32.png' %}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{% static 'images/apple-touch-icon.png' %}">
+{% endif %}
 <!-- Google Fonts Css-->
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
