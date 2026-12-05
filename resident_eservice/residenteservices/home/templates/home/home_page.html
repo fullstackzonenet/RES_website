@@ -1,6 +1,30 @@
 {% extends "base.html" %}
 {% load static wagtailcore_tags wagtailimages_tags %}
 
+{% block structured_data %}
+{{ block.super }}
+{% if page.home_faq_items.all %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {% for item in page.home_faq_items.all %}
+    {
+      "@type": "Question",
+      "name": "{{ item.question|striptags|escapejs }}",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "{{ item.answer|striptags|escapejs }}"
+      }
+    }{% if not forloop.last %},{% endif %}
+    {% endfor %}
+  ]
+}
+</script>
+{% endif %}
+{% endblock %}
+
 {% block content %}
 <!-- Hero Section Start -->
 <div class="hero parallaxie" style="background-image: url('{% static 'images/generated/hero-community.jpg' %}');">
@@ -268,7 +292,7 @@
 <div class="testimonial-item">
 <div class="testimonial-header">
 <div class="testimonial-quote-img">
-<figure><img alt="" src="{% static 'images/quote-img.svg' %}"/></figure>
+<figure><img alt="Quote icon" loading="lazy" src="{% static 'images/quote-img.svg' %}"/></figure>
 </div>
 <div class="testimonial-rating">
 {% for i in "12345" %}

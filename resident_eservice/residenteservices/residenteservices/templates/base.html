@@ -1,4 +1,4 @@
-{% load static wagtailcore_tags wagtailsettings_tags %}
+{% load static wagtailcore_tags wagtailimages_tags wagtailsettings_tags %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,41 +6,99 @@
 <meta charset="utf-8"/>
 <meta content="IE=edge" http-equiv="X-UA-Compatible"/>
 <meta content="width=device-width, initial-scale=1.0, maximum-scale=1" name="viewport"/>
-<meta name="description" content="{{ page.search_description|default:'ResidentE Services offers a comprehensive platform for managing society operations, including complaint management, e-payments, medical services, visitor tracking, and more.' }}"/>
-<meta name="keywords" content="society management, smart communities, e-payments, complaint management, resident services, community management"/>
+<meta name="description" content="{% block meta_description %}{{ page.search_description|default:'Resident E-Services is a cloud-based housing society and community management SaaS platform in Pakistan for automated e-payments, QR visitor gate passes, SOS panic alerts, and SLA complaint tracking.' }}{% endblock %}"/>
+<meta name="keywords" content="{% block meta_keywords %}Housing Society Management Software Pakistan, Community Management ERP, Resident E-Services, Visitor Gate Pass QR System, Society Billing &amp; E-Payments, Gated Community App Islamabad{% endblock %}"/>
 <meta name="robots" content="index, follow"/>
-<link rel="canonical" href="{{ request.build_absolute_uri }}"/>
+<link rel="canonical" href="{{ page.full_url|default:request.build_absolute_uri }}"/>
+{% block meta_tags %}
 <!-- Open Graph -->
-<meta property="og:title" content="{% if page %}{{ page.seo_title|default:page.title }} | {% endif %}Resident E-Services"/>
-<meta property="og:description" content="{{ page.search_description|default:'ResidentE Services offers a comprehensive platform for managing society operations, including complaint management, e-payments, medical services, visitor tracking, and more.' }}"/>
-<meta property="og:type" content="website"/>
-<meta property="og:url" content="{{ request.build_absolute_uri }}"/>
 <meta property="og:site_name" content="Resident E-Services"/>
+<meta property="og:type" content="{% block og_type %}website{% endblock %}"/>
+<meta property="og:title" content="{% if page %}{{ page.seo_title|default:page.title }} | {% endif %}Resident E-Services"/>
+<meta property="og:description" content="{{ page.search_description|default:'Resident E-Services is a cloud-based housing society and community management SaaS platform in Pakistan for automated e-payments, QR visitor gate passes, SOS panic alerts, and SLA complaint tracking.' }}"/>
+<meta property="og:url" content="{{ page.full_url|default:request.build_absolute_uri }}"/>
+{% if page.header_bg_image and page.header_bg_image.file %}
+<meta property="og:image" content="{% if page.header_bg_image.file.url|slice:':4' == 'http' %}{{ page.header_bg_image.file.url }}{% else %}{{ request.scheme }}://{{ request.get_host }}{{ page.header_bg_image.file.url }}{% endif %}"/>
+{% elif page.illustration_image and page.illustration_image.file %}
+<meta property="og:image" content="{% if page.illustration_image.file.url|slice:':4' == 'http' %}{{ page.illustration_image.file.url }}{% else %}{{ request.scheme }}://{{ request.get_host }}{{ page.illustration_image.file.url }}{% endif %}"/>
+{% else %}
+<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'images/generated/hero-community.jpg' %}"/>
+{% endif %}
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="{% if page %}{{ page.seo_title|default:page.title }} | {% endif %}Resident E-Services"/>
-<meta name="twitter:description" content="{{ page.search_description|default:'ResidentE Services offers a comprehensive platform for managing society operations, including complaint management, e-payments, medical services, visitor tracking, and more.' }}"/>
+<meta name="twitter:description" content="{{ page.search_description|default:'Resident E-Services is a cloud-based housing society and community management SaaS platform in Pakistan for automated e-payments, QR visitor gate passes, SOS panic alerts, and SLA complaint tracking.' }}"/>
+{% if page.header_bg_image and page.header_bg_image.file %}
+<meta name="twitter:image" content="{% if page.header_bg_image.file.url|slice:':4' == 'http' %}{{ page.header_bg_image.file.url }}{% else %}{{ request.scheme }}://{{ request.get_host }}{{ page.header_bg_image.file.url }}{% endif %}"/>
+{% elif page.illustration_image and page.illustration_image.file %}
+<meta name="twitter:image" content="{% if page.illustration_image.file.url|slice:':4' == 'http' %}{{ page.illustration_image.file.url }}{% else %}{{ request.scheme }}://{{ request.get_host }}{{ page.illustration_image.file.url }}{% endif %}"/>
+{% else %}
+<meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'images/generated/hero-community.jpg' %}"/>
+{% endif %}
+{% endblock %}
 <!-- Page Title -->
 <title>{% block title %}{% if page %}{{ page.seo_title|default:page.title }} | {% endif %}Resident E-Services{% endblock %}</title>
 <!-- JSON-LD Schema -->
+{% block structured_data %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Organization",
+      "@id": "https://residenteservices.com/#organization",
       "name": "Resident E-Services",
-      "url": "{{ request.scheme }}://{{ request.get_host }}/",
-      "email": "{{ settings.home.GlobalSettings.contact_email|default:'info@residenteservices.com' }}"
+      "url": "https://residenteservices.com",
+      "email": "{{ settings.home.GlobalSettings.contact_email|default:'info@residenteservices.com' }}",
+      "logo": "{{ request.scheme }}://{{ request.get_host }}{% static 'images/res-logo.png' %}",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Islamabad",
+        "addressCountry": "PK"
+      },
+      "parentOrganization": {
+        "@type": "Organization",
+        "name": "Full Stack Zone (Pvt) Ltd",
+        "url": "https://fullstackzone.net"
+      },
+      "sameAs": [
+        "{{ settings.home.GlobalSettings.facebook_url|default:'https://www.facebook.com/residenteservices' }}",
+        "{{ settings.home.GlobalSettings.linkedin_url|default:'https://www.linkedin.com/company/resident-e-services' }}",
+        "{{ settings.home.GlobalSettings.instagram_url|default:'https://www.instagram.com/residenteservices' }}"
+      ]
     },
     {
-      "@type": "WebSite",
+      "@type": "SoftwareApplication",
+      "@id": "https://residenteservices.com/#software",
       "name": "Resident E-Services",
-      "url": "{{ request.scheme }}://{{ request.get_host }}/"
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "Housing Society & Community Management ERP",
+      "operatingSystem": "Web, Cloud, Android, iOS",
+      "url": "https://residenteservices.com",
+      "publisher": {
+        "@id": "https://residenteservices.com/#organization"
+      },
+      "areaServed": "Pakistan",
+      "description": "All-in-one community and housing society management SaaS platform featuring SLA complaint management, automated e-payments, QR visitor gate passes, SOS panic alerts, 24/7 medical dispatch, tenant/servant verification, and executive analytics.",
+      "featureList": [
+        "Complaint Management with SLA Tracking",
+        "Automated E-Payments & Billing",
+        "24/7 Emergency Medical Dispatch",
+        "5-Second SOS Panic Button",
+        "Tenant & Lease Management",
+        "GPS Resource & Field Worker App",
+        "Servant & Domestic Staff Verification",
+        "Touchless QR Visitor Gate Passes",
+        "Pet Registration & Licensing",
+        "Digital Community Noticeboard",
+        "Community Center & Mosque Schedule",
+        "Executive Data-Driven Insights"
+      ]
     }
   ]
 }
 </script>
+{% endblock %}
 <!-- Favicon Icon -->
 <link href="{% static 'images/favicon.png' %}?v=2" rel="icon" type="image/png"/>
 <link href="{% static 'images/favicon.png' %}?v=2" rel="shortcut icon" type="image/png"/>
@@ -83,8 +141,8 @@
 <div class="col-lg-12 col-md-12">
 <div class="topbar-contact-info">
 <ul class="justify-content-start">
-<li><a href="#"><img alt="" src="{% static 'images/icon-location.svg' %}"/>{{ settings.home.GlobalSettings.contact_address|default:"Islamabad, Pakistan" }}</a></li>
-<li><a href="mailto:{{ settings.home.GlobalSettings.contact_email|default:'info@residenteservices.com' }}"><img alt="" src="{% static 'images/icon-mail.svg' %}"/>{{ settings.home.GlobalSettings.contact_email|default:"info@residenteservices.com" }}</a></li>
+<li><a href="#"><img alt="Location" src="{% static 'images/icon-location.svg' %}"/>{{ settings.home.GlobalSettings.contact_address|default:"Islamabad, Pakistan" }}</a></li>
+<li><a href="mailto:{{ settings.home.GlobalSettings.contact_email|default:'info@residenteservices.com' }}"><img alt="Email" src="{% static 'images/icon-mail.svg' %}"/>{{ settings.home.GlobalSettings.contact_email|default:"info@residenteservices.com" }}</a></li>
 </ul>
 </div>
 </div>
@@ -215,7 +273,7 @@
 <h4>contact us</h4>
 <div class="footer-contact-item">
 <div class="icon-box">
-<img alt="" src="{% static 'images/icon-mail.svg' %}"/>
+<img alt="Email icon" loading="lazy" src="{% static 'images/icon-mail.svg' %}"/>
 </div>
 <div class="footer-contact-content">
 <p>{{ settings.home.GlobalSettings.contact_email|default:"info@residenteservices.com" }}</p>
@@ -223,7 +281,7 @@
 </div>
 <div class="footer-contact-item">
 <div class="icon-box">
-<img alt="" src="{% static 'images/icon-location.svg' %}"/>
+<img alt="Location icon" loading="lazy" src="{% static 'images/icon-location.svg' %}"/>
 </div>
 <div class="footer-contact-content">
 <p>{{ settings.home.GlobalSettings.contact_address|default:"Islamabad, Pakistan" }}</p>
@@ -238,7 +296,7 @@
 <form action="#" id="latestnewsForm" method="POST">
 <div class="form-group">
 <input class="form-control" id="mail" name="email" placeholder="Enter your email" required="" type="email"/>
-<button class="latestnews-btn" type="submit"><img alt="" src="{% static 'images/arrow-white.svg' %}"/></button>
+<button class="latestnews-btn" type="submit"><img alt="Subscribe" loading="lazy" src="{% static 'images/arrow-white.svg' %}"/></button>
 </div>
 </form>
 </div>

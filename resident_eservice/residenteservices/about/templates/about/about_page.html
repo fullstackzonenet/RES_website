@@ -549,14 +549,14 @@
                             <div class="swiper-slide">
                                 <div class="testimonial-item">
                                     <div class="testimonial-header">
-                                        <div class="testimonial-quote-img"><figure><img alt="" src="{% static 'images/quote-img.svg' %}"/></figure></div>
+                                        <div class="testimonial-quote-img"><figure><img alt="Quote icon" loading="lazy" src="{% static 'images/quote-img.svg' %}"/></figure></div>
                                         <div class="testimonial-rating">
                                             {% for i in "12345" %}{% if forloop.counter <= item.rating %}<i class="fa-solid fa-star"></i>{% endif %}{% endfor %}
                                         </div>
                                     </div>
                                     <div class="testimonial-content"><p>{{ item.content }}</p></div>
                                     <div class="testimonial-author">
-                                        <div class="author-image"><figure class="image-anime"><img alt="" src="{% static 'images/author-' %}{{ forloop.counter }}.jpg"/></figure></div>
+                                        <div class="author-image"><figure class="image-anime"><img alt="{{ item.author_name|default:'Client' }} - Resident E-Services" loading="lazy" src="{% static 'images/author-' %}{{ forloop.counter }}.jpg"/></figure></div>
                                         <div class="author-content"><h3>{{ item.author_name }}</h3></div>
                                     </div>
                                 </div>

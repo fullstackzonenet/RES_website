@@ -3,6 +3,33 @@
 
 {% block title %}{{ page.title }} | Resident E-Services{% endblock %}
 
+{% block structured_data %}
+{{ block.super }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "{{ page.title|striptags|escapejs }}",
+  "description": "{{ page.intro|default:page.search_description|striptags|escapejs }}",
+  "datePublished": "{{ page.date|date:'c' }}",
+  "author": {
+    "@type": "Person",
+    "name": "{{ page.author|default:'Resident E-Services Team'|striptags|escapejs }}"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Resident E-Services",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "{{ request.scheme }}://{{ request.get_host }}{% static 'images/res-logo.png' %}"
+    }
+  },
+  "image": "{{ request.scheme }}://{{ request.get_host }}{% static 'images/generated/hero-community.jpg' %}",
+  "url": "{{ page.full_url|default:request.build_absolute_uri }}"
+}
+</script>
+{% endblock %}
+
 {% block content %}
 <!-- Page Header Start -->
 {% if 'visitor' in page.slug %}

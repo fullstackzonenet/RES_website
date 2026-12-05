@@ -3,6 +3,29 @@
 
 {% block title %}{{ page.title }} | Resident E-Services{% endblock %}
 
+{% block structured_data %}
+{{ block.super }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "{{ page.title|striptags|escapejs }}",
+  "description": "{{ page.short_description|default:page.search_description|striptags|escapejs }}",
+  "url": "{{ page.full_url|default:request.build_absolute_uri }}",
+  "mainEntity": {
+    "@type": "SoftwareApplication",
+    "name": "{{ page.title|striptags|escapejs }} — Resident E-Services",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web, Cloud, Android, iOS",
+    "description": "{{ page.short_description|default:page.search_description|striptags|escapejs }}",
+    "provider": {
+      "@id": "https://residenteservices.com/#organization"
+    }
+  }
+}
+</script>
+{% endblock %}
+
 {% block extra_css %}
 <style>
 /* =====================================================

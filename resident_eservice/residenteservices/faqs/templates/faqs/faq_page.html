@@ -3,6 +3,30 @@
 
 {% block title %}FAQs | Resident E-Services{% endblock %}
 
+{% block structured_data %}
+{{ block.super }}
+{% if page.faq_items.all %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {% for item in page.faq_items.all %}
+    {
+      "@type": "Question",
+      "name": "{{ item.question|striptags|escapejs }}",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "{{ item.answer|striptags|escapejs }}"
+      }
+    }{% if not forloop.last %},{% endif %}
+    {% endfor %}
+  ]
+}
+</script>
+{% endif %}
+{% endblock %}
+
 {% block content %}
 <!-- Page Header Start -->
 <div class="page-header parallaxie">
@@ -42,17 +66,17 @@
 <div class="sidebar-cta-title"><h2>contact info</h2></div>
 <div class="sidebar-cta-contact">
 <div class="sidebar-cta-contact-item">
-<div class="icon-box"><img alt="" src="{% static 'images/icon-location.svg' %}"/></div>
+<div class="icon-box"><img alt="Location icon" loading="lazy" src="{% static 'images/icon-location.svg' %}"/></div>
 <div class="cta-contact-item-content"><p>{{ page.sidebar_address }}</p></div>
 </div>
 {% if page.sidebar_phone %}
 <div class="sidebar-cta-contact-item">
-<div class="icon-box"><img alt="" src="{% static 'images/icon-phone.svg' %}"/></div>
+<div class="icon-box"><img alt="Phone icon" loading="lazy" src="{% static 'images/icon-phone.svg' %}"/></div>
 <div class="cta-contact-item-content"><p>{{ page.sidebar_phone }}</p></div>
 </div>
 {% endif %}
 <div class="sidebar-cta-contact-item">
-<div class="icon-box"><img alt="" src="{% static 'images/icon-mail.svg' %}"/></div>
+<div class="icon-box"><img alt="Email icon" loading="lazy" src="{% static 'images/icon-mail.svg' %}"/></div>
 <div class="cta-contact-item-content"><p>{{ page.sidebar_email }}</p></div>
 </div>
 </div>

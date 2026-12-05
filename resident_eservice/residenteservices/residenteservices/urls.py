@@ -1,13 +1,46 @@
 from django.conf import settings
+from django.http import HttpResponse
 from django.urls import include, path
 from django.contrib import admin
 
 from wagtail.admin import urls as wagtailadmin_urls
 from wagtail import urls as wagtail_urls
+from wagtail.contrib.sitemaps.views import sitemap
 from wagtail.documents import urls as wagtaildocs_urls
 
 from search import views as search_views
 from contact import views as contact_views
+
+ROBOTS_TXT = """User-agent: *
+Disallow: /admin/
+Disallow: /django-admin/
+Disallow: /search/
+Disallow: /submit-contact/
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://residenteservices.com/sitemap.xml
+"""
+
+
+def robots_txt(request):
+    """Serve robots.txt as plain text for search and AI crawlers."""
+    return HttpResponse(ROBOTS_TXT, content_type="text/plain")
+
 
 urlpatterns = [
     path("django-admin/", admin.site.urls),
@@ -15,6 +48,8 @@ urlpatterns = [
     path("documents/", include(wagtaildocs_urls)),
     path("search/", search_views.search, name="search"),
     path("submit-contact/", contact_views.submit_contact_form, name="submit_contact"),
+    path("sitemap.xml", sitemap, name="sitemap"),
+    path("robots.txt", robots_txt, name="robots_txt"),
 ]
 
 
