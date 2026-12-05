@@ -5156,7 +5156,7 @@ header.main-header .header-sticky.active{
 
 /* Stronger left gradient on hero for crisp text readability */
 .hero::before {
-	background: linear-gradient(90deg, rgba(6, 11, 40, 0.92) 0%, rgba(6, 11, 40, 0.72) 48%, rgba(6, 11, 40, 0.12) 100%) !important;
+	background: linear-gradient(90deg, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.35) 45%, rgba(0, 0, 0, 0) 75%) !important;
 }
 
 /* Testimonials header spacing & readability */
