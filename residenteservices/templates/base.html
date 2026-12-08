@@ -8,7 +8,8 @@
 <meta content="width=device-width, initial-scale=1.0, maximum-scale=1" name="viewport"/>
 <meta name="description" content="{% block meta_description %}{{ page.search_description|default:'Resident E-Services is a cloud-based housing society and community management SaaS platform in Pakistan for automated e-payments, QR visitor gate passes, SOS panic alerts, and SLA complaint tracking.' }}{% endblock %}"/>
 <meta name="keywords" content="{% block meta_keywords %}Housing Society Management Software Pakistan, Community Management ERP, Resident E-Services, Visitor Gate Pass QR System, Society Billing &amp; E-Payments, Gated Community App Islamabad{% endblock %}"/>
-<meta name="robots" content="index, follow"/>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
+<meta name="theme-color" content="#0e2254"/>
 <meta name="geo.region" content="PK-IS"/>
 <meta name="geo.placename" content="Islamabad, Rawalpindi"/>
 <meta name="geo.position" content="33.6844;73.0479"/>
@@ -140,10 +141,15 @@
   <link rel="shortcut icon" type="image/x-icon" href="{% static 'images/favicon.ico' %}?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="{% static 'images/apple-touch-icon.png' %}?v=3">
 {% endif %}
-<!-- Google Fonts Css-->
+<!-- Google Fonts & Resource Hints -->
+<link rel="dns-prefetch" href="https://fonts.googleapis.com"/>
+<link rel="dns-prefetch" href="https://fonts.gstatic.com"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet"/>
+<!-- Preload Core Stylesheets -->
+<link rel="preload" href="{% static 'css/bootstrap.min.css' %}" as="style"/>
+<link rel="preload" href="{% static 'css/custom.css' %}" as="style"/>
 <!-- Bootstrap Css -->
 <link href="{% static 'css/bootstrap.min.css' %}" media="screen" rel="stylesheet"/>
 <!-- SlickNav Css -->
@@ -164,12 +170,34 @@
 </head>
 <body>
 <!-- Preloader Start -->
+<style>
+.preloader.preloader-done {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: opacity 0.3s ease-out, visibility 0.3s ease-out;
+}
+</style>
 <div class="preloader">
 <div class="loading-container">
 <div class="loading"></div>
 <div id="loading-icon"><img alt="Resident E-Services" src="{% static 'images/logo-icon.png' %}"/></div>
 </div>
 </div>
+<script>
+(function(){
+  function removeLoader(){
+    var p = document.querySelector('.preloader');
+    if(p) p.classList.add('preloader-done');
+  }
+  if(document.readyState === 'complete'){
+    setTimeout(removeLoader, 150);
+  } else {
+    window.addEventListener('load', function(){ setTimeout(removeLoader, 150); });
+  }
+  setTimeout(removeLoader, 1200);
+})();
+</script>
 <!-- Preloader End -->
 
 <!-- Topbar Section Start -->

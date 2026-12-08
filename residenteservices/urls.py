@@ -34,7 +34,7 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
-Sitemap: https://residenteservices.com/sitemap.xml
+Sitemap: https://www.residenteservices.com/sitemap.xml
 """
 
 
