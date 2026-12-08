@@ -9,6 +9,10 @@
 <meta name="description" content="{% block meta_description %}{{ page.search_description|default:'Resident E-Services is a cloud-based housing society and community management SaaS platform in Pakistan for automated e-payments, QR visitor gate passes, SOS panic alerts, and SLA complaint tracking.' }}{% endblock %}"/>
 <meta name="keywords" content="{% block meta_keywords %}Housing Society Management Software Pakistan, Community Management ERP, Resident E-Services, Visitor Gate Pass QR System, Society Billing &amp; E-Payments, Gated Community App Islamabad{% endblock %}"/>
 <meta name="robots" content="index, follow"/>
+<meta name="geo.region" content="PK-IS"/>
+<meta name="geo.placename" content="Islamabad, Rawalpindi"/>
+<meta name="geo.position" content="33.6844;73.0479"/>
+<meta name="ICBM" content="33.6844, 73.0479"/>
 <link rel="canonical" href="{{ page.full_url|default:request.build_absolute_uri }}"/>
 {% block meta_tags %}
 <!-- Open Graph -->
@@ -56,6 +60,13 @@
         "addressLocality": "Islamabad",
         "addressCountry": "PK"
       },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+92-300-0000000",
+        "contactType": "customer service",
+        "areaServed": "PK",
+        "availableLanguage": ["English", "Urdu"]
+      },
       "parentOrganization": {
         "@type": "Organization",
         "name": "Full Stack Zone (Pvt) Ltd",
@@ -94,6 +105,25 @@
         "Community Center & Mosque Schedule",
         "Executive Data-Driven Insights"
       ]
+    },
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://residenteservices.com/#localbusiness",
+      "name": "Resident E-Services",
+      "image": "{{ request.scheme }}://{{ request.get_host }}{% static 'images/res-logo.png' %}",
+      "telephone": "+92-300-0000000",
+      "priceRange": "$$",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Islamabad",
+        "addressRegion": "Federal",
+        "addressCountry": "PK"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 33.6844,
+        "longitude": 73.0479
+      }
     }
   ]
 }

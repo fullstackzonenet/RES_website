@@ -2,6 +2,7 @@ from django.conf import settings
 from django.http import HttpResponse
 from django.urls import include, path
 from django.contrib import admin
+from django.views.generic import RedirectView
 
 from wagtail.admin import urls as wagtailadmin_urls
 from wagtail import urls as wagtail_urls
@@ -50,6 +51,8 @@ urlpatterns = [
     path("submit-contact/", contact_views.submit_contact_form, name="submit_contact"),
     path("sitemap.xml", sitemap, name="sitemap"),
     path("robots.txt", robots_txt, name="robots_txt"),
+    path("modules/", RedirectView.as_view(url="/features/", permanent=True), name="modules_redirect"),
+    path("pricing/", RedirectView.as_view(url="/contact/", permanent=True), name="pricing_redirect"),
 ]
 
 
