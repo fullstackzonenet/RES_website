@@ -51,6 +51,7 @@ urlpatterns = [
     path("submit-contact/", contact_views.submit_contact_form, name="submit_contact"),
     path("sitemap.xml", sitemap, name="sitemap"),
     path("robots.txt", robots_txt, name="robots_txt"),
+    path("favicon.ico", RedirectView.as_view(url="/static/images/favicon.ico", permanent=True), name="favicon"),
     path("modules/", RedirectView.as_view(url="/features/", permanent=True), name="modules_redirect"),
     path("pricing/", RedirectView.as_view(url="/contact/", permanent=True), name="pricing_redirect"),
 ]
