@@ -5,7 +5,7 @@ For the complete, exhaustive guide and architectural specification, see the root
 ## Quick Agent Commands (Run from this directory)
 ```bash
 # Python Environment
-source ../venv/bin/activate
+source ../venv314/bin/activate
 
 # Database Migrations
 python manage.py makemigrations
