@@ -43,6 +43,44 @@ def robots_txt(request):
     return HttpResponse(ROBOTS_TXT, content_type="text/plain")
 
 
+LLMS_TXT = """# Resident E-Services
+
+> Cloud-based Smart Housing Society, Gated Community & Apartment Management SaaS platform by Full Stack Zone (Pvt) Ltd.
+
+- Website: https://residenteservices.com/
+- Contact: info@residenteservices.com
+- Locations: Pakistan, US & UAE
+- Core Platform: 11 integrated modules for housing societies, gated communities, and residential towers.
+
+## Key Modules
+- [Complaint Management](https://residenteservices.com/features/complaint-management/): Automated complaint ticketing, tracking, routing, and resolution feedback.
+- [E-Payments Integration](https://residenteservices.com/features/e-payments/): Installment, rental, and maintenance bill payments with digital receipts.
+- [Medical Services](https://residenteservices.com/features/emergency-medical-services/): Emergency medical requests, control room alerts, and ambulance dispatch.
+- [SOS Emergency (Panic Button)](https://residenteservices.com/features/sos-emergency/): One-tap emergency alert notifying security guards and family members.
+- [Tenant Management](https://residenteservices.com/features/tenant-management/): Tenant registration, online rental agreements, payments, inspections, and insights.
+- [Resource Management](https://residenteservices.com/features/resource-task-worker-management/): Field worker attendance, task tracking, supervision, and alerts.
+- [Servant Management](https://residenteservices.com/features/servant-management/): Domestic staff registration, job duties, and admin verification badges.
+- [Visitor Management](https://residenteservices.com/features/visitor-management/): Pre-registered QR visitor passes and gate verification.
+- [Pet Registration](https://residenteservices.com/features/pet-registration/): Pet profiles, vaccination review, and society card issuance.
+- [News & Announcements](https://residenteservices.com/features/news-announcements/): Community wall announcements and real-time push notifications.
+- [Community Center](https://residenteservices.com/features/community-center/): Jummah prayer timings and Eid prayer timing & venue updates.
+
+## Primary Pages
+- [Home](https://residenteservices.com/)
+- [Features](https://residenteservices.com/features/)
+- [About Us](https://residenteservices.com/about/)
+- [FAQs](https://residenteservices.com/faqs/)
+- [Partners](https://residenteservices.com/partner/)
+- [Blog](https://residenteservices.com/blog/)
+- [Contact Us](https://residenteservices.com/contact/)
+"""
+
+
+def llms_txt(request):
+    """Serve llms.txt summary for AI/GEO retrieval."""
+    return HttpResponse(LLMS_TXT, content_type="text/plain; charset=utf-8")
+
+
 urlpatterns = [
     path("django-admin/", admin.site.urls),
     path("admin/", include(wagtailadmin_urls)),
@@ -51,6 +89,8 @@ urlpatterns = [
     path("submit-contact/", contact_views.submit_contact_form, name="submit_contact"),
     path("sitemap.xml", sitemap, name="sitemap"),
     path("robots.txt", robots_txt, name="robots_txt"),
+    path("llms.txt", llms_txt, name="llms_txt"),
+    path("llms-full.txt", llms_txt, name="llms_full_txt"),
     path("favicon.ico", RedirectView.as_view(url="/static/images/favicon.ico", permanent=True), name="favicon"),
     path("modules/", RedirectView.as_view(url="/features/", permanent=True), name="modules_redirect"),
     path("pricing/", RedirectView.as_view(url="/contact/", permanent=True), name="pricing_redirect"),

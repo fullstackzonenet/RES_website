@@ -11,6 +11,7 @@ class AboutPage(Page):
     about_subtitle = models.CharField(max_length=255, default="About Resident E-Services")
     about_title = models.CharField(max_length=500, default="Your #1 Premier Partner for Society Management.")
     header_bg_image = models.ForeignKey('wagtailimages.Image', null=True, blank=True, on_delete=models.SET_NULL, related_name='+')
+    about_image = models.ForeignKey('wagtailimages.Image', null=True, blank=True, on_delete=models.SET_NULL, related_name='+', help_text="Image shown in the About section card.")
     about_description = models.TextField(
         default="Established in 2016, our property management system, Resident Eservices, embodies years of expertise in the dynamic landscape of real estate. Evolving with the industry, our comprehensive solution integrates complaint management, resource coordination, digital bill processing, and safety management."
     )
@@ -64,6 +65,7 @@ class AboutPage(Page):
     solution_body = models.TextField(default="By embracing this innovative platform, societies and building owners can elevate service standards, foster community engagement, and establish themselves as leaders in the digital real estate space. Experience the evolution of property management — a product designed to anticipate and meet your every need.")
     solution_cta_text = models.CharField(max_length=100, default="Explore All Features")
     solution_cta_link = models.CharField(max_length=255, default="/features/")
+    solution_image = models.ForeignKey('wagtailimages.Image', null=True, blank=True, on_delete=models.SET_NULL, related_name='+', help_text="Optional image displayed in a card on the right side of the Built for Societies section.")
 
     # FAQ
     faq_subtitle = models.CharField(max_length=255, default="Learn More")
@@ -75,6 +77,7 @@ class AboutPage(Page):
         MultiFieldPanel([
             FieldPanel('about_subtitle'),
             FieldPanel('about_title'),
+            FieldPanel('about_image'),
             FieldPanel('about_description'),
             FieldPanel('about_customer_percentage'),
         ], heading="About Section"),
@@ -123,6 +126,7 @@ class AboutPage(Page):
             FieldPanel('solution_body'),
             FieldPanel('solution_cta_text'),
             FieldPanel('solution_cta_link'),
+            FieldPanel('solution_image'),
         ], heading="Ultimate Solution Block"),
         InlinePanel('solution_features', label="Solution Features"),
         MultiFieldPanel([

@@ -98,7 +98,7 @@ WSGI_APPLICATION = "residenteservices.wsgi.application"
 import os
 
 # Load root .env if present (without requiring external packages)
-_env_path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(__file__))))), ".env")
+_env_path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), ".env")
 if os.path.exists(_env_path):
     with open(_env_path, encoding="utf-8") as _f:
         for _line in _f:

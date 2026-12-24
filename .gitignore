@@ -37,3 +37,7 @@ cleanup_project.ps1
 GEMINI.md
 PROJECT_STRUCTURE.md
 README.md
+old-web-data-res/
+
+# User-uploaded contact form attachments
+media/contact_attachments/

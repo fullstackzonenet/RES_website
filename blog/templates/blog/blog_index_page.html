@@ -30,32 +30,81 @@
 <div class="row section-row">
 <div class="col-lg-12">
 <div class="section-title">
-<h3 class="wow fadeInUp">latest news</h3>
+<div class="wow fadeInUp section-subtitle">latest news</div>
 <h2 class="text-anime-style-3 one-line-heading" data-cursor="-opaque">{{ page.intro }}</h2>
 </div>
 </div>
 </div>
-<div class="row">
+<style>
+.latest-news {
+    padding-top: 25px !important;
+}
+.latest-news .section-row {
+    margin-bottom: 25px !important;
+}
+.latest-news .section-title h2 {
+    font-size: clamp(20px, 2.3vw, 34px) !important;
+    white-space: nowrap;
+}
+.blog-grid-card {
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 10px 28px rgba(20, 24, 62, 0.07);
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    margin-bottom: 0 !important;
+}
+.blog-grid-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 36px rgba(20, 24, 62, 0.12);
+}
+.blog-grid-card .post-featured-image {
+    margin-bottom: 0;
+}
+.blog-grid-card .post-item-body {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+.blog-grid-card .post-item-content h2 {
+    font-size: 20px;
+    line-height: 1.4;
+    margin-bottom: 10px;
+}
+.blog-grid-card .post-item-btn {
+    margin-top: auto;
+    padding-top: 12px;
+}
+</style>
+<div class="row g-4">
 {% for post in blog_posts %}
-<div class="col-lg-4 col-md-6">
-<div class="post-item wow fadeInUp" data-wow-delay="0.{{ forloop.counter0|add:forloop.counter0 }}s">
+<div class="col-lg-6 col-md-6 d-flex">
+<div class="post-item blog-grid-card wow fadeInUp" data-wow-delay="0.{{ forloop.counter0|add:forloop.counter0 }}s">
 <div class="post-featured-image">
 <a data-cursor-text="View" href="{% pageurl post %}">
 <figure class="image-anime">
 {% if 'visitor' in post.slug %}
-<img alt="{{ post.title }}" src="{% static 'images/generated/feature-visitor-management.jpg' %}" style="width:100%; height:240px; object-fit:cover;"/>
+<img alt="{{ post.title }}" loading="lazy" src="{% static 'images/generated/feature-visitor-management.jpg' %}" style="width:100%; height:250px; object-fit:cover;"/>
 {% elif 'payment' in post.slug %}
-<img alt="{{ post.title }}" src="{% static 'images/generated/feature-e-payments.jpg' %}" style="width:100%; height:240px; object-fit:cover;"/>
+<img alt="{{ post.title }}" loading="lazy" src="{% static 'images/generated/feature-e-payments.jpg' %}" style="width:100%; height:250px; object-fit:cover;"/>
+{% elif 'portfolio' in post.slug %}
+<img alt="{{ post.title }}" loading="lazy" src="{% static 'images/generated/features-cta.jpg' %}" style="width:100%; height:250px; object-fit:cover;"/>
 {% else %}
-<img alt="{{ post.title }}" src="{% static 'images/generated/feature-data-driven-insights.jpg' %}" style="width:100%; height:240px; object-fit:cover;"/>
+<img alt="{{ post.title }}" loading="lazy" src="{% static 'images/generated/about-community.jpg' %}" style="width:100%; height:250px; object-fit:cover;"/>
 {% endif %}
 </figure>
 </a>
 </div>
 <div class="post-item-body">
 <div class="post-item-content">
-<h2 style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 18px;" title="{{ post.title }}"><a href="{% pageurl post %}">{{ post.title }}</a></h2>
-<p>{{ post.intro|truncatewords:20 }}</p>
+<h2 title="{{ post.title }}"><a href="{% pageurl post %}">{{ post.title }}</a></h2>
+<p>{{ post.intro|truncatewords:22 }}</p>
 </div>
 <div class="post-item-btn">
 <a href="{% pageurl post %}">Read more</a>

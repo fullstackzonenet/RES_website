@@ -28,6 +28,32 @@
   "url": "{{ page.full_url|default:request.build_absolute_uri }}"
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://residenteservices.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://residenteservices.com/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "{{ page.title|striptags|escapejs }}",
+      "item": "https://residenteservices.com{{ page.url }}"
+    }
+  ]
+}
+</script>
 {% endblock %}
 
 {% block content %}
@@ -36,8 +62,10 @@
 <div class="page-header" style="background-image: url('{% static 'images/generated/feature-visitor-management.jpg' %}'); background-position: center center !important; background-size: cover !important;">
 {% elif 'payment' in page.slug %}
 <div class="page-header" style="background-image: url('{% static 'images/generated/feature-e-payments.jpg' %}'); background-position: center center !important; background-size: cover !important;">
+{% elif 'portfolio' in page.slug %}
+<div class="page-header" style="background-image: url('{% static 'images/generated/features-cta.jpg' %}'); background-position: center center !important; background-size: cover !important;">
 {% else %}
-<div class="page-header" style="background-image: url('{% static 'images/generated/feature-data-driven-insights.jpg' %}'); background-position: center center !important; background-size: cover !important;">
+<div class="page-header" style="background-image: url('{% static 'images/generated/about-community.jpg' %}'); background-position: center center !important; background-size: cover !important;">
 {% endif %}
 <div class="container">
 <div class="row align-items-center">

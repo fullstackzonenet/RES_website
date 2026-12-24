@@ -41,7 +41,7 @@
 {% endif %}
 {% endblock %}
 <!-- Page Title -->
-<title>{% block title %}{% if page %}{{ page.seo_title|default:page.title }} | {% endif %}Resident E-Services{% endblock %}</title>
+<title>{% if page and page.seo_title %}{{ page.seo_title }}{% else %}{% block title %}{% if page %}{{ page.title }} | {% endif %}Resident E-Services{% endblock %}{% endif %}</title>
 <!-- JSON-LD Schema -->
 {% block structured_data %}
 <script type="application/ld+json">
@@ -179,7 +179,7 @@
 <div class="col-lg-12 col-md-12">
 <div class="topbar-contact-info">
 <ul class="justify-content-start">
-<li><a href="#"><img alt="Location" src="{% static 'images/icon-location.svg' %}"/>{{ settings.home.GlobalSettings.contact_address|default:"Islamabad, Pakistan" }}</a></li>
+<li><a href="/contact/"><img alt="Location" src="{% static 'images/icon-location.svg' %}"/>{{ settings.home.GlobalSettings.contact_address|default:"Islamabad, USA, UAE" }}</a></li>
 <li><a href="mailto:{{ settings.home.GlobalSettings.contact_email|default:'info@residenteservices.com' }}"><img alt="Email" src="{% static 'images/icon-mail.svg' %}"/>{{ settings.home.GlobalSettings.contact_email|default:"info@residenteservices.com" }}</a></li>
 </ul>
 </div>
@@ -210,15 +210,6 @@
 {% endwith %}
 </ul>
 </div>
-<!-- Header Social Icons Start -->
-<div class="header-social-icons">
-<ul>
-<li><a href="{{ settings.home.GlobalSettings.facebook_url }}" target="_blank"><i class="fa-brands fa-facebook-f"></i></a></li>
-<li><a href="{{ settings.home.GlobalSettings.linkedin_url }}" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a></li>
-<li><a href="{{ settings.home.GlobalSettings.instagram_url }}" target="_blank"><i class="fa-brands fa-instagram"></i></a></li>
-</ul>
-</div>
-<!-- Header Social Icons End -->
 </div>
 <div class="navbar-toggle"></div>
 </div>
@@ -228,7 +219,7 @@
 </header>
 <!-- Header End -->
 
-{% block content %}{% endblock %}
+<main id="main-content">{% block content %}{% endblock %}</main>
 
 <!-- Footer Ticker Start -->
 <div class="footer-ticker">
@@ -245,9 +236,6 @@
 <span>{{ settings.home.GlobalSettings.footer_ticker_text|default:"Schedule a Free Consultation for Society Management Solutions" }}</span>
 <span>{{ settings.home.GlobalSettings.footer_ticker_text|default:"Schedule a Free Consultation for Society Management Solutions" }}</span>
 </div>
-</div>
-<div class="schedule-now-btn">
-<a class="schedule-btn" href="/contact/">get schedule now</a>
 </div>
 </div>
 </div>
@@ -266,7 +254,7 @@
 <div class="col-lg-6 col-md-8">
 <div class="footer-header-title">
 <div class="section-title dark-section">
-<h4 class="text-anime-style-3" data-cursor="-opaque" style="font-size: 2.2rem; font-weight: 800;">Empowering Communities with Smart Technology</h4>
+<h2 class="text-anime-style-3" data-cursor="-opaque" style="font-size: 1.9rem; font-weight: 800; white-space: nowrap;">Empowering Smart Communities</h2>
 </div>
 </div>
 </div>
@@ -278,7 +266,7 @@
 </div>
 </div>
 </div>
-<div class="col-lg-3 col-md-6">
+<div class="col-lg-5 col-md-6">
 <div class="about-footer">
 <div class="footer-logo">
 <a href="/" aria-label="Resident E-Services Home"><img alt="Resident E-Services" src="{% static 'images/res-logo.png' %}"/></a>
@@ -297,7 +285,7 @@
 </div>
 <div class="col-lg-3 col-md-6">
 <div class="footer-links">
-<h4>quick links</h4>
+<h3>quick links</h3>
 <ul>
 <li><a href="/">Home Page</a></li>
 <li><a href="/about/">About Us</a></li>
@@ -306,9 +294,9 @@
 </ul>
 </div>
 </div>
-<div class="col-lg-3 col-md-6">
+<div class="col-lg-4 col-md-6">
 <div class="footer-contact-box footer-links">
-<h4>contact us</h4>
+<h3>contact us</h3>
 <div class="footer-contact-item">
 <div class="icon-box">
 <img alt="Email icon" loading="lazy" src="{% static 'images/icon-mail.svg' %}"/>
@@ -322,21 +310,7 @@
 <img alt="Location icon" loading="lazy" src="{% static 'images/icon-location.svg' %}"/>
 </div>
 <div class="footer-contact-content">
-<p>{{ settings.home.GlobalSettings.contact_address|default:"Islamabad, Pakistan" }}</p>
-</div>
-</div>
-</div>
-</div>
-<div class="col-lg-3 col-md-6">
-<div class="footer-newsletter-box footer-links">
-<h4>get the latest trending news</h4>
-<div class="footer-latest-news-form">
-<form action="#" id="latestnewsForm" method="POST">
-<div class="form-group">
-<input class="form-control" id="mail" name="email" placeholder="Enter your email" required="" type="email"/>
-<button class="latestnews-btn" type="submit"><img alt="Subscribe" loading="lazy" src="{% static 'images/arrow-white.svg' %}"/></button>
-</div>
-</form>
+<p>{{ settings.home.GlobalSettings.contact_address|default:"Pakistan, US &amp; UAE" }}</p>
 </div>
 </div>
 </div>

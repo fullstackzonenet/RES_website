@@ -24,6 +24,32 @@
   }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://residenteservices.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Features",
+      "item": "https://residenteservices.com/features/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "{{ page.title|striptags|escapejs }}",
+      "item": "https://residenteservices.com{{ page.url }}"
+    }
+  ]
+}
+</script>
 {% endblock %}
 
 {% block extra_css %}
@@ -115,48 +141,62 @@
     line-height: 1.7;
     margin-bottom: 40px;
 }
+.page-header {
+    padding: 165px 0 150px !important;
+}
+.page-header .page-header-box h1 {
+    font-size: clamp(24px, 2.8vw, 36px) !important;
+}
+.flow-step-img-box img,
+.feature-hero-img img {
+    width: 100% !important;
+    height: auto !important;
+    max-height: 200px;
+    object-fit: contain !important;
+}
 .flow-step-card {
     background: #ffffff;
-    border: 1px solid #e8edf5;
-    border-radius: 20px;
-    padding: 32px 28px;
-    margin-bottom: 24px;
-    box-shadow: 0 4px 18px rgba(0,0,0,0.03);
-    transition: all 0.35s ease;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #3450a3;
+    border-radius: 18px;
+    padding: 24px 28px;
+    margin-bottom: 22px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+    transition: all 0.3s ease;
     position: relative;
     overflow: hidden;
 }
+.flow-step-card.ms-lg-auto {
+    border-left: 1px solid #e2e8f0;
+    border-right: 4px solid #3450a3;
+}
 .flow-step-card::before {
-    content: '';
-    position: absolute;
-    left: 0; top: 0; bottom: 0;
-    width: 4px;
-    background: var(--primary-color);
-    border-radius: 4px 0 0 4px;
-    opacity: 0;
-    transition: opacity 0.3s ease;
+    display: none;
 }
 .flow-step-card:hover {
-    border-color: var(--primary-color);
-    box-shadow: 0 12px 32px rgba(0,82,204,0.09);
-    transform: translateX(4px);
+    border-color: #93c5fd;
+    box-shadow: 0 16px 38px rgba(52, 80, 163, 0.12);
+    transform: translateY(-4px);
 }
 .flow-step-card:hover::before {
-    opacity: 1;
+    opacity: 0;
 }
 .flow-step-num-row {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 14px;
+    gap: 8px;
+    background: #eef4ff;
+    border: 1px solid #dbeafe;
+    border-radius: 50px;
+    padding: 5px 14px;
     margin-bottom: 14px;
 }
 .flow-step-num-badge {
-    font-size: 2.4rem;
-    font-weight: 900;
-    color: var(--primary-color);
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #1e3a8a;
+    letter-spacing: 0.5px;
     line-height: 1;
-    letter-spacing: -1.5px;
-    opacity: 0.9;
 }
 .flow-step-accent {
     width: 10px; height: 10px;
@@ -382,7 +422,7 @@
 
 {% block content %}
 <!-- Page Header Start -->
-<div class="page-header" style="background-image: url('{% static 'images/generated/feature-' %}{{ page.slug }}.jpg'); background-position: center center !important; background-size: cover !important;">
+<div class="page-header" style="background-image: url('{% static 'images/generated/feature-' %}{{ page.slug }}.jpg'); background-position: center 25% !important; background-size: cover !important;">
     <div class="container">
         <div class="row align-items-center">
             <div class="col-lg-12">
@@ -410,7 +450,6 @@
                 <span class="feature-hero-eyebrow wow fadeInUp">{{ page.tagline }}</span>
                 <h2 class="wow fadeInUp" data-wow-delay="0.1s">{{ page.title }}</h2>
                 <p class="feature-detail-intro-text wow fadeInUp" data-wow-delay="0.2s">{{ page.short_description }}</p>
-                <a href="/contact/" class="btn-default btn-highlighted wow fadeInUp" data-wow-delay="0.3s">Schedule a Demo</a>
             </div>
             <div class="col-lg-6 text-center">
                 {% if page.illustration_image %}
@@ -439,42 +478,6 @@
                 {% if page.body %}
                 <div class="rich-text-body wow fadeInUp mb-5">{{ page.body|richtext }}</div>
                 {% endif %}
-
-                <!-- Process Flow Section Start -->
-                {% if page.flow_steps.all %}
-                <div class="mb-5">
-                    <span class="flow-section-label wow fadeInUp">Process Flow</span>
-                    <h2 class="flow-section-title wow fadeInUp" data-wow-delay="0.05s">{{ page.flow_heading|default:"Step-by-Step Workflow" }}</h2>
-                    {% if page.flow_subheading %}
-                    <p class="flow-section-sub wow fadeInUp" data-wow-delay="0.1s">{{ page.flow_subheading }}</p>
-                    {% endif %}
-
-                    {% for step in page.flow_steps.all %}
-                    <div class="flow-step-card wow fadeInUp" data-wow-delay="0.{{ forloop.counter0 }}{{ forloop.counter0 }}s">
-                        <div class="row align-items-center">
-                            <div class="col-lg-7 mb-3 mb-lg-0">
-                                <div class="flow-step-num-row">
-                                    <span class="flow-step-accent"></span>
-                                    <span class="flow-step-num-badge">{{ step.step_number }}</span>
-                                </div>
-                                <h3 class="flow-step-title">{{ step.title }}</h3>
-                                <p class="flow-step-desc">{{ step.description }}</p>
-                            </div>
-                            <div class="col-lg-5">
-                                <div class="flow-step-img-box">
-                                    {% if step.step_image and step.step_image != 'step_default.png' %}
-                                    <img src="{% static 'images/' %}{{ step.step_image }}" alt="{{ step.title }}" loading="lazy"/>
-                                    {% else %}
-                                    <img src="{% static 'images/step_default.png' %}" alt="{{ step.title }}" loading="lazy"/>
-                                    {% endif %}
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    {% endfor %}
-                </div>
-                {% endif %}
-                <!-- Process Flow Section End -->
 
                 <!-- Benefits Section Start -->
                 {% if page.feature_benefits.all %}
@@ -516,7 +519,7 @@
                             <div class="cp-icon">
                                 <img src="{% static 'images/icon-location.svg' %}" alt="Location"/>
                             </div>
-                            <p>Islamabad, Pakistan</p>
+                            <p>Pakistan, US &amp; UAE</p>
                         </div>
                         <a href="/contact/" class="btn-panel-cta">
                             <i class="fa-solid fa-calendar-check me-1"></i> Schedule a Demo
@@ -532,32 +535,44 @@
 </div>
 <!-- Main Content Area End -->
 
-<!-- CTA Section Start -->
-<div class="cta-section feature-detail-cta">
+<!-- Full-Width Process Flow Section Start -->
+{% if page.flow_steps.all %}
+<div class="process-flow-fullwidth py-5" style="background: #f8fafc;">
     <div class="container">
-        <div class="row align-items-center">
-            <div class="col-lg-6 order-lg-1 order-md-2 order-2">
-                <div class="cta-box-image">
-                    <img alt="{{ page.title }}" src="{% static 'images/generated/feature-' %}{{ page.slug }}.jpg" style="border-radius: 16px; width: 100%; object-fit: cover;"/>
+        <div class="text-center mb-5">
+            <span class="flow-section-label wow fadeInUp">Process Flow</span>
+            <h2 class="flow-section-title wow fadeInUp" data-wow-delay="0.05s">{{ page.flow_heading|default:"Step-by-Step Workflow" }}</h2>
+            {% if page.flow_subheading %}
+            <p class="flow-section-sub wow fadeInUp mx-auto" style="max-width: 680px;" data-wow-delay="0.1s">{{ page.flow_subheading }}</p>
+            {% endif %}
+        </div>
+
+        {% for step in page.flow_steps.all %}
+        <div class="flow-step-card wow fadeInUp{% if forloop.counter|divisibleby:2 %} ms-lg-auto{% else %} me-lg-auto{% endif %}" style="max-width: 68%;" data-wow-delay="0.{{ forloop.counter0 }}5s">
+            <div class="row align-items-center{% if forloop.counter|divisibleby:2 %} flex-lg-row-reverse{% endif %}">
+                <div class="col-lg-7 mb-3 mb-lg-0">
+                    <div class="flow-step-num-row">
+                        <span class="flow-step-accent"></span>
+                        <span class="flow-step-num-badge">STEP {{ step.step_number }}</span>
+                    </div>
+                    <h3 class="flow-step-title">{{ step.title }}</h3>
+                    <p class="flow-step-desc">{{ step.description }}</p>
                 </div>
-            </div>
-            <div class="col-lg-6 order-lg-2 order-md-1 order-1">
-                <div class="cta-box-content">
-                    <div class="icon-box wow fadeInUp">
-                        <i class="fa-solid fa-phone"></i>
-                    </div>
-                    <div class="section-title">
-                        <h2 class="text-anime-style-3" data-cursor="-opaque">{{ page.cta_title }}</h2>
-                        <p class="wow fadeInUp" data-wow-delay="0.2s">{{ page.cta_description }}</p>
-                    </div>
-                    <div class="cta-btn mt-4">
-                        <a class="btn-default btn-highlighted" href="/contact/">Schedule Demo Today</a>
+                <div class="col-lg-5">
+                    <div class="flow-step-img-box">
+                        {% if step.step_image and step.step_image != 'step_default.png' %}
+                        <img src="{% static 'images/' %}{{ step.step_image }}" alt="{{ step.title }}" loading="lazy"/>
+                        {% else %}
+                        <img src="{% static 'images/step_default.png' %}" alt="{{ step.title }}" loading="lazy"/>
+                        {% endif %}
                     </div>
                 </div>
             </div>
         </div>
+        {% endfor %}
     </div>
 </div>
-<!-- CTA Section End -->
+{% endif %}
+<!-- Full-Width Process Flow Section End -->
 
 {% endblock %}
