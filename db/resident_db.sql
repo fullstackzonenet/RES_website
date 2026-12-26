@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict jc9crDS2eL0jpLwFZPinyUClfhEN6xUhyUu5pWGZfIiflUSXEBuqBhM0j3twOOn
+\restrict WavEisgDckU69SMgq30bSvgxXCF86PhpOjrEJm13JjImbhftW1EjXdoTypndfo1
 
 -- Dumped from database version 18.7 (Ubuntu 18.7-0ubuntu0.26.04.1)
 -- Dumped by pg_dump version 18.7 (Ubuntu 18.7-0ubuntu0.26.04.1)
@@ -799,7 +799,8 @@ CREATE TABLE public.home_globalsettings (
     instagram_url character varying(200) NOT NULL,
     twitter_url character varying(200) NOT NULL,
     site_id integer NOT NULL,
-    site_favicon_id integer
+    site_favicon_id integer,
+    copyright_text character varying(500) NOT NULL
 );
 
 
@@ -3174,6 +3175,7 @@ COPY public.django_migrations (id, app, name, applied) FROM stdin;
 243	about	0004_aboutpage_solution_image	2026-12-23 14:35:57.999267+05
 244	about	0005_aboutpage_about_image	2026-12-23 15:05:37.081381+05
 245	features	0005_featurepage_cta_image	2026-12-26 19:23:22.807673+05
+246	home	0008_globalsettings_copyright_text	2026-12-26 19:59:58.106499+05
 \.
 
 
@@ -3374,7 +3376,7 @@ COPY public.features_featurepage (page_ptr_id, subtitle, description, cta_title,
 -- Data for Name: home_globalsettings; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.home_globalsettings (id, footer_ticker_text, footer_tagline, contact_email, contact_address, facebook_url, linkedin_url, instagram_url, twitter_url, site_id, site_favicon_id) FROM stdin;
+COPY public.home_globalsettings (id, footer_ticker_text, footer_tagline, contact_email, contact_address, facebook_url, linkedin_url, instagram_url, twitter_url, site_id, site_favicon_id, copyright_text) FROM stdin;
 \.
 
 
@@ -4534,7 +4536,7 @@ SELECT pg_catalog.setval('public.django_content_type_id_seq', 73, true);
 -- Name: django_migrations_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.django_migrations_id_seq', 245, true);
+SELECT pg_catalog.setval('public.django_migrations_id_seq', 246, true);
 
 
 --
@@ -8180,5 +8182,5 @@ ALTER TABLE ONLY public.wagtailusers_userprofile
 -- PostgreSQL database dump complete
 --
 
-\unrestrict jc9crDS2eL0jpLwFZPinyUClfhEN6xUhyUu5pWGZfIiflUSXEBuqBhM0j3twOOn
+\unrestrict WavEisgDckU69SMgq30bSvgxXCF86PhpOjrEJm13JjImbhftW1EjXdoTypndfo1
 

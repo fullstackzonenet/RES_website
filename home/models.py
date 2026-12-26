@@ -281,6 +281,11 @@ class GlobalSettings(BaseSiteSetting):
     """Global settings for footer, header, and social links."""
     footer_ticker_text = models.CharField(max_length=500, default="Schedule a Free Consultation for Society Management Solutions")
     footer_tagline = models.CharField(max_length=500, default="Transforming Your Lifestyle with Seamless Convenience")
+    copyright_text = models.CharField(
+        max_length=500,
+        default="Resident eServices. All Rights Reserved. A subsidiary of Full Stack Zone (Pvt) Ltd.",
+        help_text="Text displayed after 'Copyright <Year>' in the footer."
+    )
     
     contact_email = models.EmailField(default="info@residenteservices.com")
     contact_address = models.CharField(max_length=500, default="Islamabad, Pakistan")
@@ -304,6 +309,7 @@ class GlobalSettings(BaseSiteSetting):
         MultiFieldPanel([
             FieldPanel('footer_ticker_text'),
             FieldPanel('footer_tagline'),
+            FieldPanel('copyright_text'),
         ], heading="Footer Content"),
         MultiFieldPanel([
             FieldPanel('contact_email'),
