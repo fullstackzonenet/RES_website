@@ -19,6 +19,7 @@ class FeaturePage(Page):
     cta_description = models.TextField(
         default="Ready to transform your community management? Reach out to our team and discover how Resident eServices can streamline your society operations."
     )
+    cta_image = models.ForeignKey('wagtailimages.Image', null=True, blank=True, on_delete=models.SET_NULL, related_name='+', help_text="Image shown on the left side of the CTA section.")
 
     subpage_types = ['features.FeatureDetailPage']
 
@@ -32,6 +33,7 @@ class FeaturePage(Page):
         MultiFieldPanel([
             FieldPanel('cta_title'),
             FieldPanel('cta_description'),
+            FieldPanel('cta_image'),
         ], heading="CTA Section"),
     ]
 

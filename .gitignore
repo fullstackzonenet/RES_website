@@ -42,3 +42,4 @@ old-web-data-res/
 
 # User-uploaded contact form attachments
 media/contact_attachments/
+venv-old/

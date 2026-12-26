@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict BbFGRrfgbaWxDsQUclhHjrVGbKEhV5Q81A8aUNCmhT2AdR0dmQkQi4aahT2eLro
+\restrict jc9crDS2eL0jpLwFZPinyUClfhEN6xUhyUu5pWGZfIiflUSXEBuqBhM0j3twOOn
 
 -- Dumped from database version 18.7 (Ubuntu 18.7-0ubuntu0.26.04.1)
 -- Dumped by pg_dump version 18.7 (Ubuntu 18.7-0ubuntu0.26.04.1)
@@ -19,524 +19,12 @@ SET xmloption = content;
 SET client_min_messages = warning;
 SET row_security = off;
 
-ALTER TABLE IF EXISTS ONLY public.wagtailusers_userprofile DROP CONSTRAINT IF EXISTS wagtailusers_userprofile_user_id_59c92331_fk_auth_user_id;
-ALTER TABLE IF EXISTS ONLY public.wagtailsearch_indexentry DROP CONSTRAINT IF EXISTS wagtailsearch_indexe_content_type_id_62ed694f_fk_django_co;
-ALTER TABLE IF EXISTS ONLY public.wagtailredirects_redirect DROP CONSTRAINT IF EXISTS wagtailredirects_red_site_id_780a0e1e_fk_wagtailco;
-ALTER TABLE IF EXISTS ONLY public.wagtailredirects_redirect DROP CONSTRAINT IF EXISTS wagtailredirects_red_redirect_page_id_b5728a8f_fk_wagtailco;
-ALTER TABLE IF EXISTS ONLY public.wagtailimages_rendition DROP CONSTRAINT IF EXISTS wagtailimages_rendit_image_id_3e1fd774_fk_wagtailim;
-ALTER TABLE IF EXISTS ONLY public.wagtailimages_image DROP CONSTRAINT IF EXISTS wagtailimages_image_uploaded_by_user_id_5d73dc75_fk_auth_user;
-ALTER TABLE IF EXISTS ONLY public.wagtailimages_image DROP CONSTRAINT IF EXISTS wagtailimages_image_collection_id_c2f8af7e_fk_wagtailco;
-ALTER TABLE IF EXISTS ONLY public.wagtailforms_formsubmission DROP CONSTRAINT IF EXISTS wagtailforms_formsub_page_id_e48e93e7_fk_wagtailco;
-ALTER TABLE IF EXISTS ONLY public.wagtaildocs_document DROP CONSTRAINT IF EXISTS wagtaildocs_document_uploaded_by_user_id_17258b41_fk_auth_user;
-ALTER TABLE IF EXISTS ONLY public.wagtaildocs_document DROP CONSTRAINT IF EXISTS wagtaildocs_document_collection_id_23881625_fk_wagtailco;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_workflowtask DROP CONSTRAINT IF EXISTS wagtailcore_workflow_workflow_id_b9717175_fk_wagtailco;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_workflowcontenttype DROP CONSTRAINT IF EXISTS wagtailcore_workflow_workflow_id_9aad7cd2_fk_wagtailco;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_workflowpage DROP CONSTRAINT IF EXISTS wagtailcore_workflow_workflow_id_56f56ff6_fk_wagtailco;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_workflowstate DROP CONSTRAINT IF EXISTS wagtailcore_workflow_workflow_id_1f18378f_fk_wagtailco;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_workflowtask DROP CONSTRAINT IF EXISTS wagtailcore_workflow_task_id_ce7716fe_fk_wagtailco;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_workflowstate DROP CONSTRAINT IF EXISTS wagtailcore_workflow_requested_by_id_4090bca3_fk_auth_user;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_workflowpage DROP CONSTRAINT IF EXISTS wagtailcore_workflow_page_id_81e7bab6_fk_wagtailco;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_workflowstate DROP CONSTRAINT IF EXISTS wagtailcore_workflow_current_task_state_i_3a1a0632_fk_wagtailco;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_workflowcontenttype DROP CONSTRAINT IF EXISTS wagtailcore_workflow_content_type_id_b261bb37_fk_django_co;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_workflowstate DROP CONSTRAINT IF EXISTS wagtailcore_workflow_content_type_id_2bb78ce1_fk_django_co;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_workflowstate DROP CONSTRAINT IF EXISTS wagtailcore_workflow_base_content_type_id_a30dc576_fk_django_co;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_uploadedfile DROP CONSTRAINT IF EXISTS wagtailcore_uploaded_uploaded_by_user_id_c7580fe8_fk_auth_user;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_uploadedfile DROP CONSTRAINT IF EXISTS wagtailcore_uploaded_for_content_type_id_b0fc87b2_fk_django_co;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_taskstate DROP CONSTRAINT IF EXISTS wagtailcore_taskstate_task_id_c3677c34_fk_wagtailcore_task_id;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_taskstate DROP CONSTRAINT IF EXISTS wagtailcore_taskstate_finished_by_id_13f98229_fk_auth_user_id;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_taskstate DROP CONSTRAINT IF EXISTS wagtailcore_taskstat_workflow_state_id_9239a775_fk_wagtailco;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_taskstate DROP CONSTRAINT IF EXISTS wagtailcore_taskstat_revision_id_df25a499_fk_wagtailco;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_taskstate DROP CONSTRAINT IF EXISTS wagtailcore_taskstat_content_type_id_0a758fdc_fk_django_co;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_task DROP CONSTRAINT IF EXISTS wagtailcore_task_content_type_id_249ab8ba_fk_django_co;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_site DROP CONSTRAINT IF EXISTS wagtailcore_site_root_page_id_e02fb95c_fk_wagtailcore_page_id;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_revision DROP CONSTRAINT IF EXISTS wagtailcore_revision_content_type_id_c8cb69c0_fk_django_co;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_revision DROP CONSTRAINT IF EXISTS wagtailcore_revision_base_content_type_id_5b4ef7bd_fk_django_co;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_referenceindex DROP CONSTRAINT IF EXISTS wagtailcore_referenc_to_content_type_id_93690bbd_fk_django_co;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_referenceindex DROP CONSTRAINT IF EXISTS wagtailcore_referenc_content_type_id_766e0336_fk_django_co;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_referenceindex DROP CONSTRAINT IF EXISTS wagtailcore_referenc_base_content_type_id_313cf40f_fk_django_co;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_pageviewrestriction_groups DROP CONSTRAINT IF EXISTS wagtailcore_pageview_pageviewrestriction__f147a99a_fk_wagtailco;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_pageviewrestriction DROP CONSTRAINT IF EXISTS wagtailcore_pageview_page_id_15a8bea6_fk_wagtailco;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_pageviewrestriction_groups DROP CONSTRAINT IF EXISTS wagtailcore_pageview_group_id_6460f223_fk_auth_grou;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_pagesubscription DROP CONSTRAINT IF EXISTS wagtailcore_pagesubscription_user_id_89d7def9_fk_auth_user_id;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_pagesubscription DROP CONSTRAINT IF EXISTS wagtailcore_pagesubs_page_id_a085e7a6_fk_wagtailco;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_revision DROP CONSTRAINT IF EXISTS wagtailcore_pagerevision_user_id_2409d2f4_fk_auth_user_id;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_pagelogentry DROP CONSTRAINT IF EXISTS wagtailcore_pageloge_content_type_id_74e7708a_fk_django_co;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_page DROP CONSTRAINT IF EXISTS wagtailcore_page_owner_id_fbf7c332_fk_auth_user_id;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_page DROP CONSTRAINT IF EXISTS wagtailcore_page_locked_by_id_bcb86245_fk_auth_user_id;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_page DROP CONSTRAINT IF EXISTS wagtailcore_page_locale_id_3c7e30a6_fk_wagtailcore_locale_id;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_page DROP CONSTRAINT IF EXISTS wagtailcore_page_live_revision_id_930bd822_fk_wagtailco;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_page DROP CONSTRAINT IF EXISTS wagtailcore_page_latest_revision_id_e60fef51_fk_wagtailco;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_page DROP CONSTRAINT IF EXISTS wagtailcore_page_content_type_id_c28424df_fk_django_co;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_page DROP CONSTRAINT IF EXISTS wagtailcore_page_alias_of_id_12945502_fk_wagtailcore_page_id;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_modellogentry DROP CONSTRAINT IF EXISTS wagtailcore_modellog_content_type_id_68849e77_fk_django_co;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_groupsitepermission DROP CONSTRAINT IF EXISTS wagtailcore_groupsit_site_id_245de488_fk_wagtailco;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_groupsitepermission DROP CONSTRAINT IF EXISTS wagtailcore_groupsit_permission_id_459b1f38_fk_auth_perm;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_groupsitepermission DROP CONSTRAINT IF EXISTS wagtailcore_groupsit_group_id_e5cdbee4_fk_auth_grou;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_grouppagepermission DROP CONSTRAINT IF EXISTS wagtailcore_grouppag_permission_id_05acb22e_fk_auth_perm;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_grouppagepermission DROP CONSTRAINT IF EXISTS wagtailcore_grouppag_page_id_710b114a_fk_wagtailco;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_grouppagepermission DROP CONSTRAINT IF EXISTS wagtailcore_grouppag_group_id_fc07e671_fk_auth_grou;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_groupcollectionpermission DROP CONSTRAINT IF EXISTS wagtailcore_groupcol_permission_id_1b626275_fk_auth_perm;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_groupcollectionpermission DROP CONSTRAINT IF EXISTS wagtailcore_groupcol_group_id_05d61460_fk_auth_grou;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_groupcollectionpermission DROP CONSTRAINT IF EXISTS wagtailcore_groupcol_collection_id_5423575a_fk_wagtailco;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_groupapprovaltask DROP CONSTRAINT IF EXISTS wagtailcore_groupapp_task_ptr_id_cfe58781_fk_wagtailco;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_groupapprovaltask_groups DROP CONSTRAINT IF EXISTS wagtailcore_groupapp_groupapprovaltask_id_9a9255ea_fk_wagtailco;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_groupapprovaltask_groups DROP CONSTRAINT IF EXISTS wagtailcore_groupapp_group_id_2e64b61f_fk_auth_grou;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_commentreply DROP CONSTRAINT IF EXISTS wagtailcore_commentreply_user_id_d0b3b9c3_fk_auth_user_id;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_commentreply DROP CONSTRAINT IF EXISTS wagtailcore_commentr_comment_id_afc7e027_fk_wagtailco;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_comment DROP CONSTRAINT IF EXISTS wagtailcore_comment_user_id_0c577ca6_fk_auth_user_id;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_comment DROP CONSTRAINT IF EXISTS wagtailcore_comment_revision_created_id_1d058279_fk_wagtailco;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_comment DROP CONSTRAINT IF EXISTS wagtailcore_comment_resolved_by_id_a282aa0e_fk_auth_user_id;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_comment DROP CONSTRAINT IF EXISTS wagtailcore_comment_page_id_108444b5_fk_wagtailcore_page_id;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_collectionviewrestriction_groups DROP CONSTRAINT IF EXISTS wagtailcore_collecti_group_id_1823f2a3_fk_auth_grou;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_collectionviewrestriction_groups DROP CONSTRAINT IF EXISTS wagtailcore_collecti_collectionviewrestri_47320efd_fk_wagtailco;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_collectionviewrestriction DROP CONSTRAINT IF EXISTS wagtailcore_collecti_collection_id_761908ec_fk_wagtailco;
-ALTER TABLE IF EXISTS ONLY public.wagtailadmin_formstate DROP CONSTRAINT IF EXISTS wagtailadmin_formstate_user_id_b910adc2_fk_auth_user_id;
-ALTER TABLE IF EXISTS ONLY public.wagtailadmin_formstate DROP CONSTRAINT IF EXISTS wagtailadmin_formsta_content_type_id_e32438b3_fk_django_co;
-ALTER TABLE IF EXISTS ONLY public.wagtailadmin_editingsession DROP CONSTRAINT IF EXISTS wagtailadmin_editingsession_user_id_6e1a9b70_fk_auth_user_id;
-ALTER TABLE IF EXISTS ONLY public.wagtailadmin_editingsession DROP CONSTRAINT IF EXISTS wagtailadmin_editing_content_type_id_4df7730e_fk_django_co;
-ALTER TABLE IF EXISTS ONLY public.taggit_taggeditem DROP CONSTRAINT IF EXISTS taggit_taggeditem_tag_id_f4f5b767_fk_taggit_tag_id;
-ALTER TABLE IF EXISTS ONLY public.taggit_taggeditem DROP CONSTRAINT IF EXISTS taggit_taggeditem_content_type_id_9957a03c_fk_django_co;
-ALTER TABLE IF EXISTS ONLY public.partner_partnerpage DROP CONSTRAINT IF EXISTS partner_partnerpage_page_ptr_id_2a1749de_fk_wagtailcore_page_id;
-ALTER TABLE IF EXISTS ONLY public.partner_partneritem DROP CONSTRAINT IF EXISTS partner_partneritem_page_id_9b90cde4_fk_partner_p;
-ALTER TABLE IF EXISTS ONLY public.home_homeworkfacilityitem DROP CONSTRAINT IF EXISTS home_homeworkfacilit_page_id_d1e8cb74_fk_home_home;
-ALTER TABLE IF EXISTS ONLY public.home_homeworkfacilityitem DROP CONSTRAINT IF EXISTS home_homeworkfacilit_icon_image_id_96901f48_fk_wagtailim;
-ALTER TABLE IF EXISTS ONLY public.home_hometestimonialitem DROP CONSTRAINT IF EXISTS home_hometestimonial_page_id_d5286953_fk_home_home;
-ALTER TABLE IF EXISTS ONLY public.home_hometestimonialitem DROP CONSTRAINT IF EXISTS home_hometestimonial_author_image_id_a2105d2c_fk_wagtailim;
-ALTER TABLE IF EXISTS ONLY public.home_homepage DROP CONSTRAINT IF EXISTS home_homepage_video_bg_image_id_bd30c52d_fk_wagtailim;
-ALTER TABLE IF EXISTS ONLY public.home_homepage DROP CONSTRAINT IF EXISTS home_homepage_page_ptr_id_e5b77cf7_fk_wagtailcore_page_id;
-ALTER TABLE IF EXISTS ONLY public.home_homepage DROP CONSTRAINT IF EXISTS home_homepage_hero_image_4_id_b787aa37_fk_wagtailim;
-ALTER TABLE IF EXISTS ONLY public.home_homepage DROP CONSTRAINT IF EXISTS home_homepage_hero_image_3_id_8f1bb091_fk_wagtailim;
-ALTER TABLE IF EXISTS ONLY public.home_homepage DROP CONSTRAINT IF EXISTS home_homepage_hero_image_2_id_af43be0d_fk_wagtailim;
-ALTER TABLE IF EXISTS ONLY public.home_homepage DROP CONSTRAINT IF EXISTS home_homepage_hero_image_1_id_fbd8c469_fk_wagtailim;
-ALTER TABLE IF EXISTS ONLY public.home_homepage DROP CONSTRAINT IF EXISTS home_homepage_hero_bg_image_id_b6502c14_fk_wagtailim;
-ALTER TABLE IF EXISTS ONLY public.home_homepage DROP CONSTRAINT IF EXISTS home_homepage_features_image_id_9b67ceaf_fk_wagtailim;
-ALTER TABLE IF EXISTS ONLY public.home_homepage DROP CONSTRAINT IF EXISTS home_homepage_faq_image_id_56e5f2c9_fk_wagtailimages_image_id;
-ALTER TABLE IF EXISTS ONLY public.home_homepage DROP CONSTRAINT IF EXISTS home_homepage_benefits_image_2_id_1f631ac0_fk_wagtailim;
-ALTER TABLE IF EXISTS ONLY public.home_homepage DROP CONSTRAINT IF EXISTS home_homepage_benefits_image_1_id_555d5ab9_fk_wagtailim;
-ALTER TABLE IF EXISTS ONLY public.home_homepage DROP CONSTRAINT IF EXISTS home_homepage_about_item2_icon_id_c6b15cd9_fk_wagtailim;
-ALTER TABLE IF EXISTS ONLY public.home_homepage DROP CONSTRAINT IF EXISTS home_homepage_about_item1_icon_id_8f2bfe39_fk_wagtailim;
-ALTER TABLE IF EXISTS ONLY public.home_homepage DROP CONSTRAINT IF EXISTS home_homepage_about_image_id_0d0692dd_fk_wagtailimages_image_id;
-ALTER TABLE IF EXISTS ONLY public.home_homefeatureitem DROP CONSTRAINT IF EXISTS home_homefeatureitem_page_id_b260fbaa_fk_home_home;
-ALTER TABLE IF EXISTS ONLY public.home_homefeatureitem DROP CONSTRAINT IF EXISTS home_homefeatureitem_icon_image_id_b535dffb_fk_wagtailim;
-ALTER TABLE IF EXISTS ONLY public.home_homefaqitem DROP CONSTRAINT IF EXISTS home_homefaqitem_page_id_4990205a_fk_home_homepage_page_ptr_id;
-ALTER TABLE IF EXISTS ONLY public.home_homefacilityitem DROP CONSTRAINT IF EXISTS home_homefacilityite_page_id_ecdf6965_fk_home_home;
-ALTER TABLE IF EXISTS ONLY public.home_homefacilityitem DROP CONSTRAINT IF EXISTS home_homefacilityite_icon_image_id_9a1ea7e7_fk_wagtailim;
-ALTER TABLE IF EXISTS ONLY public.home_homebenefititem DROP CONSTRAINT IF EXISTS home_homebenefititem_page_id_7e060151_fk_home_home;
-ALTER TABLE IF EXISTS ONLY public.home_globalsettings DROP CONSTRAINT IF EXISTS home_globalsettings_site_id_1b1ee126_fk_wagtailcore_site_id;
-ALTER TABLE IF EXISTS ONLY public.home_globalsettings DROP CONSTRAINT IF EXISTS home_globalsettings_site_favicon_id_913b4f43_fk_wagtailim;
-ALTER TABLE IF EXISTS ONLY public.features_featurepage DROP CONSTRAINT IF EXISTS features_featurepage_page_ptr_id_bb17573d_fk_wagtailco;
-ALTER TABLE IF EXISTS ONLY public.features_featurepage DROP CONSTRAINT IF EXISTS features_featurepage_header_bg_image_id_e451aaac_fk_wagtailim;
-ALTER TABLE IF EXISTS ONLY public.features_featureflowstep DROP CONSTRAINT IF EXISTS features_featureflow_page_id_1f3ad957_fk_features_;
-ALTER TABLE IF EXISTS ONLY public.features_featuredetailpage DROP CONSTRAINT IF EXISTS features_featuredeta_page_ptr_id_3c755a18_fk_wagtailco;
-ALTER TABLE IF EXISTS ONLY public.features_featuredetailpage DROP CONSTRAINT IF EXISTS features_featuredeta_header_bg_image_id_e05e06ce_fk_wagtailim;
-ALTER TABLE IF EXISTS ONLY public.features_featurebenefititem DROP CONSTRAINT IF EXISTS features_featurebene_page_id_fb4309d9_fk_features_;
-ALTER TABLE IF EXISTS ONLY public.faqs_faqpage DROP CONSTRAINT IF EXISTS faqs_faqpage_page_ptr_id_940f9eff_fk_wagtailcore_page_id;
-ALTER TABLE IF EXISTS ONLY public.faqs_faqpage DROP CONSTRAINT IF EXISTS faqs_faqpage_header_bg_image_id_1d14eed0_fk_wagtailim;
-ALTER TABLE IF EXISTS ONLY public.faqs_faqitem DROP CONSTRAINT IF EXISTS faqs_faqitem_page_id_703c28ff_fk_faqs_faqpage_page_ptr_id;
-ALTER TABLE IF EXISTS ONLY public.django_admin_log DROP CONSTRAINT IF EXISTS django_admin_log_user_id_c564eba6_fk_auth_user_id;
-ALTER TABLE IF EXISTS ONLY public.django_admin_log DROP CONSTRAINT IF EXISTS django_admin_log_content_type_id_c4bce8eb_fk_django_co;
-ALTER TABLE IF EXISTS ONLY public.contact_contactpage DROP CONSTRAINT IF EXISTS contact_contactpage_page_ptr_id_143c93c1_fk_wagtailcore_page_id;
-ALTER TABLE IF EXISTS ONLY public.contact_contactpage DROP CONSTRAINT IF EXISTS contact_contactpage_header_bg_image_id_e21a6b22_fk_wagtailim;
-ALTER TABLE IF EXISTS ONLY public.contact_contactlocation DROP CONSTRAINT IF EXISTS contact_contactlocat_page_id_f122be20_fk_contact_c;
-ALTER TABLE IF EXISTS ONLY public.blog_blogpage DROP CONSTRAINT IF EXISTS blog_blogpage_page_ptr_id_1d78e2b7_fk_wagtailcore_page_id;
-ALTER TABLE IF EXISTS ONLY public.blog_blogpage DROP CONSTRAINT IF EXISTS blog_blogpage_header_bg_image_id_fdc15bb5_fk_wagtailim;
-ALTER TABLE IF EXISTS ONLY public.blog_blogindexpage DROP CONSTRAINT IF EXISTS blog_blogindexpage_page_ptr_id_d87c3ac2_fk_wagtailcore_page_id;
-ALTER TABLE IF EXISTS ONLY public.blog_blogindexpage DROP CONSTRAINT IF EXISTS blog_blogindexpage_header_bg_image_id_66b95c8d_fk_wagtailim;
-ALTER TABLE IF EXISTS ONLY public.auth_user_user_permissions DROP CONSTRAINT IF EXISTS auth_user_user_permissions_user_id_a95ead1b_fk_auth_user_id;
-ALTER TABLE IF EXISTS ONLY public.auth_user_user_permissions DROP CONSTRAINT IF EXISTS auth_user_user_permi_permission_id_1fbb5f2c_fk_auth_perm;
-ALTER TABLE IF EXISTS ONLY public.auth_user_groups DROP CONSTRAINT IF EXISTS auth_user_groups_user_id_6a12ed8b_fk_auth_user_id;
-ALTER TABLE IF EXISTS ONLY public.auth_user_groups DROP CONSTRAINT IF EXISTS auth_user_groups_group_id_97559544_fk_auth_group_id;
-ALTER TABLE IF EXISTS ONLY public.auth_permission DROP CONSTRAINT IF EXISTS auth_permission_content_type_id_2f476e4b_fk_django_co;
-ALTER TABLE IF EXISTS ONLY public.auth_group_permissions DROP CONSTRAINT IF EXISTS auth_group_permissions_group_id_b120cbf9_fk_auth_group_id;
-ALTER TABLE IF EXISTS ONLY public.auth_group_permissions DROP CONSTRAINT IF EXISTS auth_group_permissio_permission_id_84c5c92e_fk_auth_perm;
-ALTER TABLE IF EXISTS ONLY public.about_abouttestimonialitem DROP CONSTRAINT IF EXISTS about_abouttestimoni_page_id_a542b3d6_fk_about_abo;
-ALTER TABLE IF EXISTS ONLY public.about_aboutsolutionfeatureitem DROP CONSTRAINT IF EXISTS about_aboutsolutionf_page_id_22636383_fk_about_abo;
-ALTER TABLE IF EXISTS ONLY public.about_aboutpage DROP CONSTRAINT IF EXISTS about_aboutpage_solution_image_id_82778e34_fk_wagtailim;
-ALTER TABLE IF EXISTS ONLY public.about_aboutpage DROP CONSTRAINT IF EXISTS about_aboutpage_page_ptr_id_4b8dd3ec_fk_wagtailcore_page_id;
-ALTER TABLE IF EXISTS ONLY public.about_aboutpage DROP CONSTRAINT IF EXISTS about_aboutpage_header_bg_image_id_6c0dce08_fk_wagtailim;
-ALTER TABLE IF EXISTS ONLY public.about_aboutpage DROP CONSTRAINT IF EXISTS about_aboutpage_about_image_id_dbbfd871_fk_wagtailim;
-ALTER TABLE IF EXISTS ONLY public.about_aboutfaqitem DROP CONSTRAINT IF EXISTS about_aboutfaqitem_page_id_46b9289b_fk_about_abo;
-ALTER TABLE IF EXISTS ONLY public.about_aboutfacilityitem DROP CONSTRAINT IF EXISTS about_aboutfacilityi_page_id_cb24c541_fk_about_abo;
-ALTER TABLE IF EXISTS ONLY public.about_aboutcapabilityitem DROP CONSTRAINT IF EXISTS about_aboutcapabilit_page_id_f9980335_fk_about_abo;
-ALTER TABLE IF EXISTS ONLY public.about_aboutbenefititem DROP CONSTRAINT IF EXISTS about_aboutbenefitit_page_id_1cc4fc2d_fk_about_abo;
-DROP INDEX IF EXISTS public.workflowstate_ct_id_idx;
-DROP INDEX IF EXISTS public.workflowstate_base_ct_id_idx;
-DROP INDEX IF EXISTS public.wagtailsearch_indexentry_content_type_id_62ed694f;
-DROP INDEX IF EXISTS public.wagtailsear_title_9caae0_gin;
-DROP INDEX IF EXISTS public.wagtailsear_body_90c85d_gin;
-DROP INDEX IF EXISTS public.wagtailsear_autocom_476c89_gin;
-DROP INDEX IF EXISTS public.wagtailredirects_redirect_site_id_780a0e1e;
-DROP INDEX IF EXISTS public.wagtailredirects_redirect_redirect_page_id_b5728a8f;
-DROP INDEX IF EXISTS public.wagtailredirects_redirect_old_path_bb35247b_like;
-DROP INDEX IF EXISTS public.wagtailredirects_redirect_old_path_bb35247b;
-DROP INDEX IF EXISTS public.wagtailimages_rendition_image_id_3e1fd774;
-DROP INDEX IF EXISTS public.wagtailimages_rendition_filter_spec_1cba3201_like;
-DROP INDEX IF EXISTS public.wagtailimages_rendition_filter_spec_1cba3201;
-DROP INDEX IF EXISTS public.wagtailimages_image_uploaded_by_user_id_5d73dc75;
-DROP INDEX IF EXISTS public.wagtailimages_image_file_hash_fb5bbb23_like;
-DROP INDEX IF EXISTS public.wagtailimages_image_file_hash_fb5bbb23;
-DROP INDEX IF EXISTS public.wagtailimages_image_created_at_86fa6cd4;
-DROP INDEX IF EXISTS public.wagtailimages_image_collection_id_c2f8af7e;
-DROP INDEX IF EXISTS public.wagtailforms_formsubmission_page_id_e48e93e7;
-DROP INDEX IF EXISTS public.wagtailembeds_embed_hash_c9bd8c9a_like;
-DROP INDEX IF EXISTS public.wagtailembeds_embed_cache_until_26c94bb0;
-DROP INDEX IF EXISTS public.wagtaildocs_document_uploaded_by_user_id_17258b41;
-DROP INDEX IF EXISTS public.wagtaildocs_document_collection_id_23881625;
-DROP INDEX IF EXISTS public.wagtailcore_workflowtask_workflow_id_b9717175;
-DROP INDEX IF EXISTS public.wagtailcore_workflowtask_task_id_ce7716fe;
-DROP INDEX IF EXISTS public.wagtailcore_workflowstate_workflow_id_1f18378f;
-DROP INDEX IF EXISTS public.wagtailcore_workflowstate_requested_by_id_4090bca3;
-DROP INDEX IF EXISTS public.wagtailcore_workflowstate_content_type_id_2bb78ce1;
-DROP INDEX IF EXISTS public.wagtailcore_workflowstate_base_content_type_id_a30dc576;
-DROP INDEX IF EXISTS public.wagtailcore_workflowpage_workflow_id_56f56ff6;
-DROP INDEX IF EXISTS public.wagtailcore_workflowcontenttype_workflow_id_9aad7cd2;
-DROP INDEX IF EXISTS public.wagtailcore_uuid_d6363b_idx;
-DROP INDEX IF EXISTS public.wagtailcore_uuid_06a44d_idx;
-DROP INDEX IF EXISTS public.wagtailcore_uploadedfile_uploaded_by_user_id_c7580fe8;
-DROP INDEX IF EXISTS public.wagtailcore_uploadedfile_for_content_type_id_b0fc87b2;
-DROP INDEX IF EXISTS public.wagtailcore_taskstate_workflow_state_id_9239a775;
-DROP INDEX IF EXISTS public.wagtailcore_taskstate_task_id_c3677c34;
-DROP INDEX IF EXISTS public.wagtailcore_taskstate_page_revision_id_9f52c88e;
-DROP INDEX IF EXISTS public.wagtailcore_taskstate_finished_by_id_13f98229;
-DROP INDEX IF EXISTS public.wagtailcore_taskstate_content_type_id_0a758fdc;
-DROP INDEX IF EXISTS public.wagtailcore_task_content_type_id_249ab8ba;
-DROP INDEX IF EXISTS public.wagtailcore_site_root_page_id_e02fb95c;
-DROP INDEX IF EXISTS public.wagtailcore_site_hostname_96b20b46_like;
-DROP INDEX IF EXISTS public.wagtailcore_site_hostname_96b20b46;
-DROP INDEX IF EXISTS public.wagtailcore_revision_content_type_id_c8cb69c0;
-DROP INDEX IF EXISTS public.wagtailcore_revision_base_content_type_id_5b4ef7bd;
-DROP INDEX IF EXISTS public.wagtailcore_referenceindex_to_content_type_id_93690bbd;
-DROP INDEX IF EXISTS public.wagtailcore_referenceindex_content_type_id_766e0336;
-DROP INDEX IF EXISTS public.wagtailcore_referenceindex_base_content_type_id_313cf40f;
-DROP INDEX IF EXISTS public.wagtailcore_pageviewrestriction_page_id_15a8bea6;
-DROP INDEX IF EXISTS public.wagtailcore_pageviewrestriction_groups_group_id_6460f223;
-DROP INDEX IF EXISTS public.wagtailcore_pageviewrestri_pageviewrestriction_id_f147a99a;
-DROP INDEX IF EXISTS public.wagtailcore_pagesubscription_user_id_89d7def9;
-DROP INDEX IF EXISTS public.wagtailcore_pagesubscription_page_id_a085e7a6;
-DROP INDEX IF EXISTS public.wagtailcore_pagerevision_user_id_2409d2f4;
-DROP INDEX IF EXISTS public.wagtailcore_pagerevision_created_at_66954e3b;
-DROP INDEX IF EXISTS public.wagtailcore_pagerevision_approved_go_live_at_e56afc67;
-DROP INDEX IF EXISTS public.wagtailcore_pagelogentry_user_id_604ccfd8;
-DROP INDEX IF EXISTS public.wagtailcore_pagelogentry_timestamp_deb774c4;
-DROP INDEX IF EXISTS public.wagtailcore_pagelogentry_revision_id_8043d103;
-DROP INDEX IF EXISTS public.wagtailcore_pagelogentry_page_id_8464e327;
-DROP INDEX IF EXISTS public.wagtailcore_pagelogentry_content_type_id_74e7708a;
-DROP INDEX IF EXISTS public.wagtailcore_pagelogentry_content_changed_99f27ade;
-DROP INDEX IF EXISTS public.wagtailcore_pagelogentry_action_c2408198_like;
-DROP INDEX IF EXISTS public.wagtailcore_pagelogentry_action_c2408198;
-DROP INDEX IF EXISTS public.wagtailcore_page_slug_e7c11b8f_like;
-DROP INDEX IF EXISTS public.wagtailcore_page_slug_e7c11b8f;
-DROP INDEX IF EXISTS public.wagtailcore_page_path_98eba2c8_like;
-DROP INDEX IF EXISTS public.wagtailcore_page_owner_id_fbf7c332;
-DROP INDEX IF EXISTS public.wagtailcore_page_locked_by_id_bcb86245;
-DROP INDEX IF EXISTS public.wagtailcore_page_locale_id_3c7e30a6;
-DROP INDEX IF EXISTS public.wagtailcore_page_live_revision_id_930bd822;
-DROP INDEX IF EXISTS public.wagtailcore_page_latest_revision_id_e60fef51;
-DROP INDEX IF EXISTS public.wagtailcore_page_first_published_at_2b5dd637;
-DROP INDEX IF EXISTS public.wagtailcore_page_content_type_id_c28424df;
-DROP INDEX IF EXISTS public.wagtailcore_page_alias_of_id_12945502;
-DROP INDEX IF EXISTS public.wagtailcore_modellogentry_user_id_0278d1bf;
-DROP INDEX IF EXISTS public.wagtailcore_modellogentry_timestamp_9694521b;
-DROP INDEX IF EXISTS public.wagtailcore_modellogentry_revision_id_df6ca33a;
-DROP INDEX IF EXISTS public.wagtailcore_modellogentry_object_id_e0e7d4ef_like;
-DROP INDEX IF EXISTS public.wagtailcore_modellogentry_object_id_e0e7d4ef;
-DROP INDEX IF EXISTS public.wagtailcore_modellogentry_content_type_id_68849e77;
-DROP INDEX IF EXISTS public.wagtailcore_modellogentry_content_changed_8bc39742;
-DROP INDEX IF EXISTS public.wagtailcore_modellogentry_action_d2d856ee_like;
-DROP INDEX IF EXISTS public.wagtailcore_modellogentry_action_d2d856ee;
-DROP INDEX IF EXISTS public.wagtailcore_locale_language_code_03149338_like;
-DROP INDEX IF EXISTS public.wagtailcore_groupsitepermission_site_id_245de488;
-DROP INDEX IF EXISTS public.wagtailcore_groupsitepermission_permission_id_459b1f38;
-DROP INDEX IF EXISTS public.wagtailcore_groupsitepermission_group_id_e5cdbee4;
-DROP INDEX IF EXISTS public.wagtailcore_grouppagepermission_permission_id_05acb22e;
-DROP INDEX IF EXISTS public.wagtailcore_grouppagepermission_page_id_710b114a;
-DROP INDEX IF EXISTS public.wagtailcore_grouppagepermission_group_id_fc07e671;
-DROP INDEX IF EXISTS public.wagtailcore_groupcollectionpermission_permission_id_1b626275;
-DROP INDEX IF EXISTS public.wagtailcore_groupcollectionpermission_group_id_05d61460;
-DROP INDEX IF EXISTS public.wagtailcore_groupcollectionpermission_collection_id_5423575a;
-DROP INDEX IF EXISTS public.wagtailcore_groupapprovaltask_groups_group_id_2e64b61f;
-DROP INDEX IF EXISTS public.wagtailcore_groupapprovalt_groupapprovaltask_id_9a9255ea;
-DROP INDEX IF EXISTS public.wagtailcore_commentreply_user_id_d0b3b9c3;
-DROP INDEX IF EXISTS public.wagtailcore_commentreply_comment_id_afc7e027;
-DROP INDEX IF EXISTS public.wagtailcore_comment_user_id_0c577ca6;
-DROP INDEX IF EXISTS public.wagtailcore_comment_revision_created_id_1d058279;
-DROP INDEX IF EXISTS public.wagtailcore_comment_resolved_by_id_a282aa0e;
-DROP INDEX IF EXISTS public.wagtailcore_comment_page_id_108444b5;
-DROP INDEX IF EXISTS public.wagtailcore_collectionviewrestriction_groups_group_id_1823f2a3;
-DROP INDEX IF EXISTS public.wagtailcore_collectionviewrestriction_collection_id_761908ec;
-DROP INDEX IF EXISTS public.wagtailcore_collectionview_collectionviewrestriction__47320efd;
-DROP INDEX IF EXISTS public.wagtailcore_collection_path_d848dc19_like;
-DROP INDEX IF EXISTS public.wagtailadmin_formstate_user_id_b910adc2;
-DROP INDEX IF EXISTS public.wagtailadmin_formstate_content_type_id_e32438b3;
-DROP INDEX IF EXISTS public.wagtailadmin_editingsession_user_id_6e1a9b70;
-DROP INDEX IF EXISTS public.wagtailadmin_editingsession_content_type_id_4df7730e;
-DROP INDEX IF EXISTS public.wagtailadmi_content_717955_idx;
-DROP INDEX IF EXISTS public.unique_in_progress_workflow;
-DROP INDEX IF EXISTS public.taggit_taggeditem_tag_id_f4f5b767;
-DROP INDEX IF EXISTS public.taggit_taggeditem_object_id_e2d7d1df;
-DROP INDEX IF EXISTS public.taggit_taggeditem_content_type_id_9957a03c;
-DROP INDEX IF EXISTS public.taggit_tagg_content_8fc721_idx;
-DROP INDEX IF EXISTS public.taggit_tag_slug_6be58b2c_like;
-DROP INDEX IF EXISTS public.taggit_tag_name_58eb2ed9_like;
-DROP INDEX IF EXISTS public.referenceindex_target_object;
-DROP INDEX IF EXISTS public.referenceindex_source_object;
-DROP INDEX IF EXISTS public.partner_partneritem_page_id_9b90cde4;
-DROP INDEX IF EXISTS public.home_homeworkfacilityitem_page_id_d1e8cb74;
-DROP INDEX IF EXISTS public.home_homeworkfacilityitem_icon_image_id_96901f48;
-DROP INDEX IF EXISTS public.home_hometestimonialitem_page_id_d5286953;
-DROP INDEX IF EXISTS public.home_hometestimonialitem_author_image_id_a2105d2c;
-DROP INDEX IF EXISTS public.home_homepage_video_bg_image_id_bd30c52d;
-DROP INDEX IF EXISTS public.home_homepage_hero_image_4_id_b787aa37;
-DROP INDEX IF EXISTS public.home_homepage_hero_image_3_id_8f1bb091;
-DROP INDEX IF EXISTS public.home_homepage_hero_image_2_id_af43be0d;
-DROP INDEX IF EXISTS public.home_homepage_hero_image_1_id_fbd8c469;
-DROP INDEX IF EXISTS public.home_homepage_hero_bg_image_id_b6502c14;
-DROP INDEX IF EXISTS public.home_homepage_features_image_id_9b67ceaf;
-DROP INDEX IF EXISTS public.home_homepage_faq_image_id_56e5f2c9;
-DROP INDEX IF EXISTS public.home_homepage_benefits_image_2_id_1f631ac0;
-DROP INDEX IF EXISTS public.home_homepage_benefits_image_1_id_555d5ab9;
-DROP INDEX IF EXISTS public.home_homepage_about_item2_icon_id_c6b15cd9;
-DROP INDEX IF EXISTS public.home_homepage_about_item1_icon_id_8f2bfe39;
-DROP INDEX IF EXISTS public.home_homepage_about_image_id_0d0692dd;
-DROP INDEX IF EXISTS public.home_homefeatureitem_page_id_b260fbaa;
-DROP INDEX IF EXISTS public.home_homefeatureitem_icon_image_id_b535dffb;
-DROP INDEX IF EXISTS public.home_homefaqitem_page_id_4990205a;
-DROP INDEX IF EXISTS public.home_homefacilityitem_page_id_ecdf6965;
-DROP INDEX IF EXISTS public.home_homefacilityitem_icon_image_id_9a1ea7e7;
-DROP INDEX IF EXISTS public.home_homebenefititem_page_id_7e060151;
-DROP INDEX IF EXISTS public.home_globalsettings_site_favicon_id_913b4f43;
-DROP INDEX IF EXISTS public.formstate_user_object;
-DROP INDEX IF EXISTS public.features_featurepage_header_bg_image_id_e451aaac;
-DROP INDEX IF EXISTS public.features_featureflowstep_page_id_1f3ad957;
-DROP INDEX IF EXISTS public.features_featuredetailpage_header_bg_image_id_e05e06ce;
-DROP INDEX IF EXISTS public.features_featurebenefititem_page_id_fb4309d9;
-DROP INDEX IF EXISTS public.faqs_faqpage_header_bg_image_id_1d14eed0;
-DROP INDEX IF EXISTS public.faqs_faqitem_page_id_703c28ff;
-DROP INDEX IF EXISTS public.faqs_faqitem_category_slug_93aa2b66_like;
-DROP INDEX IF EXISTS public.faqs_faqitem_category_slug_93aa2b66;
-DROP INDEX IF EXISTS public.django_session_session_key_c0390e0f_like;
-DROP INDEX IF EXISTS public.django_session_expire_date_a5c62663;
-DROP INDEX IF EXISTS public.django_admin_log_user_id_c564eba6;
-DROP INDEX IF EXISTS public.django_admin_log_content_type_id_c4bce8eb;
-DROP INDEX IF EXISTS public.content_object_idx;
-DROP INDEX IF EXISTS public.contact_contactpage_header_bg_image_id_e21a6b22;
-DROP INDEX IF EXISTS public.contact_contactlocation_page_id_f122be20;
-DROP INDEX IF EXISTS public.blog_blogpage_header_bg_image_id_fdc15bb5;
-DROP INDEX IF EXISTS public.blog_blogindexpage_header_bg_image_id_66b95c8d;
-DROP INDEX IF EXISTS public.base_content_object_idx;
-DROP INDEX IF EXISTS public.auth_user_username_6821ab7c_like;
-DROP INDEX IF EXISTS public.auth_user_user_permissions_user_id_a95ead1b;
-DROP INDEX IF EXISTS public.auth_user_user_permissions_permission_id_1fbb5f2c;
-DROP INDEX IF EXISTS public.auth_user_groups_user_id_6a12ed8b;
-DROP INDEX IF EXISTS public.auth_user_groups_group_id_97559544;
-DROP INDEX IF EXISTS public.auth_permission_content_type_id_2f476e4b;
-DROP INDEX IF EXISTS public.auth_group_permissions_permission_id_84c5c92e;
-DROP INDEX IF EXISTS public.auth_group_permissions_group_id_b120cbf9;
-DROP INDEX IF EXISTS public.auth_group_name_a6ea08ec_like;
-DROP INDEX IF EXISTS public.about_abouttestimonialitem_page_id_a542b3d6;
-DROP INDEX IF EXISTS public.about_aboutsolutionfeatureitem_page_id_22636383;
-DROP INDEX IF EXISTS public.about_aboutpage_solution_image_id_82778e34;
-DROP INDEX IF EXISTS public.about_aboutpage_header_bg_image_id_6c0dce08;
-DROP INDEX IF EXISTS public.about_aboutpage_about_image_id_dbbfd871;
-DROP INDEX IF EXISTS public.about_aboutfaqitem_page_id_46b9289b;
-DROP INDEX IF EXISTS public.about_aboutfacilityitem_page_id_cb24c541;
-DROP INDEX IF EXISTS public.about_aboutcapabilityitem_page_id_f9980335;
-DROP INDEX IF EXISTS public.about_aboutbenefititem_page_id_1cc4fc2d;
-ALTER TABLE IF EXISTS ONLY public.wagtailusers_userprofile DROP CONSTRAINT IF EXISTS wagtailusers_userprofile_user_id_key;
-ALTER TABLE IF EXISTS ONLY public.wagtailusers_userprofile DROP CONSTRAINT IF EXISTS wagtailusers_userprofile_pkey;
-ALTER TABLE IF EXISTS ONLY public.wagtailsearch_indexentry DROP CONSTRAINT IF EXISTS wagtailsearch_indexentry_pkey;
-ALTER TABLE IF EXISTS ONLY public.wagtailsearch_indexentry DROP CONSTRAINT IF EXISTS wagtailsearch_indexentry_content_type_id_object_i_bcd7ba73_uniq;
-ALTER TABLE IF EXISTS ONLY public.wagtailredirects_redirect DROP CONSTRAINT IF EXISTS wagtailredirects_redirect_pkey;
-ALTER TABLE IF EXISTS ONLY public.wagtailredirects_redirect DROP CONSTRAINT IF EXISTS wagtailredirects_redirect_old_path_site_id_783622d7_uniq;
-ALTER TABLE IF EXISTS ONLY public.wagtailimages_rendition DROP CONSTRAINT IF EXISTS wagtailimages_rendition_pkey;
-ALTER TABLE IF EXISTS ONLY public.wagtailimages_rendition DROP CONSTRAINT IF EXISTS wagtailimages_rendition_image_id_filter_spec_foc_323c8fe0_uniq;
-ALTER TABLE IF EXISTS ONLY public.wagtailimages_image DROP CONSTRAINT IF EXISTS wagtailimages_image_pkey;
-ALTER TABLE IF EXISTS ONLY public.wagtailforms_formsubmission DROP CONSTRAINT IF EXISTS wagtailforms_formsubmission_pkey;
-ALTER TABLE IF EXISTS ONLY public.wagtailembeds_embed DROP CONSTRAINT IF EXISTS wagtailembeds_embed_pkey;
-ALTER TABLE IF EXISTS ONLY public.wagtailembeds_embed DROP CONSTRAINT IF EXISTS wagtailembeds_embed_hash_c9bd8c9a_uniq;
-ALTER TABLE IF EXISTS ONLY public.wagtaildocs_document DROP CONSTRAINT IF EXISTS wagtaildocs_document_pkey;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_workflowtask DROP CONSTRAINT IF EXISTS wagtailcore_workflowtask_workflow_id_task_id_4ec7a62b_uniq;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_workflowtask DROP CONSTRAINT IF EXISTS wagtailcore_workflowtask_pkey;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_workflowstate DROP CONSTRAINT IF EXISTS wagtailcore_workflowstate_pkey;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_workflowstate DROP CONSTRAINT IF EXISTS wagtailcore_workflowstate_current_task_state_id_key;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_workflowpage DROP CONSTRAINT IF EXISTS wagtailcore_workflowpage_pkey;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_workflowcontenttype DROP CONSTRAINT IF EXISTS wagtailcore_workflowcontenttype_pkey;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_workflow DROP CONSTRAINT IF EXISTS wagtailcore_workflow_pkey;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_uploadedfile DROP CONSTRAINT IF EXISTS wagtailcore_uploadedfile_pkey;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_taskstate DROP CONSTRAINT IF EXISTS wagtailcore_taskstate_pkey;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_task DROP CONSTRAINT IF EXISTS wagtailcore_task_pkey;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_site DROP CONSTRAINT IF EXISTS wagtailcore_site_pkey;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_site DROP CONSTRAINT IF EXISTS wagtailcore_site_hostname_port_2c626d70_uniq;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_referenceindex DROP CONSTRAINT IF EXISTS wagtailcore_referenceindex_pkey;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_referenceindex DROP CONSTRAINT IF EXISTS wagtailcore_referenceind_base_content_type_id_obj_9e6ccd6a_uniq;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_pageviewrestriction DROP CONSTRAINT IF EXISTS wagtailcore_pageviewrestriction_pkey;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_pageviewrestriction_groups DROP CONSTRAINT IF EXISTS wagtailcore_pageviewrestriction_groups_pkey;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_pageviewrestriction_groups DROP CONSTRAINT IF EXISTS wagtailcore_pageviewrest_pageviewrestriction_id_g_d23f80bb_uniq;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_pagesubscription DROP CONSTRAINT IF EXISTS wagtailcore_pagesubscription_pkey;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_pagesubscription DROP CONSTRAINT IF EXISTS wagtailcore_pagesubscription_page_id_user_id_0cef73ed_uniq;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_revision DROP CONSTRAINT IF EXISTS wagtailcore_pagerevision_pkey;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_pagelogentry DROP CONSTRAINT IF EXISTS wagtailcore_pagelogentry_pkey;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_page DROP CONSTRAINT IF EXISTS wagtailcore_page_translation_key_locale_id_9b041bad_uniq;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_page DROP CONSTRAINT IF EXISTS wagtailcore_page_pkey;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_page DROP CONSTRAINT IF EXISTS wagtailcore_page_path_key;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_modellogentry DROP CONSTRAINT IF EXISTS wagtailcore_modellogentry_pkey;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_locale DROP CONSTRAINT IF EXISTS wagtailcore_locale_pkey;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_locale DROP CONSTRAINT IF EXISTS wagtailcore_locale_language_code_key;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_groupsitepermission DROP CONSTRAINT IF EXISTS wagtailcore_groupsitepermission_pkey;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_groupsitepermission DROP CONSTRAINT IF EXISTS wagtailcore_groupsiteper_group_id_site_id_permiss_a58ee30d_uniq;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_grouppagepermission DROP CONSTRAINT IF EXISTS wagtailcore_grouppagepermission_pkey;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_groupcollectionpermission DROP CONSTRAINT IF EXISTS wagtailcore_groupcollectionpermission_pkey;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_groupcollectionpermission DROP CONSTRAINT IF EXISTS wagtailcore_groupcollect_group_id_collection_id_p_a21cefe9_uniq;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_groupapprovaltask DROP CONSTRAINT IF EXISTS wagtailcore_groupapprovaltask_pkey;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_groupapprovaltask_groups DROP CONSTRAINT IF EXISTS wagtailcore_groupapprovaltask_groups_pkey;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_groupapprovaltask_groups DROP CONSTRAINT IF EXISTS wagtailcore_groupapprova_groupapprovaltask_id_gro_bb5ee7eb_uniq;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_commentreply DROP CONSTRAINT IF EXISTS wagtailcore_commentreply_pkey;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_comment DROP CONSTRAINT IF EXISTS wagtailcore_comment_pkey;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_collectionviewrestriction DROP CONSTRAINT IF EXISTS wagtailcore_collectionviewrestriction_pkey;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_collectionviewrestriction_groups DROP CONSTRAINT IF EXISTS wagtailcore_collectionviewrestriction_groups_pkey;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_collectionviewrestriction_groups DROP CONSTRAINT IF EXISTS wagtailcore_collectionvi_collectionviewrestrictio_988995ae_uniq;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_collection DROP CONSTRAINT IF EXISTS wagtailcore_collection_pkey;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_collection DROP CONSTRAINT IF EXISTS wagtailcore_collection_path_key;
-ALTER TABLE IF EXISTS ONLY public.wagtailadmin_formstate DROP CONSTRAINT IF EXISTS wagtailadmin_formstate_pkey;
-ALTER TABLE IF EXISTS ONLY public.wagtailadmin_editingsession DROP CONSTRAINT IF EXISTS wagtailadmin_editingsession_pkey;
-ALTER TABLE IF EXISTS ONLY public.wagtailadmin_admin DROP CONSTRAINT IF EXISTS wagtailadmin_admin_pkey;
-ALTER TABLE IF EXISTS ONLY public.wagtailcore_grouppagepermission DROP CONSTRAINT IF EXISTS unique_permission;
-ALTER TABLE IF EXISTS ONLY public.taggit_taggeditem DROP CONSTRAINT IF EXISTS taggit_taggeditem_pkey;
-ALTER TABLE IF EXISTS ONLY public.taggit_taggeditem DROP CONSTRAINT IF EXISTS taggit_taggeditem_content_type_id_object_id_tag_id_4bb97a8e_uni;
-ALTER TABLE IF EXISTS ONLY public.taggit_tag DROP CONSTRAINT IF EXISTS taggit_tag_slug_key;
-ALTER TABLE IF EXISTS ONLY public.taggit_tag DROP CONSTRAINT IF EXISTS taggit_tag_pkey;
-ALTER TABLE IF EXISTS ONLY public.taggit_tag DROP CONSTRAINT IF EXISTS taggit_tag_name_key;
-ALTER TABLE IF EXISTS ONLY public.partner_partnerpage DROP CONSTRAINT IF EXISTS partner_partnerpage_pkey;
-ALTER TABLE IF EXISTS ONLY public.partner_partneritem DROP CONSTRAINT IF EXISTS partner_partneritem_pkey;
-ALTER TABLE IF EXISTS ONLY public.home_homeworkfacilityitem DROP CONSTRAINT IF EXISTS home_homeworkfacilityitem_pkey;
-ALTER TABLE IF EXISTS ONLY public.home_hometestimonialitem DROP CONSTRAINT IF EXISTS home_hometestimonialitem_pkey;
-ALTER TABLE IF EXISTS ONLY public.home_homepage DROP CONSTRAINT IF EXISTS home_homepage_pkey;
-ALTER TABLE IF EXISTS ONLY public.home_homefeatureitem DROP CONSTRAINT IF EXISTS home_homefeatureitem_pkey;
-ALTER TABLE IF EXISTS ONLY public.home_homefaqitem DROP CONSTRAINT IF EXISTS home_homefaqitem_pkey;
-ALTER TABLE IF EXISTS ONLY public.home_homefacilityitem DROP CONSTRAINT IF EXISTS home_homefacilityitem_pkey;
-ALTER TABLE IF EXISTS ONLY public.home_homebenefititem DROP CONSTRAINT IF EXISTS home_homebenefititem_pkey;
-ALTER TABLE IF EXISTS ONLY public.home_globalsettings DROP CONSTRAINT IF EXISTS home_globalsettings_site_id_key;
-ALTER TABLE IF EXISTS ONLY public.home_globalsettings DROP CONSTRAINT IF EXISTS home_globalsettings_pkey;
-ALTER TABLE IF EXISTS ONLY public.features_featurepage DROP CONSTRAINT IF EXISTS features_featurepage_pkey;
-ALTER TABLE IF EXISTS ONLY public.features_featureflowstep DROP CONSTRAINT IF EXISTS features_featureflowstep_pkey;
-ALTER TABLE IF EXISTS ONLY public.features_featuredetailpage DROP CONSTRAINT IF EXISTS features_featuredetailpage_pkey;
-ALTER TABLE IF EXISTS ONLY public.features_featurebenefititem DROP CONSTRAINT IF EXISTS features_featurebenefititem_pkey;
-ALTER TABLE IF EXISTS ONLY public.faqs_faqpage DROP CONSTRAINT IF EXISTS faqs_faqpage_pkey;
-ALTER TABLE IF EXISTS ONLY public.faqs_faqitem DROP CONSTRAINT IF EXISTS faqs_faqitem_pkey;
-ALTER TABLE IF EXISTS ONLY public.django_session DROP CONSTRAINT IF EXISTS django_session_pkey;
-ALTER TABLE IF EXISTS ONLY public.django_migrations DROP CONSTRAINT IF EXISTS django_migrations_pkey;
-ALTER TABLE IF EXISTS ONLY public.django_content_type DROP CONSTRAINT IF EXISTS django_content_type_pkey;
-ALTER TABLE IF EXISTS ONLY public.django_content_type DROP CONSTRAINT IF EXISTS django_content_type_app_label_model_76bd3d3b_uniq;
-ALTER TABLE IF EXISTS ONLY public.django_admin_log DROP CONSTRAINT IF EXISTS django_admin_log_pkey;
-ALTER TABLE IF EXISTS ONLY public.contact_contactpage DROP CONSTRAINT IF EXISTS contact_contactpage_pkey;
-ALTER TABLE IF EXISTS ONLY public.contact_contactlocation DROP CONSTRAINT IF EXISTS contact_contactlocation_pkey;
-ALTER TABLE IF EXISTS ONLY public.contact_contactformsubmission DROP CONSTRAINT IF EXISTS contact_contactformsubmission_pkey;
-ALTER TABLE IF EXISTS ONLY public.blog_blogpage DROP CONSTRAINT IF EXISTS blog_blogpage_pkey;
-ALTER TABLE IF EXISTS ONLY public.blog_blogindexpage DROP CONSTRAINT IF EXISTS blog_blogindexpage_pkey;
-ALTER TABLE IF EXISTS ONLY public.auth_user DROP CONSTRAINT IF EXISTS auth_user_username_key;
-ALTER TABLE IF EXISTS ONLY public.auth_user_user_permissions DROP CONSTRAINT IF EXISTS auth_user_user_permissions_user_id_permission_id_14a6b632_uniq;
-ALTER TABLE IF EXISTS ONLY public.auth_user_user_permissions DROP CONSTRAINT IF EXISTS auth_user_user_permissions_pkey;
-ALTER TABLE IF EXISTS ONLY public.auth_user DROP CONSTRAINT IF EXISTS auth_user_pkey;
-ALTER TABLE IF EXISTS ONLY public.auth_user_groups DROP CONSTRAINT IF EXISTS auth_user_groups_user_id_group_id_94350c0c_uniq;
-ALTER TABLE IF EXISTS ONLY public.auth_user_groups DROP CONSTRAINT IF EXISTS auth_user_groups_pkey;
-ALTER TABLE IF EXISTS ONLY public.auth_permission DROP CONSTRAINT IF EXISTS auth_permission_pkey;
-ALTER TABLE IF EXISTS ONLY public.auth_permission DROP CONSTRAINT IF EXISTS auth_permission_content_type_id_codename_01ab375a_uniq;
-ALTER TABLE IF EXISTS ONLY public.auth_group DROP CONSTRAINT IF EXISTS auth_group_pkey;
-ALTER TABLE IF EXISTS ONLY public.auth_group_permissions DROP CONSTRAINT IF EXISTS auth_group_permissions_pkey;
-ALTER TABLE IF EXISTS ONLY public.auth_group_permissions DROP CONSTRAINT IF EXISTS auth_group_permissions_group_id_permission_id_0cd325b0_uniq;
-ALTER TABLE IF EXISTS ONLY public.auth_group DROP CONSTRAINT IF EXISTS auth_group_name_key;
-ALTER TABLE IF EXISTS ONLY public.about_abouttestimonialitem DROP CONSTRAINT IF EXISTS about_abouttestimonialitem_pkey;
-ALTER TABLE IF EXISTS ONLY public.about_aboutsolutionfeatureitem DROP CONSTRAINT IF EXISTS about_aboutsolutionfeatureitem_pkey;
-ALTER TABLE IF EXISTS ONLY public.about_aboutpage DROP CONSTRAINT IF EXISTS about_aboutpage_pkey;
-ALTER TABLE IF EXISTS ONLY public.about_aboutfaqitem DROP CONSTRAINT IF EXISTS about_aboutfaqitem_pkey;
-ALTER TABLE IF EXISTS ONLY public.about_aboutfacilityitem DROP CONSTRAINT IF EXISTS about_aboutfacilityitem_pkey;
-ALTER TABLE IF EXISTS ONLY public.about_aboutcapabilityitem DROP CONSTRAINT IF EXISTS about_aboutcapabilityitem_pkey;
-ALTER TABLE IF EXISTS ONLY public.about_aboutbenefititem DROP CONSTRAINT IF EXISTS about_aboutbenefititem_pkey;
-DROP TABLE IF EXISTS public.wagtailusers_userprofile;
-DROP TABLE IF EXISTS public.wagtailsearch_indexentry;
-DROP TABLE IF EXISTS public.wagtailredirects_redirect;
-DROP TABLE IF EXISTS public.wagtailimages_rendition;
-DROP TABLE IF EXISTS public.wagtailimages_image;
-DROP TABLE IF EXISTS public.wagtailforms_formsubmission;
-DROP TABLE IF EXISTS public.wagtailembeds_embed;
-DROP TABLE IF EXISTS public.wagtaildocs_document;
-DROP TABLE IF EXISTS public.wagtailcore_workflowtask;
-DROP TABLE IF EXISTS public.wagtailcore_workflowstate;
-DROP TABLE IF EXISTS public.wagtailcore_workflowpage;
-DROP TABLE IF EXISTS public.wagtailcore_workflowcontenttype;
-DROP TABLE IF EXISTS public.wagtailcore_workflow;
-DROP TABLE IF EXISTS public.wagtailcore_uploadedfile;
-DROP TABLE IF EXISTS public.wagtailcore_taskstate;
-DROP TABLE IF EXISTS public.wagtailcore_task;
-DROP TABLE IF EXISTS public.wagtailcore_site;
-DROP TABLE IF EXISTS public.wagtailcore_referenceindex;
-DROP TABLE IF EXISTS public.wagtailcore_pageviewrestriction_groups;
-DROP TABLE IF EXISTS public.wagtailcore_pageviewrestriction;
-DROP TABLE IF EXISTS public.wagtailcore_pagesubscription;
-DROP TABLE IF EXISTS public.wagtailcore_revision;
-DROP TABLE IF EXISTS public.wagtailcore_pagelogentry;
-DROP TABLE IF EXISTS public.wagtailcore_page;
-DROP TABLE IF EXISTS public.wagtailcore_modellogentry;
-DROP TABLE IF EXISTS public.wagtailcore_locale;
-DROP TABLE IF EXISTS public.wagtailcore_groupsitepermission;
-DROP TABLE IF EXISTS public.wagtailcore_grouppagepermission;
-DROP TABLE IF EXISTS public.wagtailcore_groupcollectionpermission;
-DROP TABLE IF EXISTS public.wagtailcore_groupapprovaltask_groups;
-DROP TABLE IF EXISTS public.wagtailcore_groupapprovaltask;
-DROP TABLE IF EXISTS public.wagtailcore_commentreply;
-DROP TABLE IF EXISTS public.wagtailcore_comment;
-DROP TABLE IF EXISTS public.wagtailcore_collectionviewrestriction_groups;
-DROP TABLE IF EXISTS public.wagtailcore_collectionviewrestriction;
-DROP TABLE IF EXISTS public.wagtailcore_collection;
-DROP TABLE IF EXISTS public.wagtailadmin_formstate;
-DROP TABLE IF EXISTS public.wagtailadmin_editingsession;
-DROP TABLE IF EXISTS public.wagtailadmin_admin;
-DROP TABLE IF EXISTS public.taggit_taggeditem;
-DROP TABLE IF EXISTS public.taggit_tag;
-DROP TABLE IF EXISTS public.partner_partnerpage;
-DROP TABLE IF EXISTS public.partner_partneritem;
-DROP TABLE IF EXISTS public.home_homeworkfacilityitem;
-DROP TABLE IF EXISTS public.home_hometestimonialitem;
-DROP TABLE IF EXISTS public.home_homepage;
-DROP TABLE IF EXISTS public.home_homefeatureitem;
-DROP TABLE IF EXISTS public.home_homefaqitem;
-DROP TABLE IF EXISTS public.home_homefacilityitem;
-DROP TABLE IF EXISTS public.home_homebenefititem;
-DROP TABLE IF EXISTS public.home_globalsettings;
-DROP TABLE IF EXISTS public.features_featurepage;
-DROP TABLE IF EXISTS public.features_featureflowstep;
-DROP TABLE IF EXISTS public.features_featuredetailpage;
-DROP TABLE IF EXISTS public.features_featurebenefititem;
-DROP TABLE IF EXISTS public.faqs_faqpage;
-DROP TABLE IF EXISTS public.faqs_faqitem;
-DROP TABLE IF EXISTS public.django_session;
-DROP TABLE IF EXISTS public.django_migrations;
-DROP TABLE IF EXISTS public.django_content_type;
-DROP TABLE IF EXISTS public.django_admin_log;
-DROP TABLE IF EXISTS public.contact_contactpage;
-DROP TABLE IF EXISTS public.contact_contactlocation;
-DROP TABLE IF EXISTS public.contact_contactformsubmission;
-DROP TABLE IF EXISTS public.blog_blogpage;
-DROP TABLE IF EXISTS public.blog_blogindexpage;
-DROP TABLE IF EXISTS public.auth_user_user_permissions;
-DROP TABLE IF EXISTS public.auth_user_groups;
-DROP TABLE IF EXISTS public.auth_user;
-DROP TABLE IF EXISTS public.auth_permission;
-DROP TABLE IF EXISTS public.auth_group_permissions;
-DROP TABLE IF EXISTS public.auth_group;
-DROP TABLE IF EXISTS public.about_abouttestimonialitem;
-DROP TABLE IF EXISTS public.about_aboutsolutionfeatureitem;
-DROP TABLE IF EXISTS public.about_aboutpage;
-DROP TABLE IF EXISTS public.about_aboutfaqitem;
-DROP TABLE IF EXISTS public.about_aboutfacilityitem;
-DROP TABLE IF EXISTS public.about_aboutcapabilityitem;
-DROP TABLE IF EXISTS public.about_aboutbenefititem;
 SET default_tablespace = '';
 
 SET default_table_access_method = heap;
 
 --
--- Name: about_aboutbenefititem; Type: TABLE; Schema: public; Owner: -
+-- Name: about_aboutbenefititem; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.about_aboutbenefititem (
@@ -547,8 +35,10 @@ CREATE TABLE public.about_aboutbenefititem (
 );
 
 
+ALTER TABLE public.about_aboutbenefititem OWNER TO postgres;
+
 --
--- Name: about_aboutbenefititem_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: about_aboutbenefititem_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.about_aboutbenefititem ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -562,7 +52,7 @@ ALTER TABLE public.about_aboutbenefititem ALTER COLUMN id ADD GENERATED BY DEFAU
 
 
 --
--- Name: about_aboutcapabilityitem; Type: TABLE; Schema: public; Owner: -
+-- Name: about_aboutcapabilityitem; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.about_aboutcapabilityitem (
@@ -575,8 +65,10 @@ CREATE TABLE public.about_aboutcapabilityitem (
 );
 
 
+ALTER TABLE public.about_aboutcapabilityitem OWNER TO postgres;
+
 --
--- Name: about_aboutcapabilityitem_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: about_aboutcapabilityitem_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.about_aboutcapabilityitem ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -590,7 +82,7 @@ ALTER TABLE public.about_aboutcapabilityitem ALTER COLUMN id ADD GENERATED BY DE
 
 
 --
--- Name: about_aboutfacilityitem; Type: TABLE; Schema: public; Owner: -
+-- Name: about_aboutfacilityitem; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.about_aboutfacilityitem (
@@ -602,8 +94,10 @@ CREATE TABLE public.about_aboutfacilityitem (
 );
 
 
+ALTER TABLE public.about_aboutfacilityitem OWNER TO postgres;
+
 --
--- Name: about_aboutfacilityitem_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: about_aboutfacilityitem_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.about_aboutfacilityitem ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -617,7 +111,7 @@ ALTER TABLE public.about_aboutfacilityitem ALTER COLUMN id ADD GENERATED BY DEFA
 
 
 --
--- Name: about_aboutfaqitem; Type: TABLE; Schema: public; Owner: -
+-- Name: about_aboutfaqitem; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.about_aboutfaqitem (
@@ -629,8 +123,10 @@ CREATE TABLE public.about_aboutfaqitem (
 );
 
 
+ALTER TABLE public.about_aboutfaqitem OWNER TO postgres;
+
 --
--- Name: about_aboutfaqitem_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: about_aboutfaqitem_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.about_aboutfaqitem ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -644,7 +140,7 @@ ALTER TABLE public.about_aboutfaqitem ALTER COLUMN id ADD GENERATED BY DEFAULT A
 
 
 --
--- Name: about_aboutpage; Type: TABLE; Schema: public; Owner: -
+-- Name: about_aboutpage; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.about_aboutpage (
@@ -691,8 +187,10 @@ CREATE TABLE public.about_aboutpage (
 );
 
 
+ALTER TABLE public.about_aboutpage OWNER TO postgres;
+
 --
--- Name: about_aboutsolutionfeatureitem; Type: TABLE; Schema: public; Owner: -
+-- Name: about_aboutsolutionfeatureitem; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.about_aboutsolutionfeatureitem (
@@ -703,8 +201,10 @@ CREATE TABLE public.about_aboutsolutionfeatureitem (
 );
 
 
+ALTER TABLE public.about_aboutsolutionfeatureitem OWNER TO postgres;
+
 --
--- Name: about_aboutsolutionfeatureitem_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: about_aboutsolutionfeatureitem_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.about_aboutsolutionfeatureitem ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -718,7 +218,7 @@ ALTER TABLE public.about_aboutsolutionfeatureitem ALTER COLUMN id ADD GENERATED 
 
 
 --
--- Name: about_abouttestimonialitem; Type: TABLE; Schema: public; Owner: -
+-- Name: about_abouttestimonialitem; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.about_abouttestimonialitem (
@@ -731,8 +231,10 @@ CREATE TABLE public.about_abouttestimonialitem (
 );
 
 
+ALTER TABLE public.about_abouttestimonialitem OWNER TO postgres;
+
 --
--- Name: about_abouttestimonialitem_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: about_abouttestimonialitem_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.about_abouttestimonialitem ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -746,7 +248,7 @@ ALTER TABLE public.about_abouttestimonialitem ALTER COLUMN id ADD GENERATED BY D
 
 
 --
--- Name: auth_group; Type: TABLE; Schema: public; Owner: -
+-- Name: auth_group; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.auth_group (
@@ -755,8 +257,10 @@ CREATE TABLE public.auth_group (
 );
 
 
+ALTER TABLE public.auth_group OWNER TO postgres;
+
 --
--- Name: auth_group_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: auth_group_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.auth_group ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -770,7 +274,7 @@ ALTER TABLE public.auth_group ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTI
 
 
 --
--- Name: auth_group_permissions; Type: TABLE; Schema: public; Owner: -
+-- Name: auth_group_permissions; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.auth_group_permissions (
@@ -780,8 +284,10 @@ CREATE TABLE public.auth_group_permissions (
 );
 
 
+ALTER TABLE public.auth_group_permissions OWNER TO postgres;
+
 --
--- Name: auth_group_permissions_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: auth_group_permissions_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.auth_group_permissions ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -795,7 +301,7 @@ ALTER TABLE public.auth_group_permissions ALTER COLUMN id ADD GENERATED BY DEFAU
 
 
 --
--- Name: auth_permission; Type: TABLE; Schema: public; Owner: -
+-- Name: auth_permission; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.auth_permission (
@@ -806,8 +312,10 @@ CREATE TABLE public.auth_permission (
 );
 
 
+ALTER TABLE public.auth_permission OWNER TO postgres;
+
 --
--- Name: auth_permission_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: auth_permission_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.auth_permission ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -821,7 +329,7 @@ ALTER TABLE public.auth_permission ALTER COLUMN id ADD GENERATED BY DEFAULT AS I
 
 
 --
--- Name: auth_user; Type: TABLE; Schema: public; Owner: -
+-- Name: auth_user; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.auth_user (
@@ -839,8 +347,10 @@ CREATE TABLE public.auth_user (
 );
 
 
+ALTER TABLE public.auth_user OWNER TO postgres;
+
 --
--- Name: auth_user_groups; Type: TABLE; Schema: public; Owner: -
+-- Name: auth_user_groups; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.auth_user_groups (
@@ -850,8 +360,10 @@ CREATE TABLE public.auth_user_groups (
 );
 
 
+ALTER TABLE public.auth_user_groups OWNER TO postgres;
+
 --
--- Name: auth_user_groups_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: auth_user_groups_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.auth_user_groups ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -865,7 +377,7 @@ ALTER TABLE public.auth_user_groups ALTER COLUMN id ADD GENERATED BY DEFAULT AS 
 
 
 --
--- Name: auth_user_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: auth_user_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.auth_user ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -879,7 +391,7 @@ ALTER TABLE public.auth_user ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTIT
 
 
 --
--- Name: auth_user_user_permissions; Type: TABLE; Schema: public; Owner: -
+-- Name: auth_user_user_permissions; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.auth_user_user_permissions (
@@ -889,8 +401,10 @@ CREATE TABLE public.auth_user_user_permissions (
 );
 
 
+ALTER TABLE public.auth_user_user_permissions OWNER TO postgres;
+
 --
--- Name: auth_user_user_permissions_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: auth_user_user_permissions_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.auth_user_user_permissions ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -904,7 +418,7 @@ ALTER TABLE public.auth_user_user_permissions ALTER COLUMN id ADD GENERATED BY D
 
 
 --
--- Name: blog_blogindexpage; Type: TABLE; Schema: public; Owner: -
+-- Name: blog_blogindexpage; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.blog_blogindexpage (
@@ -914,8 +428,10 @@ CREATE TABLE public.blog_blogindexpage (
 );
 
 
+ALTER TABLE public.blog_blogindexpage OWNER TO postgres;
+
 --
--- Name: blog_blogpage; Type: TABLE; Schema: public; Owner: -
+-- Name: blog_blogpage; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.blog_blogpage (
@@ -928,8 +444,10 @@ CREATE TABLE public.blog_blogpage (
 );
 
 
+ALTER TABLE public.blog_blogpage OWNER TO postgres;
+
 --
--- Name: contact_contactformsubmission; Type: TABLE; Schema: public; Owner: -
+-- Name: contact_contactformsubmission; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.contact_contactformsubmission (
@@ -944,8 +462,10 @@ CREATE TABLE public.contact_contactformsubmission (
 );
 
 
+ALTER TABLE public.contact_contactformsubmission OWNER TO postgres;
+
 --
--- Name: contact_contactformsubmission_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: contact_contactformsubmission_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.contact_contactformsubmission ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -959,7 +479,7 @@ ALTER TABLE public.contact_contactformsubmission ALTER COLUMN id ADD GENERATED B
 
 
 --
--- Name: contact_contactlocation; Type: TABLE; Schema: public; Owner: -
+-- Name: contact_contactlocation; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.contact_contactlocation (
@@ -973,8 +493,10 @@ CREATE TABLE public.contact_contactlocation (
 );
 
 
+ALTER TABLE public.contact_contactlocation OWNER TO postgres;
+
 --
--- Name: contact_contactlocation_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: contact_contactlocation_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.contact_contactlocation ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -988,7 +510,7 @@ ALTER TABLE public.contact_contactlocation ALTER COLUMN id ADD GENERATED BY DEFA
 
 
 --
--- Name: contact_contactpage; Type: TABLE; Schema: public; Owner: -
+-- Name: contact_contactpage; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.contact_contactpage (
@@ -1010,8 +532,10 @@ CREATE TABLE public.contact_contactpage (
 );
 
 
+ALTER TABLE public.contact_contactpage OWNER TO postgres;
+
 --
--- Name: django_admin_log; Type: TABLE; Schema: public; Owner: -
+-- Name: django_admin_log; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.django_admin_log (
@@ -1027,8 +551,10 @@ CREATE TABLE public.django_admin_log (
 );
 
 
+ALTER TABLE public.django_admin_log OWNER TO postgres;
+
 --
--- Name: django_admin_log_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: django_admin_log_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.django_admin_log ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -1042,7 +568,7 @@ ALTER TABLE public.django_admin_log ALTER COLUMN id ADD GENERATED BY DEFAULT AS 
 
 
 --
--- Name: django_content_type; Type: TABLE; Schema: public; Owner: -
+-- Name: django_content_type; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.django_content_type (
@@ -1052,8 +578,10 @@ CREATE TABLE public.django_content_type (
 );
 
 
+ALTER TABLE public.django_content_type OWNER TO postgres;
+
 --
--- Name: django_content_type_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: django_content_type_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.django_content_type ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -1067,7 +595,7 @@ ALTER TABLE public.django_content_type ALTER COLUMN id ADD GENERATED BY DEFAULT 
 
 
 --
--- Name: django_migrations; Type: TABLE; Schema: public; Owner: -
+-- Name: django_migrations; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.django_migrations (
@@ -1078,8 +606,10 @@ CREATE TABLE public.django_migrations (
 );
 
 
+ALTER TABLE public.django_migrations OWNER TO postgres;
+
 --
--- Name: django_migrations_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: django_migrations_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.django_migrations ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -1093,7 +623,7 @@ ALTER TABLE public.django_migrations ALTER COLUMN id ADD GENERATED BY DEFAULT AS
 
 
 --
--- Name: django_session; Type: TABLE; Schema: public; Owner: -
+-- Name: django_session; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.django_session (
@@ -1103,8 +633,10 @@ CREATE TABLE public.django_session (
 );
 
 
+ALTER TABLE public.django_session OWNER TO postgres;
+
 --
--- Name: faqs_faqitem; Type: TABLE; Schema: public; Owner: -
+-- Name: faqs_faqitem; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.faqs_faqitem (
@@ -1118,8 +650,10 @@ CREATE TABLE public.faqs_faqitem (
 );
 
 
+ALTER TABLE public.faqs_faqitem OWNER TO postgres;
+
 --
--- Name: faqs_faqitem_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: faqs_faqitem_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.faqs_faqitem ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -1133,7 +667,7 @@ ALTER TABLE public.faqs_faqitem ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDEN
 
 
 --
--- Name: faqs_faqpage; Type: TABLE; Schema: public; Owner: -
+-- Name: faqs_faqpage; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.faqs_faqpage (
@@ -1147,8 +681,10 @@ CREATE TABLE public.faqs_faqpage (
 );
 
 
+ALTER TABLE public.faqs_faqpage OWNER TO postgres;
+
 --
--- Name: features_featurebenefititem; Type: TABLE; Schema: public; Owner: -
+-- Name: features_featurebenefititem; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.features_featurebenefititem (
@@ -1161,8 +697,10 @@ CREATE TABLE public.features_featurebenefititem (
 );
 
 
+ALTER TABLE public.features_featurebenefititem OWNER TO postgres;
+
 --
--- Name: features_featurebenefititem_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: features_featurebenefititem_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.features_featurebenefititem ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -1176,7 +714,7 @@ ALTER TABLE public.features_featurebenefititem ALTER COLUMN id ADD GENERATED BY 
 
 
 --
--- Name: features_featuredetailpage; Type: TABLE; Schema: public; Owner: -
+-- Name: features_featuredetailpage; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.features_featuredetailpage (
@@ -1194,8 +732,10 @@ CREATE TABLE public.features_featuredetailpage (
 );
 
 
+ALTER TABLE public.features_featuredetailpage OWNER TO postgres;
+
 --
--- Name: features_featureflowstep; Type: TABLE; Schema: public; Owner: -
+-- Name: features_featureflowstep; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.features_featureflowstep (
@@ -1210,8 +750,10 @@ CREATE TABLE public.features_featureflowstep (
 );
 
 
+ALTER TABLE public.features_featureflowstep OWNER TO postgres;
+
 --
--- Name: features_featureflowstep_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: features_featureflowstep_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.features_featureflowstep ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -1225,7 +767,7 @@ ALTER TABLE public.features_featureflowstep ALTER COLUMN id ADD GENERATED BY DEF
 
 
 --
--- Name: features_featurepage; Type: TABLE; Schema: public; Owner: -
+-- Name: features_featurepage; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.features_featurepage (
@@ -1235,12 +777,15 @@ CREATE TABLE public.features_featurepage (
     cta_title character varying(500) NOT NULL,
     cta_description text NOT NULL,
     heading character varying(500) NOT NULL,
-    header_bg_image_id integer
+    header_bg_image_id integer,
+    cta_image_id integer
 );
 
 
+ALTER TABLE public.features_featurepage OWNER TO postgres;
+
 --
--- Name: home_globalsettings; Type: TABLE; Schema: public; Owner: -
+-- Name: home_globalsettings; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.home_globalsettings (
@@ -1258,8 +803,10 @@ CREATE TABLE public.home_globalsettings (
 );
 
 
+ALTER TABLE public.home_globalsettings OWNER TO postgres;
+
 --
--- Name: home_globalsettings_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: home_globalsettings_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.home_globalsettings ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -1273,7 +820,7 @@ ALTER TABLE public.home_globalsettings ALTER COLUMN id ADD GENERATED BY DEFAULT 
 
 
 --
--- Name: home_homebenefititem; Type: TABLE; Schema: public; Owner: -
+-- Name: home_homebenefititem; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.home_homebenefititem (
@@ -1284,8 +831,10 @@ CREATE TABLE public.home_homebenefititem (
 );
 
 
+ALTER TABLE public.home_homebenefititem OWNER TO postgres;
+
 --
--- Name: home_homebenefititem_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: home_homebenefititem_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.home_homebenefititem ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -1299,7 +848,7 @@ ALTER TABLE public.home_homebenefititem ALTER COLUMN id ADD GENERATED BY DEFAULT
 
 
 --
--- Name: home_homefacilityitem; Type: TABLE; Schema: public; Owner: -
+-- Name: home_homefacilityitem; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.home_homefacilityitem (
@@ -1311,8 +860,10 @@ CREATE TABLE public.home_homefacilityitem (
 );
 
 
+ALTER TABLE public.home_homefacilityitem OWNER TO postgres;
+
 --
--- Name: home_homefacilityitem_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: home_homefacilityitem_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.home_homefacilityitem ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -1326,7 +877,7 @@ ALTER TABLE public.home_homefacilityitem ALTER COLUMN id ADD GENERATED BY DEFAUL
 
 
 --
--- Name: home_homefaqitem; Type: TABLE; Schema: public; Owner: -
+-- Name: home_homefaqitem; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.home_homefaqitem (
@@ -1338,8 +889,10 @@ CREATE TABLE public.home_homefaqitem (
 );
 
 
+ALTER TABLE public.home_homefaqitem OWNER TO postgres;
+
 --
--- Name: home_homefaqitem_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: home_homefaqitem_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.home_homefaqitem ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -1353,7 +906,7 @@ ALTER TABLE public.home_homefaqitem ALTER COLUMN id ADD GENERATED BY DEFAULT AS 
 
 
 --
--- Name: home_homefeatureitem; Type: TABLE; Schema: public; Owner: -
+-- Name: home_homefeatureitem; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.home_homefeatureitem (
@@ -1366,8 +919,10 @@ CREATE TABLE public.home_homefeatureitem (
 );
 
 
+ALTER TABLE public.home_homefeatureitem OWNER TO postgres;
+
 --
--- Name: home_homefeatureitem_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: home_homefeatureitem_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.home_homefeatureitem ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -1381,7 +936,7 @@ ALTER TABLE public.home_homefeatureitem ALTER COLUMN id ADD GENERATED BY DEFAULT
 
 
 --
--- Name: home_homepage; Type: TABLE; Schema: public; Owner: -
+-- Name: home_homepage; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.home_homepage (
@@ -1449,8 +1004,10 @@ CREATE TABLE public.home_homepage (
 );
 
 
+ALTER TABLE public.home_homepage OWNER TO postgres;
+
 --
--- Name: home_hometestimonialitem; Type: TABLE; Schema: public; Owner: -
+-- Name: home_hometestimonialitem; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.home_hometestimonialitem (
@@ -1464,8 +1021,10 @@ CREATE TABLE public.home_hometestimonialitem (
 );
 
 
+ALTER TABLE public.home_hometestimonialitem OWNER TO postgres;
+
 --
--- Name: home_hometestimonialitem_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: home_hometestimonialitem_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.home_hometestimonialitem ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -1479,7 +1038,7 @@ ALTER TABLE public.home_hometestimonialitem ALTER COLUMN id ADD GENERATED BY DEF
 
 
 --
--- Name: home_homeworkfacilityitem; Type: TABLE; Schema: public; Owner: -
+-- Name: home_homeworkfacilityitem; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.home_homeworkfacilityitem (
@@ -1492,8 +1051,10 @@ CREATE TABLE public.home_homeworkfacilityitem (
 );
 
 
+ALTER TABLE public.home_homeworkfacilityitem OWNER TO postgres;
+
 --
--- Name: home_homeworkfacilityitem_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: home_homeworkfacilityitem_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.home_homeworkfacilityitem ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -1507,7 +1068,7 @@ ALTER TABLE public.home_homeworkfacilityitem ALTER COLUMN id ADD GENERATED BY DE
 
 
 --
--- Name: partner_partneritem; Type: TABLE; Schema: public; Owner: -
+-- Name: partner_partneritem; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.partner_partneritem (
@@ -1523,8 +1084,10 @@ CREATE TABLE public.partner_partneritem (
 );
 
 
+ALTER TABLE public.partner_partneritem OWNER TO postgres;
+
 --
--- Name: partner_partneritem_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: partner_partneritem_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.partner_partneritem ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -1538,7 +1101,7 @@ ALTER TABLE public.partner_partneritem ALTER COLUMN id ADD GENERATED BY DEFAULT 
 
 
 --
--- Name: partner_partnerpage; Type: TABLE; Schema: public; Owner: -
+-- Name: partner_partnerpage; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.partner_partnerpage (
@@ -1560,8 +1123,10 @@ CREATE TABLE public.partner_partnerpage (
 );
 
 
+ALTER TABLE public.partner_partnerpage OWNER TO postgres;
+
 --
--- Name: taggit_tag; Type: TABLE; Schema: public; Owner: -
+-- Name: taggit_tag; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.taggit_tag (
@@ -1571,8 +1136,10 @@ CREATE TABLE public.taggit_tag (
 );
 
 
+ALTER TABLE public.taggit_tag OWNER TO postgres;
+
 --
--- Name: taggit_tag_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: taggit_tag_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.taggit_tag ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -1586,7 +1153,7 @@ ALTER TABLE public.taggit_tag ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTI
 
 
 --
--- Name: taggit_taggeditem; Type: TABLE; Schema: public; Owner: -
+-- Name: taggit_taggeditem; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.taggit_taggeditem (
@@ -1597,8 +1164,10 @@ CREATE TABLE public.taggit_taggeditem (
 );
 
 
+ALTER TABLE public.taggit_taggeditem OWNER TO postgres;
+
 --
--- Name: taggit_taggeditem_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: taggit_taggeditem_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.taggit_taggeditem ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -1612,7 +1181,7 @@ ALTER TABLE public.taggit_taggeditem ALTER COLUMN id ADD GENERATED BY DEFAULT AS
 
 
 --
--- Name: wagtailadmin_admin; Type: TABLE; Schema: public; Owner: -
+-- Name: wagtailadmin_admin; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.wagtailadmin_admin (
@@ -1620,8 +1189,10 @@ CREATE TABLE public.wagtailadmin_admin (
 );
 
 
+ALTER TABLE public.wagtailadmin_admin OWNER TO postgres;
+
 --
--- Name: wagtailadmin_admin_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: wagtailadmin_admin_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.wagtailadmin_admin ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -1635,7 +1206,7 @@ ALTER TABLE public.wagtailadmin_admin ALTER COLUMN id ADD GENERATED BY DEFAULT A
 
 
 --
--- Name: wagtailadmin_editingsession; Type: TABLE; Schema: public; Owner: -
+-- Name: wagtailadmin_editingsession; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.wagtailadmin_editingsession (
@@ -1648,8 +1219,10 @@ CREATE TABLE public.wagtailadmin_editingsession (
 );
 
 
+ALTER TABLE public.wagtailadmin_editingsession OWNER TO postgres;
+
 --
--- Name: wagtailadmin_editingsession_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: wagtailadmin_editingsession_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.wagtailadmin_editingsession ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -1663,7 +1236,7 @@ ALTER TABLE public.wagtailadmin_editingsession ALTER COLUMN id ADD GENERATED BY 
 
 
 --
--- Name: wagtailadmin_formstate; Type: TABLE; Schema: public; Owner: -
+-- Name: wagtailadmin_formstate; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.wagtailadmin_formstate (
@@ -1677,8 +1250,10 @@ CREATE TABLE public.wagtailadmin_formstate (
 );
 
 
+ALTER TABLE public.wagtailadmin_formstate OWNER TO postgres;
+
 --
--- Name: wagtailadmin_formstate_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: wagtailadmin_formstate_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.wagtailadmin_formstate ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -1692,7 +1267,7 @@ ALTER TABLE public.wagtailadmin_formstate ALTER COLUMN id ADD GENERATED BY DEFAU
 
 
 --
--- Name: wagtailcore_collection; Type: TABLE; Schema: public; Owner: -
+-- Name: wagtailcore_collection; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.wagtailcore_collection (
@@ -1706,8 +1281,10 @@ CREATE TABLE public.wagtailcore_collection (
 );
 
 
+ALTER TABLE public.wagtailcore_collection OWNER TO postgres;
+
 --
--- Name: wagtailcore_collection_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: wagtailcore_collection_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.wagtailcore_collection ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -1721,7 +1298,7 @@ ALTER TABLE public.wagtailcore_collection ALTER COLUMN id ADD GENERATED BY DEFAU
 
 
 --
--- Name: wagtailcore_collectionviewrestriction; Type: TABLE; Schema: public; Owner: -
+-- Name: wagtailcore_collectionviewrestriction; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.wagtailcore_collectionviewrestriction (
@@ -1732,8 +1309,10 @@ CREATE TABLE public.wagtailcore_collectionviewrestriction (
 );
 
 
+ALTER TABLE public.wagtailcore_collectionviewrestriction OWNER TO postgres;
+
 --
--- Name: wagtailcore_collectionviewrestriction_groups; Type: TABLE; Schema: public; Owner: -
+-- Name: wagtailcore_collectionviewrestriction_groups; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.wagtailcore_collectionviewrestriction_groups (
@@ -1743,8 +1322,10 @@ CREATE TABLE public.wagtailcore_collectionviewrestriction_groups (
 );
 
 
+ALTER TABLE public.wagtailcore_collectionviewrestriction_groups OWNER TO postgres;
+
 --
--- Name: wagtailcore_collectionviewrestriction_groups_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: wagtailcore_collectionviewrestriction_groups_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.wagtailcore_collectionviewrestriction_groups ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -1758,7 +1339,7 @@ ALTER TABLE public.wagtailcore_collectionviewrestriction_groups ALTER COLUMN id 
 
 
 --
--- Name: wagtailcore_collectionviewrestriction_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: wagtailcore_collectionviewrestriction_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.wagtailcore_collectionviewrestriction ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -1772,7 +1353,7 @@ ALTER TABLE public.wagtailcore_collectionviewrestriction ALTER COLUMN id ADD GEN
 
 
 --
--- Name: wagtailcore_comment; Type: TABLE; Schema: public; Owner: -
+-- Name: wagtailcore_comment; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.wagtailcore_comment (
@@ -1790,8 +1371,10 @@ CREATE TABLE public.wagtailcore_comment (
 );
 
 
+ALTER TABLE public.wagtailcore_comment OWNER TO postgres;
+
 --
--- Name: wagtailcore_comment_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: wagtailcore_comment_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.wagtailcore_comment ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -1805,7 +1388,7 @@ ALTER TABLE public.wagtailcore_comment ALTER COLUMN id ADD GENERATED BY DEFAULT 
 
 
 --
--- Name: wagtailcore_commentreply; Type: TABLE; Schema: public; Owner: -
+-- Name: wagtailcore_commentreply; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.wagtailcore_commentreply (
@@ -1818,8 +1401,10 @@ CREATE TABLE public.wagtailcore_commentreply (
 );
 
 
+ALTER TABLE public.wagtailcore_commentreply OWNER TO postgres;
+
 --
--- Name: wagtailcore_commentreply_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: wagtailcore_commentreply_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.wagtailcore_commentreply ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -1833,7 +1418,7 @@ ALTER TABLE public.wagtailcore_commentreply ALTER COLUMN id ADD GENERATED BY DEF
 
 
 --
--- Name: wagtailcore_groupapprovaltask; Type: TABLE; Schema: public; Owner: -
+-- Name: wagtailcore_groupapprovaltask; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.wagtailcore_groupapprovaltask (
@@ -1841,8 +1426,10 @@ CREATE TABLE public.wagtailcore_groupapprovaltask (
 );
 
 
+ALTER TABLE public.wagtailcore_groupapprovaltask OWNER TO postgres;
+
 --
--- Name: wagtailcore_groupapprovaltask_groups; Type: TABLE; Schema: public; Owner: -
+-- Name: wagtailcore_groupapprovaltask_groups; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.wagtailcore_groupapprovaltask_groups (
@@ -1852,8 +1439,10 @@ CREATE TABLE public.wagtailcore_groupapprovaltask_groups (
 );
 
 
+ALTER TABLE public.wagtailcore_groupapprovaltask_groups OWNER TO postgres;
+
 --
--- Name: wagtailcore_groupapprovaltask_groups_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: wagtailcore_groupapprovaltask_groups_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.wagtailcore_groupapprovaltask_groups ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -1867,7 +1456,7 @@ ALTER TABLE public.wagtailcore_groupapprovaltask_groups ALTER COLUMN id ADD GENE
 
 
 --
--- Name: wagtailcore_groupcollectionpermission; Type: TABLE; Schema: public; Owner: -
+-- Name: wagtailcore_groupcollectionpermission; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.wagtailcore_groupcollectionpermission (
@@ -1878,8 +1467,10 @@ CREATE TABLE public.wagtailcore_groupcollectionpermission (
 );
 
 
+ALTER TABLE public.wagtailcore_groupcollectionpermission OWNER TO postgres;
+
 --
--- Name: wagtailcore_groupcollectionpermission_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: wagtailcore_groupcollectionpermission_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.wagtailcore_groupcollectionpermission ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -1893,7 +1484,7 @@ ALTER TABLE public.wagtailcore_groupcollectionpermission ALTER COLUMN id ADD GEN
 
 
 --
--- Name: wagtailcore_grouppagepermission; Type: TABLE; Schema: public; Owner: -
+-- Name: wagtailcore_grouppagepermission; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.wagtailcore_grouppagepermission (
@@ -1904,8 +1495,10 @@ CREATE TABLE public.wagtailcore_grouppagepermission (
 );
 
 
+ALTER TABLE public.wagtailcore_grouppagepermission OWNER TO postgres;
+
 --
--- Name: wagtailcore_grouppagepermission_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: wagtailcore_grouppagepermission_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.wagtailcore_grouppagepermission ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -1919,7 +1512,7 @@ ALTER TABLE public.wagtailcore_grouppagepermission ALTER COLUMN id ADD GENERATED
 
 
 --
--- Name: wagtailcore_groupsitepermission; Type: TABLE; Schema: public; Owner: -
+-- Name: wagtailcore_groupsitepermission; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.wagtailcore_groupsitepermission (
@@ -1930,8 +1523,10 @@ CREATE TABLE public.wagtailcore_groupsitepermission (
 );
 
 
+ALTER TABLE public.wagtailcore_groupsitepermission OWNER TO postgres;
+
 --
--- Name: wagtailcore_groupsitepermission_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: wagtailcore_groupsitepermission_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.wagtailcore_groupsitepermission ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -1945,7 +1540,7 @@ ALTER TABLE public.wagtailcore_groupsitepermission ALTER COLUMN id ADD GENERATED
 
 
 --
--- Name: wagtailcore_locale; Type: TABLE; Schema: public; Owner: -
+-- Name: wagtailcore_locale; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.wagtailcore_locale (
@@ -1954,8 +1549,10 @@ CREATE TABLE public.wagtailcore_locale (
 );
 
 
+ALTER TABLE public.wagtailcore_locale OWNER TO postgres;
+
 --
--- Name: wagtailcore_locale_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: wagtailcore_locale_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.wagtailcore_locale ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -1969,7 +1566,7 @@ ALTER TABLE public.wagtailcore_locale ALTER COLUMN id ADD GENERATED BY DEFAULT A
 
 
 --
--- Name: wagtailcore_modellogentry; Type: TABLE; Schema: public; Owner: -
+-- Name: wagtailcore_modellogentry; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.wagtailcore_modellogentry (
@@ -1988,8 +1585,10 @@ CREATE TABLE public.wagtailcore_modellogentry (
 );
 
 
+ALTER TABLE public.wagtailcore_modellogentry OWNER TO postgres;
+
 --
--- Name: wagtailcore_modellogentry_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: wagtailcore_modellogentry_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.wagtailcore_modellogentry ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -2003,7 +1602,7 @@ ALTER TABLE public.wagtailcore_modellogentry ALTER COLUMN id ADD GENERATED BY DE
 
 
 --
--- Name: wagtailcore_page; Type: TABLE; Schema: public; Owner: -
+-- Name: wagtailcore_page; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.wagtailcore_page (
@@ -2041,8 +1640,10 @@ CREATE TABLE public.wagtailcore_page (
 );
 
 
+ALTER TABLE public.wagtailcore_page OWNER TO postgres;
+
 --
--- Name: wagtailcore_page_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: wagtailcore_page_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.wagtailcore_page ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -2056,7 +1657,7 @@ ALTER TABLE public.wagtailcore_page ALTER COLUMN id ADD GENERATED BY DEFAULT AS 
 
 
 --
--- Name: wagtailcore_pagelogentry; Type: TABLE; Schema: public; Owner: -
+-- Name: wagtailcore_pagelogentry; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.wagtailcore_pagelogentry (
@@ -2075,8 +1676,10 @@ CREATE TABLE public.wagtailcore_pagelogentry (
 );
 
 
+ALTER TABLE public.wagtailcore_pagelogentry OWNER TO postgres;
+
 --
--- Name: wagtailcore_pagelogentry_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: wagtailcore_pagelogentry_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.wagtailcore_pagelogentry ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -2090,7 +1693,7 @@ ALTER TABLE public.wagtailcore_pagelogentry ALTER COLUMN id ADD GENERATED BY DEF
 
 
 --
--- Name: wagtailcore_revision; Type: TABLE; Schema: public; Owner: -
+-- Name: wagtailcore_revision; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.wagtailcore_revision (
@@ -2106,8 +1709,10 @@ CREATE TABLE public.wagtailcore_revision (
 );
 
 
+ALTER TABLE public.wagtailcore_revision OWNER TO postgres;
+
 --
--- Name: wagtailcore_pagerevision_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: wagtailcore_pagerevision_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.wagtailcore_revision ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -2121,7 +1726,7 @@ ALTER TABLE public.wagtailcore_revision ALTER COLUMN id ADD GENERATED BY DEFAULT
 
 
 --
--- Name: wagtailcore_pagesubscription; Type: TABLE; Schema: public; Owner: -
+-- Name: wagtailcore_pagesubscription; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.wagtailcore_pagesubscription (
@@ -2132,8 +1737,10 @@ CREATE TABLE public.wagtailcore_pagesubscription (
 );
 
 
+ALTER TABLE public.wagtailcore_pagesubscription OWNER TO postgres;
+
 --
--- Name: wagtailcore_pagesubscription_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: wagtailcore_pagesubscription_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.wagtailcore_pagesubscription ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -2147,7 +1754,7 @@ ALTER TABLE public.wagtailcore_pagesubscription ALTER COLUMN id ADD GENERATED BY
 
 
 --
--- Name: wagtailcore_pageviewrestriction; Type: TABLE; Schema: public; Owner: -
+-- Name: wagtailcore_pageviewrestriction; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.wagtailcore_pageviewrestriction (
@@ -2158,8 +1765,10 @@ CREATE TABLE public.wagtailcore_pageviewrestriction (
 );
 
 
+ALTER TABLE public.wagtailcore_pageviewrestriction OWNER TO postgres;
+
 --
--- Name: wagtailcore_pageviewrestriction_groups; Type: TABLE; Schema: public; Owner: -
+-- Name: wagtailcore_pageviewrestriction_groups; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.wagtailcore_pageviewrestriction_groups (
@@ -2169,8 +1778,10 @@ CREATE TABLE public.wagtailcore_pageviewrestriction_groups (
 );
 
 
+ALTER TABLE public.wagtailcore_pageviewrestriction_groups OWNER TO postgres;
+
 --
--- Name: wagtailcore_pageviewrestriction_groups_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: wagtailcore_pageviewrestriction_groups_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.wagtailcore_pageviewrestriction_groups ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -2184,7 +1795,7 @@ ALTER TABLE public.wagtailcore_pageviewrestriction_groups ALTER COLUMN id ADD GE
 
 
 --
--- Name: wagtailcore_pageviewrestriction_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: wagtailcore_pageviewrestriction_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.wagtailcore_pageviewrestriction ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -2198,7 +1809,7 @@ ALTER TABLE public.wagtailcore_pageviewrestriction ALTER COLUMN id ADD GENERATED
 
 
 --
--- Name: wagtailcore_referenceindex; Type: TABLE; Schema: public; Owner: -
+-- Name: wagtailcore_referenceindex; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.wagtailcore_referenceindex (
@@ -2214,8 +1825,10 @@ CREATE TABLE public.wagtailcore_referenceindex (
 );
 
 
+ALTER TABLE public.wagtailcore_referenceindex OWNER TO postgres;
+
 --
--- Name: wagtailcore_referenceindex_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: wagtailcore_referenceindex_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.wagtailcore_referenceindex ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -2229,7 +1842,7 @@ ALTER TABLE public.wagtailcore_referenceindex ALTER COLUMN id ADD GENERATED BY D
 
 
 --
--- Name: wagtailcore_site; Type: TABLE; Schema: public; Owner: -
+-- Name: wagtailcore_site; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.wagtailcore_site (
@@ -2242,8 +1855,10 @@ CREATE TABLE public.wagtailcore_site (
 );
 
 
+ALTER TABLE public.wagtailcore_site OWNER TO postgres;
+
 --
--- Name: wagtailcore_site_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: wagtailcore_site_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.wagtailcore_site ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -2257,7 +1872,7 @@ ALTER TABLE public.wagtailcore_site ALTER COLUMN id ADD GENERATED BY DEFAULT AS 
 
 
 --
--- Name: wagtailcore_task; Type: TABLE; Schema: public; Owner: -
+-- Name: wagtailcore_task; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.wagtailcore_task (
@@ -2268,8 +1883,10 @@ CREATE TABLE public.wagtailcore_task (
 );
 
 
+ALTER TABLE public.wagtailcore_task OWNER TO postgres;
+
 --
--- Name: wagtailcore_task_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: wagtailcore_task_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.wagtailcore_task ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -2283,7 +1900,7 @@ ALTER TABLE public.wagtailcore_task ALTER COLUMN id ADD GENERATED BY DEFAULT AS 
 
 
 --
--- Name: wagtailcore_taskstate; Type: TABLE; Schema: public; Owner: -
+-- Name: wagtailcore_taskstate; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.wagtailcore_taskstate (
@@ -2300,8 +1917,10 @@ CREATE TABLE public.wagtailcore_taskstate (
 );
 
 
+ALTER TABLE public.wagtailcore_taskstate OWNER TO postgres;
+
 --
--- Name: wagtailcore_taskstate_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: wagtailcore_taskstate_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.wagtailcore_taskstate ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -2315,7 +1934,7 @@ ALTER TABLE public.wagtailcore_taskstate ALTER COLUMN id ADD GENERATED BY DEFAUL
 
 
 --
--- Name: wagtailcore_uploadedfile; Type: TABLE; Schema: public; Owner: -
+-- Name: wagtailcore_uploadedfile; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.wagtailcore_uploadedfile (
@@ -2326,8 +1945,10 @@ CREATE TABLE public.wagtailcore_uploadedfile (
 );
 
 
+ALTER TABLE public.wagtailcore_uploadedfile OWNER TO postgres;
+
 --
--- Name: wagtailcore_uploadedfile_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: wagtailcore_uploadedfile_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.wagtailcore_uploadedfile ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -2341,7 +1962,7 @@ ALTER TABLE public.wagtailcore_uploadedfile ALTER COLUMN id ADD GENERATED BY DEF
 
 
 --
--- Name: wagtailcore_workflow; Type: TABLE; Schema: public; Owner: -
+-- Name: wagtailcore_workflow; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.wagtailcore_workflow (
@@ -2351,8 +1972,10 @@ CREATE TABLE public.wagtailcore_workflow (
 );
 
 
+ALTER TABLE public.wagtailcore_workflow OWNER TO postgres;
+
 --
--- Name: wagtailcore_workflow_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: wagtailcore_workflow_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.wagtailcore_workflow ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -2366,7 +1989,7 @@ ALTER TABLE public.wagtailcore_workflow ALTER COLUMN id ADD GENERATED BY DEFAULT
 
 
 --
--- Name: wagtailcore_workflowcontenttype; Type: TABLE; Schema: public; Owner: -
+-- Name: wagtailcore_workflowcontenttype; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.wagtailcore_workflowcontenttype (
@@ -2375,8 +1998,10 @@ CREATE TABLE public.wagtailcore_workflowcontenttype (
 );
 
 
+ALTER TABLE public.wagtailcore_workflowcontenttype OWNER TO postgres;
+
 --
--- Name: wagtailcore_workflowpage; Type: TABLE; Schema: public; Owner: -
+-- Name: wagtailcore_workflowpage; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.wagtailcore_workflowpage (
@@ -2385,8 +2010,10 @@ CREATE TABLE public.wagtailcore_workflowpage (
 );
 
 
+ALTER TABLE public.wagtailcore_workflowpage OWNER TO postgres;
+
 --
--- Name: wagtailcore_workflowstate; Type: TABLE; Schema: public; Owner: -
+-- Name: wagtailcore_workflowstate; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.wagtailcore_workflowstate (
@@ -2402,8 +2029,10 @@ CREATE TABLE public.wagtailcore_workflowstate (
 );
 
 
+ALTER TABLE public.wagtailcore_workflowstate OWNER TO postgres;
+
 --
--- Name: wagtailcore_workflowstate_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: wagtailcore_workflowstate_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.wagtailcore_workflowstate ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -2417,7 +2046,7 @@ ALTER TABLE public.wagtailcore_workflowstate ALTER COLUMN id ADD GENERATED BY DE
 
 
 --
--- Name: wagtailcore_workflowtask; Type: TABLE; Schema: public; Owner: -
+-- Name: wagtailcore_workflowtask; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.wagtailcore_workflowtask (
@@ -2428,8 +2057,10 @@ CREATE TABLE public.wagtailcore_workflowtask (
 );
 
 
+ALTER TABLE public.wagtailcore_workflowtask OWNER TO postgres;
+
 --
--- Name: wagtailcore_workflowtask_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: wagtailcore_workflowtask_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.wagtailcore_workflowtask ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -2443,7 +2074,7 @@ ALTER TABLE public.wagtailcore_workflowtask ALTER COLUMN id ADD GENERATED BY DEF
 
 
 --
--- Name: wagtaildocs_document; Type: TABLE; Schema: public; Owner: -
+-- Name: wagtaildocs_document; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.wagtaildocs_document (
@@ -2459,8 +2090,10 @@ CREATE TABLE public.wagtaildocs_document (
 );
 
 
+ALTER TABLE public.wagtaildocs_document OWNER TO postgres;
+
 --
--- Name: wagtaildocs_document_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: wagtaildocs_document_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.wagtaildocs_document ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -2474,7 +2107,7 @@ ALTER TABLE public.wagtaildocs_document ALTER COLUMN id ADD GENERATED BY DEFAULT
 
 
 --
--- Name: wagtailembeds_embed; Type: TABLE; Schema: public; Owner: -
+-- Name: wagtailembeds_embed; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.wagtailembeds_embed (
@@ -2495,8 +2128,10 @@ CREATE TABLE public.wagtailembeds_embed (
 );
 
 
+ALTER TABLE public.wagtailembeds_embed OWNER TO postgres;
+
 --
--- Name: wagtailembeds_embed_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: wagtailembeds_embed_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.wagtailembeds_embed ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -2510,7 +2145,7 @@ ALTER TABLE public.wagtailembeds_embed ALTER COLUMN id ADD GENERATED BY DEFAULT 
 
 
 --
--- Name: wagtailforms_formsubmission; Type: TABLE; Schema: public; Owner: -
+-- Name: wagtailforms_formsubmission; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.wagtailforms_formsubmission (
@@ -2521,8 +2156,10 @@ CREATE TABLE public.wagtailforms_formsubmission (
 );
 
 
+ALTER TABLE public.wagtailforms_formsubmission OWNER TO postgres;
+
 --
--- Name: wagtailforms_formsubmission_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: wagtailforms_formsubmission_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.wagtailforms_formsubmission ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -2536,7 +2173,7 @@ ALTER TABLE public.wagtailforms_formsubmission ALTER COLUMN id ADD GENERATED BY 
 
 
 --
--- Name: wagtailimages_image; Type: TABLE; Schema: public; Owner: -
+-- Name: wagtailimages_image; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.wagtailimages_image (
@@ -2563,8 +2200,10 @@ CREATE TABLE public.wagtailimages_image (
 );
 
 
+ALTER TABLE public.wagtailimages_image OWNER TO postgres;
+
 --
--- Name: wagtailimages_image_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: wagtailimages_image_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.wagtailimages_image ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -2578,7 +2217,7 @@ ALTER TABLE public.wagtailimages_image ALTER COLUMN id ADD GENERATED BY DEFAULT 
 
 
 --
--- Name: wagtailimages_rendition; Type: TABLE; Schema: public; Owner: -
+-- Name: wagtailimages_rendition; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.wagtailimages_rendition (
@@ -2592,8 +2231,10 @@ CREATE TABLE public.wagtailimages_rendition (
 );
 
 
+ALTER TABLE public.wagtailimages_rendition OWNER TO postgres;
+
 --
--- Name: wagtailimages_rendition_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: wagtailimages_rendition_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.wagtailimages_rendition ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -2607,7 +2248,7 @@ ALTER TABLE public.wagtailimages_rendition ALTER COLUMN id ADD GENERATED BY DEFA
 
 
 --
--- Name: wagtailredirects_redirect; Type: TABLE; Schema: public; Owner: -
+-- Name: wagtailredirects_redirect; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.wagtailredirects_redirect (
@@ -2623,8 +2264,10 @@ CREATE TABLE public.wagtailredirects_redirect (
 );
 
 
+ALTER TABLE public.wagtailredirects_redirect OWNER TO postgres;
+
 --
--- Name: wagtailredirects_redirect_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: wagtailredirects_redirect_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.wagtailredirects_redirect ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -2638,7 +2281,7 @@ ALTER TABLE public.wagtailredirects_redirect ALTER COLUMN id ADD GENERATED BY DE
 
 
 --
--- Name: wagtailsearch_indexentry; Type: TABLE; Schema: public; Owner: -
+-- Name: wagtailsearch_indexentry; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.wagtailsearch_indexentry (
@@ -2654,8 +2297,10 @@ CREATE TABLE public.wagtailsearch_indexentry (
 );
 
 
+ALTER TABLE public.wagtailsearch_indexentry OWNER TO postgres;
+
 --
--- Name: wagtailsearch_indexentry_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: wagtailsearch_indexentry_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.wagtailsearch_indexentry ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -2669,7 +2314,7 @@ ALTER TABLE public.wagtailsearch_indexentry ALTER COLUMN id ADD GENERATED BY DEF
 
 
 --
--- Name: wagtailusers_userprofile; Type: TABLE; Schema: public; Owner: -
+-- Name: wagtailusers_userprofile; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.wagtailusers_userprofile (
@@ -2690,8 +2335,10 @@ CREATE TABLE public.wagtailusers_userprofile (
 );
 
 
+ALTER TABLE public.wagtailusers_userprofile OWNER TO postgres;
+
 --
--- Name: wagtailusers_userprofile_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+-- Name: wagtailusers_userprofile_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 ALTER TABLE public.wagtailusers_userprofile ALTER COLUMN id ADD GENERATED BY DEFAULT AS IDENTITY (
@@ -2705,7 +2352,7 @@ ALTER TABLE public.wagtailusers_userprofile ALTER COLUMN id ADD GENERATED BY DEF
 
 
 --
--- Data for Name: about_aboutbenefititem; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: about_aboutbenefititem; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.about_aboutbenefititem (id, sort_order, title, page_id) FROM stdin;
@@ -2717,7 +2364,7 @@ COPY public.about_aboutbenefititem (id, sort_order, title, page_id) FROM stdin;
 
 
 --
--- Data for Name: about_aboutcapabilityitem; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: about_aboutcapabilityitem; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.about_aboutcapabilityitem (id, sort_order, title, description, icon_class, page_id) FROM stdin;
@@ -2725,7 +2372,7 @@ COPY public.about_aboutcapabilityitem (id, sort_order, title, description, icon_
 
 
 --
--- Data for Name: about_aboutfacilityitem; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: about_aboutfacilityitem; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.about_aboutfacilityitem (id, sort_order, title, icon_svg, page_id) FROM stdin;
@@ -2739,7 +2386,7 @@ COPY public.about_aboutfacilityitem (id, sort_order, title, icon_svg, page_id) F
 
 
 --
--- Data for Name: about_aboutfaqitem; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: about_aboutfaqitem; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.about_aboutfaqitem (id, sort_order, question, answer, page_id) FROM stdin;
@@ -2747,7 +2394,7 @@ COPY public.about_aboutfaqitem (id, sort_order, question, answer, page_id) FROM 
 
 
 --
--- Data for Name: about_aboutpage; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: about_aboutpage; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.about_aboutpage (page_ptr_id, about_subtitle, about_title, about_description, about_customer_percentage, mission_title, mission_description, vision_title, vision_description, why_subtitle, why_title, why_description, counter1_value, counter1_suffix, counter1_label, counter2_value, counter2_suffix, counter2_label, counter3_value, counter3_suffix, counter3_label, capabilities_description, capabilities_subtitle, capabilities_title, faq_description, faq_subtitle, faq_title, solution_body, solution_cta_link, solution_cta_text, solution_eyebrow, solution_title, story_body_1, story_body_2, story_established, story_eyebrow, story_title, header_bg_image_id, solution_image_id, about_image_id) FROM stdin;
@@ -2756,7 +2403,7 @@ COPY public.about_aboutpage (page_ptr_id, about_subtitle, about_title, about_des
 
 
 --
--- Data for Name: about_aboutsolutionfeatureitem; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: about_aboutsolutionfeatureitem; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.about_aboutsolutionfeatureitem (id, sort_order, title, page_id) FROM stdin;
@@ -2764,7 +2411,7 @@ COPY public.about_aboutsolutionfeatureitem (id, sort_order, title, page_id) FROM
 
 
 --
--- Data for Name: about_abouttestimonialitem; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: about_abouttestimonialitem; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.about_abouttestimonialitem (id, sort_order, author_name, content, rating, page_id) FROM stdin;
@@ -2776,7 +2423,7 @@ COPY public.about_abouttestimonialitem (id, sort_order, author_name, content, ra
 
 
 --
--- Data for Name: auth_group; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: auth_group; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.auth_group (id, name) FROM stdin;
@@ -2786,7 +2433,7 @@ COPY public.auth_group (id, name) FROM stdin;
 
 
 --
--- Data for Name: auth_group_permissions; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: auth_group_permissions; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.auth_group_permissions (id, group_id, permission_id) FROM stdin;
@@ -2812,7 +2459,7 @@ COPY public.auth_group_permissions (id, group_id, permission_id) FROM stdin;
 
 
 --
--- Data for Name: auth_permission; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: auth_permission; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.auth_permission (id, name, content_type_id, codename) FROM stdin;
@@ -3115,7 +2762,7 @@ COPY public.auth_permission (id, name, content_type_id, codename) FROM stdin;
 
 
 --
--- Data for Name: auth_user; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: auth_user; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.auth_user (id, password, last_login, is_superuser, username, first_name, last_name, email, is_staff, is_active, date_joined) FROM stdin;
@@ -3124,7 +2771,7 @@ COPY public.auth_user (id, password, last_login, is_superuser, username, first_n
 
 
 --
--- Data for Name: auth_user_groups; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: auth_user_groups; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.auth_user_groups (id, user_id, group_id) FROM stdin;
@@ -3132,7 +2779,7 @@ COPY public.auth_user_groups (id, user_id, group_id) FROM stdin;
 
 
 --
--- Data for Name: auth_user_user_permissions; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: auth_user_user_permissions; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.auth_user_user_permissions (id, user_id, permission_id) FROM stdin;
@@ -3140,7 +2787,7 @@ COPY public.auth_user_user_permissions (id, user_id, permission_id) FROM stdin;
 
 
 --
--- Data for Name: blog_blogindexpage; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: blog_blogindexpage; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.blog_blogindexpage (page_ptr_id, intro, header_bg_image_id) FROM stdin;
@@ -3149,7 +2796,7 @@ COPY public.blog_blogindexpage (page_ptr_id, intro, header_bg_image_id) FROM std
 
 
 --
--- Data for Name: blog_blogpage; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: blog_blogpage; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.blog_blogpage (page_ptr_id, date, intro, body, author, header_bg_image_id) FROM stdin;
@@ -3161,7 +2808,7 @@ COPY public.blog_blogpage (page_ptr_id, date, intro, body, author, header_bg_ima
 
 
 --
--- Data for Name: contact_contactformsubmission; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: contact_contactformsubmission; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.contact_contactformsubmission (id, name, email, phone, subject, message, submitted_at, attachment) FROM stdin;
@@ -3172,7 +2819,7 @@ COPY public.contact_contactformsubmission (id, name, email, phone, subject, mess
 
 
 --
--- Data for Name: contact_contactlocation; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: contact_contactlocation; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.contact_contactlocation (id, sort_order, title, icon_class, description, sub_description, page_id) FROM stdin;
@@ -3180,7 +2827,7 @@ COPY public.contact_contactlocation (id, sort_order, title, icon_class, descript
 
 
 --
--- Data for Name: contact_contactpage; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: contact_contactpage; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.contact_contactpage (page_ptr_id, section_subtitle, section_title, location_title, location_address, email_title, email_primary, email_secondary, phone_title, phone_primary, phone_secondary, google_maps_embed, form_subtitle, form_title, header_bg_image_id) FROM stdin;
@@ -3189,7 +2836,7 @@ COPY public.contact_contactpage (page_ptr_id, section_subtitle, section_title, l
 
 
 --
--- Data for Name: django_admin_log; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: django_admin_log; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.django_admin_log (id, action_time, object_id, object_repr, action_flag, change_message, content_type_id, user_id) FROM stdin;
@@ -3197,7 +2844,7 @@ COPY public.django_admin_log (id, action_time, object_id, object_repr, action_fl
 
 
 --
--- Data for Name: django_content_type; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: django_content_type; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.django_content_type (id, app_label, model) FROM stdin;
@@ -3278,7 +2925,7 @@ COPY public.django_content_type (id, app_label, model) FROM stdin;
 
 
 --
--- Data for Name: django_migrations; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: django_migrations; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.django_migrations (id, app, name, applied) FROM stdin;
@@ -3526,11 +3173,12 @@ COPY public.django_migrations (id, app, name, applied) FROM stdin;
 242	home	0007_globalsettings_site_favicon	2026-12-05 17:44:20.109926+05
 243	about	0004_aboutpage_solution_image	2026-12-23 14:35:57.999267+05
 244	about	0005_aboutpage_about_image	2026-12-23 15:05:37.081381+05
+245	features	0005_featurepage_cta_image	2026-12-26 19:23:22.807673+05
 \.
 
 
 --
--- Data for Name: django_session; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: django_session; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.django_session (session_key, session_data, expire_date) FROM stdin;
@@ -3548,7 +3196,7 @@ fojdmev4c2xhpxu0vvaf9zigliufj5s7	.eJxVjEEOgjAQRe_StWkGCHSGpXvP0LSdqVRNaygkGuPdlY
 
 
 --
--- Data for Name: faqs_faqitem; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: faqs_faqitem; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.faqs_faqitem (id, sort_order, category, category_slug, question, answer, page_id) FROM stdin;
@@ -3581,16 +3229,16 @@ COPY public.faqs_faqitem (id, sort_order, category, category_slug, question, ans
 
 
 --
--- Data for Name: faqs_faqpage; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: faqs_faqpage; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.faqs_faqpage (page_ptr_id, sidebar_address, sidebar_phone, sidebar_email, faq_description, faq_title, header_bg_image_id) FROM stdin;
-62	Islamabad, Pakistan		info@residenteservices.com	Find answers to common questions about Resident eServices, features, and pricing.	Frequently Asked Questions	5
+62	Pakistan, UAE & US		info@residenteservices.com	Find answers to common questions about Resident eServices, features, and pricing.	Frequently Asked Questions	5
 \.
 
 
 --
--- Data for Name: features_featurebenefititem; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: features_featurebenefititem; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.features_featurebenefititem (id, sort_order, title, description, icon_class, page_id) FROM stdin;
@@ -3636,7 +3284,7 @@ COPY public.features_featurebenefititem (id, sort_order, title, description, ico
 
 
 --
--- Data for Name: features_featuredetailpage; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: features_featuredetailpage; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.features_featuredetailpage (page_ptr_id, tagline, short_description, icon_svg, flow_heading, flow_subheading, body, cta_title, cta_description, illustration_image, header_bg_image_id) FROM stdin;
@@ -3656,7 +3304,7 @@ COPY public.features_featuredetailpage (page_ptr_id, tagline, short_description,
 
 
 --
--- Data for Name: features_featureflowstep; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: features_featureflowstep; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.features_featureflowstep (id, sort_order, step_number, title, description, icon_name, page_id, step_image) FROM stdin;
@@ -3714,16 +3362,16 @@ COPY public.features_featureflowstep (id, sort_order, step_number, title, descri
 
 
 --
--- Data for Name: features_featurepage; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: features_featurepage; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.features_featurepage (page_ptr_id, subtitle, description, cta_title, cta_description, heading, header_bg_image_id) FROM stdin;
-47	Our Features	Manage operations like payment tracking, complaint resolution, visitor management, and more with Resident eServices. Streamline your community!	Have Questions? Contact Us Today	Ready to transform your community management? Reach out to our team and discover how Resident eServices can streamline your society operations.	Comprehensive Society Management Solutions	4
+COPY public.features_featurepage (page_ptr_id, subtitle, description, cta_title, cta_description, heading, header_bg_image_id, cta_image_id) FROM stdin;
+47	Our Features	Manage operations like payment tracking, complaint resolution, visitor management, and more with Resident eServices. Streamline your community!	Have Questions? Contact Us Today	Ready to transform your community management? Reach out to our team and discover how Resident eServices can streamline your society operations.	Comprehensive Society Management Solutions	4	\N
 \.
 
 
 --
--- Data for Name: home_globalsettings; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: home_globalsettings; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.home_globalsettings (id, footer_ticker_text, footer_tagline, contact_email, contact_address, facebook_url, linkedin_url, instagram_url, twitter_url, site_id, site_favicon_id) FROM stdin;
@@ -3731,7 +3379,7 @@ COPY public.home_globalsettings (id, footer_ticker_text, footer_tagline, contact
 
 
 --
--- Data for Name: home_homebenefititem; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: home_homebenefititem; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.home_homebenefititem (id, sort_order, title, page_id) FROM stdin;
@@ -3743,7 +3391,7 @@ COPY public.home_homebenefititem (id, sort_order, title, page_id) FROM stdin;
 
 
 --
--- Data for Name: home_homefacilityitem; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: home_homefacilityitem; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.home_homefacilityitem (id, sort_order, title, page_id, icon_image_id) FROM stdin;
@@ -3757,7 +3405,7 @@ COPY public.home_homefacilityitem (id, sort_order, title, page_id, icon_image_id
 
 
 --
--- Data for Name: home_homefaqitem; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: home_homefaqitem; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.home_homefaqitem (id, sort_order, question, answer, page_id) FROM stdin;
@@ -3770,7 +3418,7 @@ COPY public.home_homefaqitem (id, sort_order, question, answer, page_id) FROM st
 
 
 --
--- Data for Name: home_homefeatureitem; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: home_homefeatureitem; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.home_homefeatureitem (id, sort_order, title, description, page_id, icon_image_id) FROM stdin;
@@ -3784,7 +3432,7 @@ COPY public.home_homefeatureitem (id, sort_order, title, description, page_id, i
 
 
 --
--- Data for Name: home_homepage; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: home_homepage; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.home_homepage (page_ptr_id, about_customer_label, about_customer_percentage, about_description, about_item1_desc, about_item1_title, about_item2_desc, about_item2_title, about_subtitle, about_title, benefits_description, benefits_subtitle, benefits_title, counter1_label, counter1_suffix, counter1_value, counter2_label, counter2_suffix, counter2_value, counter3_label, counter3_suffix, counter3_value, facebook_url, faq_subtitle, faq_title, features_description, features_subtitle, features_title, footer_cta_title, footer_tagline, footer_ticker_text, hero_cta2_link, hero_cta2_text, hero_cta_link, hero_cta_text, hero_description, hero_subtitle, hero_tagline, hero_title, instagram_url, linkedin_url, testimonials_description, testimonials_subtitle, testimonials_title, topbar_address, topbar_email, twitter_url, video_url, about_image_id, about_item1_icon_id, about_item2_icon_id, benefits_image_1_id, benefits_image_2_id, faq_image_id, features_image_id, hero_image_1_id, hero_image_2_id, hero_image_3_id, hero_image_4_id, video_bg_image_id, hero_bg_image_id) FROM stdin;
@@ -3793,7 +3441,7 @@ COPY public.home_homepage (page_ptr_id, about_customer_label, about_customer_per
 
 
 --
--- Data for Name: home_hometestimonialitem; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: home_hometestimonialitem; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.home_hometestimonialitem (id, sort_order, author_name, content, rating, page_id, author_image_id) FROM stdin;
@@ -3805,7 +3453,7 @@ COPY public.home_hometestimonialitem (id, sort_order, author_name, content, rati
 
 
 --
--- Data for Name: home_homeworkfacilityitem; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: home_homeworkfacilityitem; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.home_homeworkfacilityitem (id, sort_order, title, description, page_id, icon_image_id) FROM stdin;
@@ -3813,7 +3461,7 @@ COPY public.home_homeworkfacilityitem (id, sort_order, title, description, page_
 
 
 --
--- Data for Name: partner_partneritem; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: partner_partneritem; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.partner_partneritem (id, sort_order, name, category, description, location, established, website_url, page_id) FROM stdin;
@@ -3824,7 +3472,7 @@ COPY public.partner_partneritem (id, sort_order, name, category, description, lo
 
 
 --
--- Data for Name: partner_partnerpage; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: partner_partnerpage; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.partner_partnerpage (page_ptr_id, hero_title, hero_subtitle, stat1_value, stat1_label, stat2_value, stat2_label, stat3_value, stat3_label, stat4_value, stat4_label, section_title, section_description, cta_title, cta_description) FROM stdin;
@@ -3833,7 +3481,7 @@ COPY public.partner_partnerpage (page_ptr_id, hero_title, hero_subtitle, stat1_v
 
 
 --
--- Data for Name: taggit_tag; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: taggit_tag; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.taggit_tag (id, name, slug) FROM stdin;
@@ -3841,7 +3489,7 @@ COPY public.taggit_tag (id, name, slug) FROM stdin;
 
 
 --
--- Data for Name: taggit_taggeditem; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: taggit_taggeditem; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.taggit_taggeditem (id, object_id, content_type_id, tag_id) FROM stdin;
@@ -3849,7 +3497,7 @@ COPY public.taggit_taggeditem (id, object_id, content_type_id, tag_id) FROM stdi
 
 
 --
--- Data for Name: wagtailadmin_admin; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: wagtailadmin_admin; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.wagtailadmin_admin (id) FROM stdin;
@@ -3857,7 +3505,7 @@ COPY public.wagtailadmin_admin (id) FROM stdin;
 
 
 --
--- Data for Name: wagtailadmin_editingsession; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: wagtailadmin_editingsession; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.wagtailadmin_editingsession (id, object_id, last_seen_at, content_type_id, user_id, is_editing) FROM stdin;
@@ -3865,7 +3513,7 @@ COPY public.wagtailadmin_editingsession (id, object_id, last_seen_at, content_ty
 
 
 --
--- Data for Name: wagtailadmin_formstate; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: wagtailadmin_formstate; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.wagtailadmin_formstate (id, data, object_id, parent_object_id, last_updated_at, content_type_id, user_id) FROM stdin;
@@ -3873,7 +3521,7 @@ COPY public.wagtailadmin_formstate (id, data, object_id, parent_object_id, last_
 
 
 --
--- Data for Name: wagtailcore_collection; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: wagtailcore_collection; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.wagtailcore_collection (id, path, depth, numchild, name) FROM stdin;
@@ -3882,7 +3530,7 @@ COPY public.wagtailcore_collection (id, path, depth, numchild, name) FROM stdin;
 
 
 --
--- Data for Name: wagtailcore_collectionviewrestriction; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: wagtailcore_collectionviewrestriction; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.wagtailcore_collectionviewrestriction (id, restriction_type, password, collection_id) FROM stdin;
@@ -3890,7 +3538,7 @@ COPY public.wagtailcore_collectionviewrestriction (id, restriction_type, passwor
 
 
 --
--- Data for Name: wagtailcore_collectionviewrestriction_groups; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: wagtailcore_collectionviewrestriction_groups; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.wagtailcore_collectionviewrestriction_groups (id, collectionviewrestriction_id, group_id) FROM stdin;
@@ -3898,7 +3546,7 @@ COPY public.wagtailcore_collectionviewrestriction_groups (id, collectionviewrest
 
 
 --
--- Data for Name: wagtailcore_comment; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: wagtailcore_comment; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.wagtailcore_comment (id, text, contentpath, "position", created_at, updated_at, resolved_at, page_id, resolved_by_id, revision_created_id, user_id) FROM stdin;
@@ -3906,7 +3554,7 @@ COPY public.wagtailcore_comment (id, text, contentpath, "position", created_at, 
 
 
 --
--- Data for Name: wagtailcore_commentreply; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: wagtailcore_commentreply; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.wagtailcore_commentreply (id, text, created_at, updated_at, comment_id, user_id) FROM stdin;
@@ -3914,7 +3562,7 @@ COPY public.wagtailcore_commentreply (id, text, created_at, updated_at, comment_
 
 
 --
--- Data for Name: wagtailcore_groupapprovaltask; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: wagtailcore_groupapprovaltask; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.wagtailcore_groupapprovaltask (task_ptr_id) FROM stdin;
@@ -3923,7 +3571,7 @@ COPY public.wagtailcore_groupapprovaltask (task_ptr_id) FROM stdin;
 
 
 --
--- Data for Name: wagtailcore_groupapprovaltask_groups; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: wagtailcore_groupapprovaltask_groups; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.wagtailcore_groupapprovaltask_groups (id, groupapprovaltask_id, group_id) FROM stdin;
@@ -3932,7 +3580,7 @@ COPY public.wagtailcore_groupapprovaltask_groups (id, groupapprovaltask_id, grou
 
 
 --
--- Data for Name: wagtailcore_groupcollectionpermission; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: wagtailcore_groupcollectionpermission; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.wagtailcore_groupcollectionpermission (id, collection_id, group_id, permission_id) FROM stdin;
@@ -3952,7 +3600,7 @@ COPY public.wagtailcore_groupcollectionpermission (id, collection_id, group_id, 
 
 
 --
--- Data for Name: wagtailcore_grouppagepermission; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: wagtailcore_grouppagepermission; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.wagtailcore_grouppagepermission (id, group_id, page_id, permission_id) FROM stdin;
@@ -3967,7 +3615,7 @@ COPY public.wagtailcore_grouppagepermission (id, group_id, page_id, permission_i
 
 
 --
--- Data for Name: wagtailcore_groupsitepermission; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: wagtailcore_groupsitepermission; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.wagtailcore_groupsitepermission (id, group_id, permission_id, site_id) FROM stdin;
@@ -3975,7 +3623,7 @@ COPY public.wagtailcore_groupsitepermission (id, group_id, permission_id, site_i
 
 
 --
--- Data for Name: wagtailcore_locale; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: wagtailcore_locale; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.wagtailcore_locale (id, language_code) FROM stdin;
@@ -3984,7 +3632,7 @@ COPY public.wagtailcore_locale (id, language_code) FROM stdin;
 
 
 --
--- Data for Name: wagtailcore_modellogentry; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: wagtailcore_modellogentry; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.wagtailcore_modellogentry (id, label, action, data, "timestamp", content_changed, deleted, object_id, content_type_id, user_id, uuid, revision_id) FROM stdin;
@@ -3992,10 +3640,11 @@ COPY public.wagtailcore_modellogentry (id, label, action, data, "timestamp", con
 
 
 --
--- Data for Name: wagtailcore_page; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: wagtailcore_page; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.wagtailcore_page (id, path, depth, numchild, title, slug, live, has_unpublished_changes, url_path, seo_title, show_in_menus, search_description, go_live_at, expire_at, expired, content_type_id, owner_id, locked, latest_revision_created_at, first_published_at, live_revision_id, last_published_at, draft_title, locked_at, locked_by_id, translation_key, locale_id, alias_of_id, latest_revision_id) FROM stdin;
+62	000100010004	3	0	FAQs	faqs	t	f	/home/faqs/	Frequently Asked Questions | Resident E-Services	f	Find clear answers about Resident E-Services setup, automated society billing, QR visitor passes, SOS alerts, mobile app access, and ongoing support.	\N	\N	f	45	\N	f	2026-12-26 19:08:32.93135+05	2026-08-24 19:17:21.038+05	134	2026-12-26 19:08:33.206383+05	FAQs	\N	\N	b26391f6-83dc-42a2-8e88-af3133344076	1	\N	134
 1	0001	1	1	Root	root	t	f	/		f		\N	\N	f	1	\N	f	\N	\N	\N	\N	Root	\N	\N	eb35c2d0-c689-445a-9a55-c20423ad2d42	1	\N	\N
 46	00010001	2	6	Home	home	t	f	/home/	Smart Housing Society Software | Resident E-Services	f	All-in-one housing society SaaS platform for automated e-payments, QR visitor gate passes, SOS alerts, complaint tracking, and smart community management.	\N	\N	f	3	\N	f	2026-12-24 19:20:57.207017+05	2026-08-22 16:16:21.043+05	112	2026-12-24 19:20:57.797245+05	Home	\N	\N	f408bb35-8cb5-40c7-942b-0ac121f902ce	1	\N	112
 47	000100010001	3	12	Features	features	t	f	/home/features/	11 Smart Society Management Features | Resident E-Services	f	Explore 11 integrated modules: complaint tracking, e-payments, QR visitor gate passes, SOS alerts, servant verification, tenant management, and more.	\N	\N	f	37	\N	f	2026-12-24 19:20:58.284465+05	2026-08-22 19:27:37.545+05	113	2026-12-24 19:20:58.321014+05	Features	\N	\N	501cda60-bc00-4907-87ae-52b6117030d1	1	\N	113
@@ -4008,7 +3657,6 @@ COPY public.wagtailcore_page (id, path, depth, numchild, title, slug, live, has_
 58	000100010001000B	4	0	Community Center	community-center	t	f	/home/features/community-center/	Community Center & Prayer Timings | Resident E-Services	f	Keep residents informed with updated Jummah prayer timings, Eid prayer schedules, and venue details from the integrated Community Center module.	\N	\N	f	67	\N	f	2026-12-24 19:20:59.667894+05	2026-12-23 14:16:55.948123+05	124	2026-12-24 19:20:59.71643+05	Community Center	\N	\N	df6016ce-40c0-4e60-99dc-2cfb36fdc4bf	1	\N	124
 60	000100010002	3	0	About Us	about	t	f	/home/about/	About Resident E-Services | Smart Community SaaS	f	Established in 2016 by Full Stack Zone (Pvt) Ltd, Resident E-Services empowers gated communities across Pakistan, US & UAE with smart SaaS solutions.	\N	\N	f	40	\N	f	2026-12-24 19:20:59.822775+05	2026-08-22 19:29:13.435+05	125	2026-12-24 19:20:59.926808+05	About Us	\N	\N	ea74c074-e442-46e0-93a8-0e68e0c172f4	1	\N	125
 61	000100010003	3	0	Contact Us	contact	t	f	/home/contact/	Contact Resident E-Services | Schedule a Live Demo	f	Get in touch with Resident E-Services to schedule a live demo for your housing society, gated community, or apartment complex across Pakistan, US & UAE.	\N	\N	f	43	\N	f	2026-12-24 19:21:00.042813+05	2026-08-22 19:27:54.91+05	126	2026-12-24 19:21:00.08057+05	Contact Us	\N	\N	6d846313-7730-4102-ba16-300fe94ff828	1	\N	126
-62	000100010004	3	0	FAQs	faqs	t	f	/home/faqs/	Frequently Asked Questions | Resident E-Services	f	Find clear answers about Resident E-Services setup, automated society billing, QR visitor passes, SOS alerts, mobile app access, and ongoing support.	\N	\N	f	45	\N	f	2026-12-24 19:21:00.166051+05	2026-08-24 19:17:21.038+05	127	2026-12-24 19:21:00.276038+05	FAQs	\N	\N	b26391f6-83dc-42a2-8e88-af3133344076	1	\N	127
 63	000100010005	3	0	Partners	partner	t	f	/home/partner/	Partner Network & Alliances | Resident E-Services	f	Discover the Resident E-Services partner network across 25+ cities, backed by Full Stack Zone (Pvt) Ltd to modernize gated communities worldwide.	\N	\N	f	47	\N	f	2026-12-24 19:21:00.390557+05	2026-12-05 16:10:25.626046+05	128	2026-12-24 19:21:00.428807+05	Partners	\N	\N	270ce204-a4ae-4602-a446-ff68a4689c34	1	\N	128
 64	000100010006	3	4	Blog	blog	t	f	/home/blog/	Smart Community Management Blog | Resident E-Services	f	Read practical guides on digital society billing, touchless QR visitor security, complaint automation, and modern housing society SaaS best practices.	\N	\N	f	48	\N	f	2026-12-24 19:21:00.514566+05	2026-08-22 19:28:12.035+05	129	2026-12-24 19:21:00.548732+05	Blog	\N	\N	efa01b8d-a677-466c-bf25-1ac9fd92cb71	1	\N	129
 66	0001000100060002	4	0	5 Benefits of Digital Society Payments	5-benefits-of-digital-payment-integration-in-housi	t	f	/home/blog/5-benefits-of-digital-payment-integration-in-housi/	5 Benefits of Digital Society Payments | Resident E-Services	f	Discover how digital payment integration eliminates manual billing delays, improves financial transparency, cuts admin effort, and delights residents.	\N	\N	f	49	\N	f	2026-12-24 19:21:00.749189+05	2026-11-30 14:42:00.049428+05	131	2026-12-24 19:21:00.790369+05	5 Benefits of Digital Society Payments	\N	\N	0543a407-f9ce-4edb-95eb-baf9e8b926d7	1	\N	131
@@ -4024,7 +3672,7 @@ COPY public.wagtailcore_page (id, path, depth, numchild, title, slug, live, has_
 
 
 --
--- Data for Name: wagtailcore_pagelogentry; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: wagtailcore_pagelogentry; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.wagtailcore_pagelogentry (id, label, action, data, "timestamp", content_changed, deleted, content_type_id, page_id, revision_id, user_id, uuid) FROM stdin;
@@ -4312,7 +3960,7 @@ COPY public.wagtailcore_pagelogentry (id, label, action, data, "timestamp", cont
 
 
 --
--- Data for Name: wagtailcore_pagesubscription; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: wagtailcore_pagesubscription; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.wagtailcore_pagesubscription (id, comment_notifications, page_id, user_id) FROM stdin;
@@ -4328,7 +3976,7 @@ COPY public.wagtailcore_pagesubscription (id, comment_notifications, page_id, us
 
 
 --
--- Data for Name: wagtailcore_pageviewrestriction; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: wagtailcore_pageviewrestriction; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.wagtailcore_pageviewrestriction (id, password, page_id, restriction_type) FROM stdin;
@@ -4336,7 +3984,7 @@ COPY public.wagtailcore_pageviewrestriction (id, password, page_id, restriction_
 
 
 --
--- Data for Name: wagtailcore_pageviewrestriction_groups; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: wagtailcore_pageviewrestriction_groups; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.wagtailcore_pageviewrestriction_groups (id, pageviewrestriction_id, group_id) FROM stdin;
@@ -4344,7 +3992,7 @@ COPY public.wagtailcore_pageviewrestriction_groups (id, pageviewrestriction_id, 
 
 
 --
--- Data for Name: wagtailcore_referenceindex; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: wagtailcore_referenceindex; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.wagtailcore_referenceindex (id, object_id, to_object_id, model_path, content_path, content_path_hash, base_content_type_id, content_type_id, to_content_type_id) FROM stdin;
@@ -4386,7 +4034,7 @@ COPY public.wagtailcore_referenceindex (id, object_id, to_object_id, model_path,
 
 
 --
--- Data for Name: wagtailcore_revision; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: wagtailcore_revision; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.wagtailcore_revision (id, created_at, content, approved_go_live_at, object_id, user_id, content_type_id, base_content_type_id, object_str) FROM stdin;
@@ -4417,9 +4065,9 @@ COPY public.wagtailcore_revision (id, created_at, content, approved_go_live_at, 
 105	2026-12-23 19:28:22.455036+05	{"pk": 58, "body": "<p>The Community Center module coordinates shared society resources, banquet halls, recreational facilities, and accurate daily prayer schedules.</p>", "live": true, "path": "000100010001000B", "slug": "community-center", "depth": 4, "owner": null, "title": "Community Center", "locale": 1, "locked": false, "expired": false, "tagline": "Mosque Timings, Halls & Facility Bookings", "alias_of": null, "icon_svg": "icon-service-item-5.svg", "numchild": 0, "url_path": "/home/features/community-center/", "cta_title": "Interested in Community Center?", "expire_at": null, "locked_at": null, "locked_by": null, "seo_title": "Community Center & Amenity Booking | Resident E-Services", "flow_steps": [{"pk": 156, "page": 58, "title": "Jummah Prayer Timing", "icon_name": "fa-solid fa-arrow-right", "sort_order": 0, "step_image": "steps/community-center-01.svg", "description": "Log in to the app and access the module. Updates on prayer timings configured by the society will be available there.", "step_number": "01"}, {"pk": 157, "page": 58, "title": "Eid Prayer Timing & Venue", "icon_name": "fa-solid fa-arrow-right", "sort_order": 1, "step_image": "steps/community-center-02.svg", "description": "Log in to the app and access the module. Updates on Eid prayer timing and venue will be available there.", "step_number": "02"}], "go_live_at": null, "draft_title": "Community Center", "content_type": 67, "flow_heading": "Amenity Booking & Schedule Flow", "live_revision": 94, "show_in_menus": false, "cta_description": "Contact our team to schedule a custom demonstration for your society committee.", "flow_subheading": "Easy scheduling for shared community spaces and prayer times.", "header_bg_image": null, "latest_revision": 94, "translation_key": "df6016ce-40c0-4e60-99dc-2cfb36fdc4bf", "feature_benefits": [{"pk": 71, "page": 58, "title": "Real-Time Prayer Schedules", "icon_class": "fa-solid fa-mosque", "sort_order": null, "description": "Accurate, society-verified prayer and religious event timings at your fingertips."}, {"pk": 72, "page": 58, "title": "Conflict-Free Booking", "icon_class": "fa-solid fa-calendar-check", "sort_order": null, "description": "Live availability calendar eliminates double-booking of shared spaces."}, {"pk": 73, "page": 58, "title": "Online Security Deposits", "icon_class": "fa-solid fa-receipt", "sort_order": null, "description": "Automated deposit collection and refund handling."}], "last_published_at": "2026-12-23T13:20:27.387Z", "short_description": "Facilitate the management of various community aspects like daily mosque prayer schedules, Eid timings, clubhouse booking, sports facilities, and event venues.", "first_published_at": "2026-12-23T09:16:55.948Z", "illustration_image": "65fad1cd2018b836425182.jpg", "search_description": "Simplify reservations for clubhouses, halls, and sports facilities with online availability calendars, approval workflows, and booking receipts.", "wagtail_admin_comments": [], "has_unpublished_changes": false, "latest_revision_created_at": "2026-12-23T13:20:27.344Z"}	\N	58	\N	67	1	Community Center
 17	2026-08-22 19:29:11.718806+05	{"pk": 60, "live": true, "path": "000100010002", "slug": "about", "depth": 3, "owner": null, "title": "About Us", "locale": 1, "locked": false, "expired": false, "alias_of": null, "numchild": 0, "url_path": "/home/about/", "expire_at": null, "faq_items": [], "faq_title": "Frequently Asked Questions", "locked_at": null, "locked_by": null, "seo_title": "", "why_title": "Why Choose Resident eServices for Your Community", "go_live_at": null, "about_title": "Your #1 Premier Partner for Society Management.", "draft_title": "About Us", "story_title": "Resident eServices: The Ultimate Solution for Society & Building Management", "capabilities": [], "content_type": 40, "faq_subtitle": "Learn More", "story_body_1": "In today's dynamic world, managing residential societies and commercial buildings requires a blend of advanced technology and seamless operational integration. Resident eServices stands out as the ultimate solution, offering societies and building owners a tailored platform to meet their diverse needs.", "story_body_2": "This Software as a Service (SaaS) not only streamlines processes but also enhances the brand presence of societies and builders across various digital platforms. With a rich history rooted in understanding the intricacies of property management, Resident eServices offers a complete package — ensuring efficiency, transparency, and peace of mind for property owners and managers.", "vision_title": "Our Vision", "why_subtitle": "why work with us", "benefit_items": [{"pk": 13, "page": 60, "title": "Enhanced Efficiency", "sort_order": 0}, {"pk": 14, "page": 60, "title": "Improved Transparency", "sort_order": 1}, {"pk": 15, "page": 60, "title": "User-Friendly Interface", "sort_order": 2}, {"pk": 16, "page": 60, "title": "Customizable Solutions", "sort_order": 3}], "live_revision": null, "mission_title": "Our Mission", "show_in_menus": false, "solution_body": "By embracing this innovative platform, societies and building owners can elevate service standards, foster community engagement, and establish themselves as leaders in the digital real estate space. Experience the evolution of property management — a product designed to anticipate and meet your every need.", "story_eyebrow": "Our Story", "about_subtitle": "About Resident E-Services", "counter1_label": "successful client", "counter1_value": 98, "counter2_label": "solutions delivered", "counter2_value": 1500, "counter3_label": "years of experience", "counter3_value": 12, "facility_items": [{"pk": 19, "page": 60, "title": "Improve Communication", "icon_svg": "icon-about-facility-1.svg", "sort_order": 0}, {"pk": 20, "page": 60, "title": "Digital Payments", "icon_svg": "icon-about-facility-2.svg", "sort_order": 1}, {"pk": 21, "page": 60, "title": "Safety Management", "icon_svg": "icon-about-facility-3.svg", "sort_order": 2}, {"pk": 22, "page": 60, "title": "Community Engagement", "icon_svg": "icon-about-facility-4.svg", "sort_order": 3}, {"pk": 23, "page": 60, "title": "Tenant Management", "icon_svg": "icon-about-facility-5.svg", "sort_order": 4}, {"pk": 24, "page": 60, "title": "Resource Coordination", "icon_svg": "icon-about-facility-6.svg", "sort_order": 5}], "solution_title": "Built for Societies. Designed for People.", "counter1_suffix": "%", "counter2_suffix": "+", "counter3_suffix": "+", "faq_description": "Everything you need to know about how Resident eServices works and how it transforms community living.", "header_bg_image": 4, "latest_revision": null, "translation_key": "ea74c074-e442-46e0-93a8-0e68e0c172f4", "why_description": "Partner with a company dedicated to excellence in community management, ensuring each project is handled with precision and care.", "solution_eyebrow": "Why Resident eServices", "about_description": "Established in 2016, our property management system, Resident Eservices, embodies years of expertise in the dynamic landscape of real estate. Evolving with the industry, our comprehensive solution integrates complaint management, resource coordination, digital bill processing, and safety management.", "last_published_at": null, "solution_cta_link": "/features/", "solution_cta_text": "Explore All Features", "solution_features": [], "story_established": "Established 2016 — Trusted by Communities Nationwide", "testimonial_items": [{"pk": 13, "page": 60, "rating": 5, "content": "Exceptional quality and outstanding service! Resident eServices has transformed how our society operates. The complaint management and payment systems are seamless.", "sort_order": 0, "author_name": "Arlene McCoy"}, {"pk": 14, "page": 60, "rating": 5, "content": "The platform is incredibly user-friendly. Managing visitor entries and tenant records has never been easier. Highly recommend to any housing society.", "sort_order": 1, "author_name": "David Lee"}, {"pk": 15, "page": 60, "rating": 5, "content": "We've been using Resident eServices for over a year now, and the efficiency improvements are remarkable. The SOS feature gives our residents peace of mind.", "sort_order": 2, "author_name": "Tom Marsh"}, {"pk": 16, "page": 60, "rating": 5, "content": "The digital communication hub keeps everyone informed. No more missed announcements. This platform truly brings our community together.", "sort_order": 3, "author_name": "Sarah Johnson"}], "capabilities_title": "A Paradigm Shift in Community Management", "first_published_at": null, "search_description": "", "vision_description": "Embrace advanced technology, optimize your operations, and stand out in the digital era with Resident eServices.", "mission_description": "Resident eServices stands out as the ultimate solution, offering societies and building owners a tailored platform to meet their diverse needs.", "capabilities_subtitle": "What We Offer", "wagtail_admin_comments": [], "has_unpublished_changes": false, "capabilities_description": "Resident eServices leverages technology to enhance efficiency, convenience, and security — empowering societies and building owners to elevate service standards and foster community engagement.", "about_customer_percentage": 70, "latest_revision_created_at": null}	\N	60	1	40	1	About Us
 18	2026-08-22 19:29:13.340779+05	{"pk": 60, "live": true, "path": "000100010002", "slug": "about", "depth": 3, "owner": null, "title": "About Us", "locale": 1, "locked": false, "expired": false, "alias_of": null, "numchild": 0, "url_path": "/home/about/", "expire_at": null, "faq_items": [], "faq_title": "Frequently Asked Questions", "locked_at": null, "locked_by": null, "seo_title": "", "why_title": "Why Choose Resident eServices for Your Community", "go_live_at": null, "about_title": "Your #1 Premier Partner for Society Management.", "draft_title": "About Us", "story_title": "Resident eServices: The Ultimate Solution for Society & Building Management", "capabilities": [], "content_type": 40, "faq_subtitle": "Learn More", "story_body_1": "In today's dynamic world, managing residential societies and commercial buildings requires a blend of advanced technology and seamless operational integration. Resident eServices stands out as the ultimate solution, offering societies and building owners a tailored platform to meet their diverse needs.", "story_body_2": "This Software as a Service (SaaS) not only streamlines processes but also enhances the brand presence of societies and builders across various digital platforms. With a rich history rooted in understanding the intricacies of property management, Resident eServices offers a complete package — ensuring efficiency, transparency, and peace of mind for property owners and managers.", "vision_title": "Our Vision", "why_subtitle": "why work with us", "benefit_items": [{"pk": 13, "page": 60, "title": "Enhanced Efficiency", "sort_order": 0}, {"pk": 14, "page": 60, "title": "Improved Transparency", "sort_order": 1}, {"pk": 15, "page": 60, "title": "User-Friendly Interface", "sort_order": 2}, {"pk": 16, "page": 60, "title": "Customizable Solutions", "sort_order": 3}], "live_revision": null, "mission_title": "Our Mission", "show_in_menus": false, "solution_body": "By embracing this innovative platform, societies and building owners can elevate service standards, foster community engagement, and establish themselves as leaders in the digital real estate space. Experience the evolution of property management — a product designed to anticipate and meet your every need.", "story_eyebrow": "Our Story", "about_subtitle": "About Resident E-Services", "counter1_label": "successful client", "counter1_value": 98, "counter2_label": "solutions delivered", "counter2_value": 1500, "counter3_label": "years of experience", "counter3_value": 12, "facility_items": [{"pk": 19, "page": 60, "title": "Improve Communication", "icon_svg": "icon-about-facility-1.svg", "sort_order": 0}, {"pk": 20, "page": 60, "title": "Digital Payments", "icon_svg": "icon-about-facility-2.svg", "sort_order": 1}, {"pk": 21, "page": 60, "title": "Safety Management", "icon_svg": "icon-about-facility-3.svg", "sort_order": 2}, {"pk": 22, "page": 60, "title": "Community Engagement", "icon_svg": "icon-about-facility-4.svg", "sort_order": 3}, {"pk": 23, "page": 60, "title": "Tenant Management", "icon_svg": "icon-about-facility-5.svg", "sort_order": 4}, {"pk": 24, "page": 60, "title": "Resource Coordination", "icon_svg": "icon-about-facility-6.svg", "sort_order": 5}], "solution_title": "Built for Societies. Designed for People.", "counter1_suffix": "%", "counter2_suffix": "+", "counter3_suffix": "+", "faq_description": "Everything you need to know about how Resident eServices works and how it transforms community living.", "header_bg_image": 4, "latest_revision": 17, "translation_key": "ea74c074-e442-46e0-93a8-0e68e0c172f4", "why_description": "Partner with a company dedicated to excellence in community management, ensuring each project is handled with precision and care.", "solution_eyebrow": "Why Resident eServices", "about_description": "Established in 2016, our property management system, Resident Eservices, embodies years of expertise in the dynamic landscape of real estate. Evolving with the industry, our comprehensive solution integrates complaint management, resource coordination, digital bill processing, and safety management.", "last_published_at": null, "solution_cta_link": "/features/", "solution_cta_text": "Explore All Features", "solution_features": [], "story_established": "Established 2016 — Trusted by Communities Nationwide", "testimonial_items": [{"pk": 13, "page": 60, "rating": 5, "content": "Exceptional quality and outstanding service! Resident eServices has transformed how our society operates. The complaint management and payment systems are seamless.", "sort_order": 0, "author_name": "Arlene McCoy"}, {"pk": 14, "page": 60, "rating": 5, "content": "The platform is incredibly user-friendly. Managing visitor entries and tenant records has never been easier. Highly recommend to any housing society.", "sort_order": 1, "author_name": "David Lee"}, {"pk": 15, "page": 60, "rating": 5, "content": "We've been using Resident eServices for over a year now, and the efficiency improvements are remarkable. The SOS feature gives our residents peace of mind.", "sort_order": 2, "author_name": "Tom Marsh"}, {"pk": 16, "page": 60, "rating": 5, "content": "The digital communication hub keeps everyone informed. No more missed announcements. This platform truly brings our community together.", "sort_order": 3, "author_name": "Sarah Johnson"}], "capabilities_title": "A Paradigm Shift in Community Management", "first_published_at": null, "search_description": "", "vision_description": "Embrace advanced technology, optimize your operations, and stand out in the digital era with Resident eServices.", "mission_description": "Resident eServices stands out as the ultimate solution, offering societies and building owners a tailored platform to meet their diverse needs.", "capabilities_subtitle": "What We Offer", "wagtail_admin_comments": [], "has_unpublished_changes": true, "capabilities_description": "Resident eServices leverages technology to enhance efficiency, convenience, and security — empowering societies and building owners to elevate service standards and foster community engagement.", "about_customer_percentage": 70, "latest_revision_created_at": "2026-08-22T14:29:11.718Z"}	\N	60	1	40	1	About Us
+110	2026-12-24 15:37:18.536909+05	{"pk": 68, "body": "<p>Even the most basic software can help you automate the redundant but important tasks such as rent collection, lease renewals, maintenance requests, and accounting. Instead of putting the burden on your staff—and your business’s bottom line—you can let the software save you resources so you can focus on building your business.</p><p>There are three big ways in which the right property management software can help you do that:</p><p><strong>1. Automated Accounting &amp; Billing:</strong> Property management accounting software can automate reconciling transactions, tracking rent and fee payments, and generating automated invoices without manual entry.</p><p><strong>2. Seamless Communication:</strong> Facilitate conversations between owners, tenants, and your team for scheduled maintenance, upcoming events, or check-ins so everyone stays in the loop.</p><p><strong>3. Lead-to-Lease Automation:</strong> Speed and accuracy are integral in the lead-to-lease process. Streamline applications, background checks, legal documentation, and deposits in one simple portal.</p>", "date": "2024-01-29", "live": true, "path": "0001000100060004", "slug": "best-software-solutions-grow-your-property-management-portfolio-2024", "depth": 4, "intro": "Even the most basic software can help you automate redundant but important tasks such as rent collection, lease renewals, maintenance requests, and accounting.", "owner": null, "title": "Best Property Management Software Solutions", "author": "Admin", "locale": 1, "locked": false, "expired": false, "alias_of": null, "numchild": 0, "url_path": "/home/blog/best-software-solutions-grow-your-property-management-portfolio-2024/", "expire_at": null, "locked_at": null, "locked_by": null, "seo_title": "Best Software Solutions to Grow Your Property Management Portfolio", "go_live_at": null, "draft_title": "The best software solutions to grow your property management portfolio in 2024", "content_type": 49, "live_revision": 73, "show_in_menus": false, "header_bg_image": null, "latest_revision": 73, "translation_key": "6ef20cdf-e42e-4df2-80ce-aa1765289e64", "last_published_at": "2026-12-23T09:16:56.426Z", "first_published_at": "2026-12-11T11:32:45.150Z", "search_description": "Compare essential property management SaaS features that help societies and building managers scale operations efficiently.", "wagtail_admin_comments": [], "has_unpublished_changes": false, "latest_revision_created_at": "2026-12-23T09:16:56.397Z"}	\N	68	\N	49	1	Best Property Management Software Solutions
 19	2026-08-24 19:17:17.342328+05	{"pk": 62, "live": true, "path": "000100010004", "slug": "faqs", "depth": 3, "owner": null, "title": "FAQs", "locale": 1, "locked": false, "expired": false, "alias_of": null, "numchild": 0, "url_path": "/home/faqs/", "expire_at": null, "faq_items": [{"pk": 76, "page": 62, "answer": "Resident eServices is an all-in-one SaaS platform designed to streamline society and building management operations. It integrates complaint management, e-payments, visitor tracking, medical services, and more into a single digital solution.", "category": "General Information", "question": "What is Resident eServices?", "sort_order": 0, "category_slug": "general-information"}, {"pk": 77, "page": 62, "answer": "Our platform is designed for housing societies, building management companies, property administrators, and community associations of all sizes.", "category": "General Information", "question": "Who can use Resident eServices?", "sort_order": 1, "category_slug": "general-information"}, {"pk": 78, "page": 62, "answer": "Simply visit our Contact page or email us at info@residenteservices.com. Our team will assess your needs and provide a tailored quote.", "category": "General Information", "question": "How do I get a quote for my society?", "sort_order": 2, "category_slug": "general-information"}, {"pk": 79, "page": 62, "answer": "Yes, Resident eServices is a cloud-based platform accessible from anywhere. We currently serve communities across Pakistan and internationally.", "category": "General Information", "question": "Is Resident eServices available in my city?", "sort_order": 3, "category_slug": "general-information"}, {"pk": 80, "page": 62, "answer": "We offer a comprehensive, customizable solution with 12+ features, backed by 12+ years of industry experience and dedicated 24/7 support.", "category": "General Information", "question": "What makes Resident eServices different from other platforms?", "sort_order": 4, "category_slug": "general-information"}, {"pk": 81, "page": 62, "answer": "Our typical onboarding takes 1-2 weeks depending on the size of your society and the features you need. Our team handles the complete setup process.", "category": "Platform Setup", "question": "How long does the setup process take?", "sort_order": 5, "category_slug": "platform-setup"}, {"pk": 82, "page": 62, "answer": "No special hardware is required. Resident eServices is fully cloud-based and works on any device with an internet connection through a web browser or our mobile app.", "category": "Platform Setup", "question": "Do we need special hardware or software?", "sort_order": 6, "category_slug": "platform-setup"}, {"pk": 83, "page": 62, "answer": "Yes, we support bulk data import from Excel sheets and other formats. Our team will assist you with data migration during the onboarding process.", "category": "Platform Setup", "question": "Can we import existing resident data?", "sort_order": 7, "category_slug": "platform-setup"}, {"pk": 84, "page": 62, "answer": "Absolutely! We provide comprehensive training for all administrators and key staff members, along with detailed documentation and video tutorials.", "category": "Platform Setup", "question": "Is training provided for administrators?", "sort_order": 8, "category_slug": "platform-setup"}, {"pk": 85, "page": 62, "answer": "Yes, our platform is highly customizable. We tailor modules, workflows, and interfaces to match your society's unique requirements.", "category": "Platform Setup", "question": "Can the platform be customized for our specific needs?", "sort_order": 9, "category_slug": "platform-setup"}, {"pk": 86, "page": 62, "answer": "We offer flexible pricing plans based on the number of units and features needed. Contact us for a detailed pricing breakdown tailored to your community.", "category": "Account & Billing", "question": "What are the pricing plans?", "sort_order": 10, "category_slug": "account-billing"}, {"pk": 87, "page": 62, "answer": "Yes, we offer a demo and trial period so you can experience the platform before committing. Contact us to schedule your demo.", "category": "Account & Billing", "question": "Is there a free trial available?", "sort_order": 11, "category_slug": "account-billing"}, {"pk": 88, "page": 62, "answer": "All transactions are processed through bank-grade encrypted payment gateways, ensuring complete security for all financial operations.", "category": "Account & Billing", "question": "How secure are the payment processes?", "sort_order": 12, "category_slug": "account-billing"}, {"pk": 89, "page": 62, "answer": "Yes, residents can make all payments including maintenance fees, utility bills, and other charges directly through the platform using multiple payment methods.", "category": "Account & Billing", "question": "Can residents pay their dues online?", "sort_order": 13, "category_slug": "account-billing"}, {"pk": 90, "page": 62, "answer": "Setup fees vary based on the package and customization requirements. Contact our sales team for detailed pricing information.", "category": "Account & Billing", "question": "Are there any setup fees?", "sort_order": 14, "category_slug": "account-billing"}, {"pk": 91, "page": 62, "answer": "Our platform includes Complaint Management, E-Payments, Medical Services, SOS Emergency, Tenant Management, Visitor Management, Servant Management, Pet Registration, News & Announcements, Community Center, Resource Management, and Data-Driven Insights.", "category": "Features & Services", "question": "What features are included in the platform?", "sort_order": 15, "category_slug": "features-services"}, {"pk": 92, "page": 62, "answer": "Residents can easily lodge complaints through the app or web portal. Each complaint is tracked with a unique ticket number and routed to the appropriate department for resolution.", "category": "Features & Services", "question": "How does the complaint management system work?", "sort_order": 16, "category_slug": "features-services"}, {"pk": 93, "page": 62, "answer": "The SOS Emergency feature provides a panic button that residents can use in emergencies. It instantly alerts security and management, ensuring rapid response to critical situations.", "category": "Features & Services", "question": "What is the SOS Emergency feature?", "sort_order": 17, "category_slug": "features-services"}, {"pk": 94, "page": 62, "answer": "Yes, our Visitor Management module provides digital check-in/out, pre-approval for expected visitors, and real-time notifications to residents when their guests arrive.", "category": "Features & Services", "question": "Can we track visitors digitally?", "sort_order": 18, "category_slug": "features-services"}, {"pk": 95, "page": 62, "answer": "Absolutely! Our News & Announcements and Digital Communication Hub features enable management to broadcast important notices, updates, and events to all residents instantly.", "category": "Features & Services", "question": "Does the platform support community communication?", "sort_order": 19, "category_slug": "features-services"}, {"pk": 96, "page": 62, "answer": "We offer 24/7 technical support via email, phone, and live chat. Our dedicated support team is always ready to assist you with any issues.", "category": "Technical Support", "question": "What kind of support is available?", "sort_order": 20, "category_slug": "technical-support"}, {"pk": 97, "page": 62, "answer": "Yes, Resident eServices has a dedicated mobile app available for both iOS and Android devices, providing full functionality on the go.", "category": "Technical Support", "question": "Is the platform available on mobile devices?", "sort_order": 21, "category_slug": "technical-support"}, {"pk": 98, "page": 62, "answer": "We regularly release updates with new features, improvements, and security patches. All updates are automatically applied with zero downtime.", "category": "Technical Support", "question": "How often is the platform updated?", "sort_order": 22, "category_slug": "technical-support"}, {"pk": 99, "page": 62, "answer": "We employ industry-leading security measures including SSL encryption, regular backups, and secure cloud hosting to protect all your data.", "category": "Technical Support", "question": "Is my data safe and secure?", "sort_order": 23, "category_slug": "technical-support"}, {"pk": 100, "page": 62, "answer": "Our support team is available 24/7 to resolve any issues. We also provide a comprehensive knowledge base and video tutorials for self-help.", "category": "Technical Support", "question": "What if we encounter issues after setup?", "sort_order": 24, "category_slug": "technical-support"}], "faq_title": "Frequently Asked Questions", "locked_at": null, "locked_by": null, "seo_title": "", "go_live_at": null, "draft_title": "FAQs", "content_type": 45, "live_revision": null, "show_in_menus": false, "sidebar_email": "info@residenteservices.com", "sidebar_phone": "", "faq_description": "Find answers to common questions about Resident eServices, features, and pricing.", "header_bg_image": 5, "latest_revision": null, "sidebar_address": "Islamabad, Pakistan", "translation_key": "b26391f6-83dc-42a2-8e88-af3133344076", "last_published_at": null, "first_published_at": null, "search_description": "", "wagtail_admin_comments": [], "has_unpublished_changes": false, "latest_revision_created_at": null}	\N	62	1	45	1	FAQs
 20	2026-08-24 19:17:20.950223+05	{"pk": 62, "live": true, "path": "000100010004", "slug": "faqs", "depth": 3, "owner": null, "title": "FAQs", "locale": 1, "locked": false, "expired": false, "alias_of": null, "numchild": 0, "url_path": "/home/faqs/", "expire_at": null, "faq_items": [{"pk": 76, "page": 62, "answer": "Resident eServices is an all-in-one SaaS platform designed to streamline society and building management operations. It integrates complaint management, e-payments, visitor tracking, medical services, and more into a single digital solution.", "category": "General Information", "question": "What is Resident eServices?", "sort_order": 0, "category_slug": "general-information"}, {"pk": 77, "page": 62, "answer": "Our platform is designed for housing societies, building management companies, property administrators, and community associations of all sizes.", "category": "General Information", "question": "Who can use Resident eServices?", "sort_order": 1, "category_slug": "general-information"}, {"pk": 78, "page": 62, "answer": "Simply visit our Contact page or email us at info@residenteservices.com. Our team will assess your needs and provide a tailored quote.", "category": "General Information", "question": "How do I get a quote for my society?", "sort_order": 2, "category_slug": "general-information"}, {"pk": 79, "page": 62, "answer": "Yes, Resident eServices is a cloud-based platform accessible from anywhere. We currently serve communities across Pakistan and internationally.", "category": "General Information", "question": "Is Resident eServices available in my city?", "sort_order": 3, "category_slug": "general-information"}, {"pk": 80, "page": 62, "answer": "We offer a comprehensive, customizable solution with 12+ features, backed by 12+ years of industry experience and dedicated 24/7 support.", "category": "General Information", "question": "What makes Resident eServices different from other platforms?", "sort_order": 4, "category_slug": "general-information"}, {"pk": 81, "page": 62, "answer": "Our typical onboarding takes 1-2 weeks depending on the size of your society and the features you need. Our team handles the complete setup process.", "category": "Platform Setup", "question": "How long does the setup process take?", "sort_order": 5, "category_slug": "platform-setup"}, {"pk": 82, "page": 62, "answer": "No special hardware is required. Resident eServices is fully cloud-based and works on any device with an internet connection through a web browser or our mobile app.", "category": "Platform Setup", "question": "Do we need special hardware or software?", "sort_order": 6, "category_slug": "platform-setup"}, {"pk": 83, "page": 62, "answer": "Yes, we support bulk data import from Excel sheets and other formats. Our team will assist you with data migration during the onboarding process.", "category": "Platform Setup", "question": "Can we import existing resident data?", "sort_order": 7, "category_slug": "platform-setup"}, {"pk": 84, "page": 62, "answer": "Absolutely! We provide comprehensive training for all administrators and key staff members, along with detailed documentation and video tutorials.", "category": "Platform Setup", "question": "Is training provided for administrators?", "sort_order": 8, "category_slug": "platform-setup"}, {"pk": 85, "page": 62, "answer": "Yes, our platform is highly customizable. We tailor modules, workflows, and interfaces to match your society's unique requirements.", "category": "Platform Setup", "question": "Can the platform be customized for our specific needs?", "sort_order": 9, "category_slug": "platform-setup"}, {"pk": 86, "page": 62, "answer": "We offer flexible pricing plans based on the number of units and features needed. Contact us for a detailed pricing breakdown tailored to your community.", "category": "Account & Billing", "question": "What are the pricing plans?", "sort_order": 10, "category_slug": "account-billing"}, {"pk": 87, "page": 62, "answer": "Yes, we offer a demo and trial period so you can experience the platform before committing. Contact us to schedule your demo.", "category": "Account & Billing", "question": "Is there a free trial available?", "sort_order": 11, "category_slug": "account-billing"}, {"pk": 88, "page": 62, "answer": "All transactions are processed through bank-grade encrypted payment gateways, ensuring complete security for all financial operations.", "category": "Account & Billing", "question": "How secure are the payment processes?", "sort_order": 12, "category_slug": "account-billing"}, {"pk": 89, "page": 62, "answer": "Yes, residents can make all payments including maintenance fees, utility bills, and other charges directly through the platform using multiple payment methods.", "category": "Account & Billing", "question": "Can residents pay their dues online?", "sort_order": 13, "category_slug": "account-billing"}, {"pk": 90, "page": 62, "answer": "Setup fees vary based on the package and customization requirements. Contact our sales team for detailed pricing information.", "category": "Account & Billing", "question": "Are there any setup fees?", "sort_order": 14, "category_slug": "account-billing"}, {"pk": 91, "page": 62, "answer": "Our platform includes Complaint Management, E-Payments, Medical Services, SOS Emergency, Tenant Management, Visitor Management, Servant Management, Pet Registration, News & Announcements, Community Center, Resource Management, and Data-Driven Insights.", "category": "Features & Services", "question": "What features are included in the platform?", "sort_order": 15, "category_slug": "features-services"}, {"pk": 92, "page": 62, "answer": "Residents can easily lodge complaints through the app or web portal. Each complaint is tracked with a unique ticket number and routed to the appropriate department for resolution.", "category": "Features & Services", "question": "How does the complaint management system work?", "sort_order": 16, "category_slug": "features-services"}, {"pk": 93, "page": 62, "answer": "The SOS Emergency feature provides a panic button that residents can use in emergencies. It instantly alerts security and management, ensuring rapid response to critical situations.", "category": "Features & Services", "question": "What is the SOS Emergency feature?", "sort_order": 17, "category_slug": "features-services"}, {"pk": 94, "page": 62, "answer": "Yes, our Visitor Management module provides digital check-in/out, pre-approval for expected visitors, and real-time notifications to residents when their guests arrive.", "category": "Features & Services", "question": "Can we track visitors digitally?", "sort_order": 18, "category_slug": "features-services"}, {"pk": 95, "page": 62, "answer": "Absolutely! Our News & Announcements and Digital Communication Hub features enable management to broadcast important notices, updates, and events to all residents instantly.", "category": "Features & Services", "question": "Does the platform support community communication?", "sort_order": 19, "category_slug": "features-services"}, {"pk": 96, "page": 62, "answer": "We offer 24/7 technical support via email, phone, and live chat. Our dedicated support team is always ready to assist you with any issues.", "category": "Technical Support", "question": "What kind of support is available?", "sort_order": 20, "category_slug": "technical-support"}, {"pk": 97, "page": 62, "answer": "Yes, Resident eServices has a dedicated mobile app available for both iOS and Android devices, providing full functionality on the go.", "category": "Technical Support", "question": "Is the platform available on mobile devices?", "sort_order": 21, "category_slug": "technical-support"}, {"pk": 98, "page": 62, "answer": "We regularly release updates with new features, improvements, and security patches. All updates are automatically applied with zero downtime.", "category": "Technical Support", "question": "How often is the platform updated?", "sort_order": 22, "category_slug": "technical-support"}, {"pk": 99, "page": 62, "answer": "We employ industry-leading security measures including SSL encryption, regular backups, and secure cloud hosting to protect all your data.", "category": "Technical Support", "question": "Is my data safe and secure?", "sort_order": 23, "category_slug": "technical-support"}, {"pk": 100, "page": 62, "answer": "Our support team is available 24/7 to resolve any issues. We also provide a comprehensive knowledge base and video tutorials for self-help.", "category": "Technical Support", "question": "What if we encounter issues after setup?", "sort_order": 24, "category_slug": "technical-support"}], "faq_title": "Frequently Asked Questions", "locked_at": null, "locked_by": null, "seo_title": "", "go_live_at": null, "draft_title": "FAQs", "content_type": 45, "live_revision": null, "show_in_menus": false, "sidebar_email": "info@residenteservices.com", "sidebar_phone": "", "faq_description": "Find answers to common questions about Resident eServices, features, and pricing.", "header_bg_image": 5, "latest_revision": 19, "sidebar_address": "Islamabad, Pakistan", "translation_key": "b26391f6-83dc-42a2-8e88-af3133344076", "last_published_at": null, "first_published_at": null, "search_description": "", "wagtail_admin_comments": [], "has_unpublished_changes": true, "latest_revision_created_at": "2026-08-24T14:17:17.342Z"}	\N	62	1	45	1	FAQs
-110	2026-12-24 15:37:18.536909+05	{"pk": 68, "body": "<p>Even the most basic software can help you automate the redundant but important tasks such as rent collection, lease renewals, maintenance requests, and accounting. Instead of putting the burden on your staff—and your business’s bottom line—you can let the software save you resources so you can focus on building your business.</p><p>There are three big ways in which the right property management software can help you do that:</p><p><strong>1. Automated Accounting &amp; Billing:</strong> Property management accounting software can automate reconciling transactions, tracking rent and fee payments, and generating automated invoices without manual entry.</p><p><strong>2. Seamless Communication:</strong> Facilitate conversations between owners, tenants, and your team for scheduled maintenance, upcoming events, or check-ins so everyone stays in the loop.</p><p><strong>3. Lead-to-Lease Automation:</strong> Speed and accuracy are integral in the lead-to-lease process. Streamline applications, background checks, legal documentation, and deposits in one simple portal.</p>", "date": "2024-01-29", "live": true, "path": "0001000100060004", "slug": "best-software-solutions-grow-your-property-management-portfolio-2024", "depth": 4, "intro": "Even the most basic software can help you automate redundant but important tasks such as rent collection, lease renewals, maintenance requests, and accounting.", "owner": null, "title": "Best Property Management Software Solutions", "author": "Admin", "locale": 1, "locked": false, "expired": false, "alias_of": null, "numchild": 0, "url_path": "/home/blog/best-software-solutions-grow-your-property-management-portfolio-2024/", "expire_at": null, "locked_at": null, "locked_by": null, "seo_title": "Best Software Solutions to Grow Your Property Management Portfolio", "go_live_at": null, "draft_title": "The best software solutions to grow your property management portfolio in 2024", "content_type": 49, "live_revision": 73, "show_in_menus": false, "header_bg_image": null, "latest_revision": 73, "translation_key": "6ef20cdf-e42e-4df2-80ce-aa1765289e64", "last_published_at": "2026-12-23T09:16:56.426Z", "first_published_at": "2026-12-11T11:32:45.150Z", "search_description": "Compare essential property management SaaS features that help societies and building managers scale operations efficiently.", "wagtail_admin_comments": [], "has_unpublished_changes": false, "latest_revision_created_at": "2026-12-23T09:16:56.397Z"}	\N	68	\N	49	1	Best Property Management Software Solutions
 21	2026-08-24 19:24:02.329025+05	{"pk": 46, "live": true, "path": "00010001", "slug": "home", "depth": 2, "owner": null, "title": "Home", "locale": 1, "locked": false, "expired": false, "alias_of": null, "numchild": 6, "url_path": "/home/", "expire_at": null, "faq_image": null, "faq_title": "Answers to your most asked questions", "locked_at": null, "locked_by": null, "seo_title": "", "video_url": "https://www.youtube.com/watch?v=Y-x0efG1seA", "go_live_at": null, "hero_title": "We create real solutions to real problems.", "about_image": null, "about_title": "Smart Technology for Smart Societies", "draft_title": "Home", "twitter_url": "", "content_type": 3, "facebook_url": "https://www.facebook.com/residenteservices", "faq_subtitle": "frequently asked questions", "hero_image_1": 5, "hero_image_2": null, "hero_image_3": null, "hero_image_4": null, "hero_tagline": "Empowering Communities with Smart Technology", "linkedin_url": "https://www.linkedin.com/pulse/resident-eservices-resident-eservices-3vylf/", "topbar_email": "info@residenteservices.com", "benefit_items": [{"pk": 13, "page": 46, "title": "Enhanced Efficiency", "sort_order": 0}, {"pk": 14, "page": 46, "title": "Improved Transparency", "sort_order": 1}, {"pk": 15, "page": 46, "title": "User-Friendly Interface", "sort_order": 2}, {"pk": 16, "page": 46, "title": "Customizable Solutions", "sort_order": 3}], "feature_items": [{"pk": 19, "page": 46, "title": "Complaint Management", "icon_image": null, "sort_order": 0, "description": "Residents can easily lodge and track complaints for quick resolutions."}, {"pk": 20, "page": 46, "title": "E-Payments Integration", "icon_image": null, "sort_order": 1, "description": "Process payments and manage budgets securely and effortlessly."}, {"pk": 21, "page": 46, "title": "Medical Services", "icon_image": null, "sort_order": 2, "description": "Access emergency medical assistance easily through our integrated platform."}, {"pk": 22, "page": 46, "title": "SOS Emergency (Panic Button)", "icon_image": null, "sort_order": 3, "description": "Ensure quick response mechanisms with an SOS panic button module."}, {"pk": 23, "page": 46, "title": "Digital Communication Hub", "icon_image": null, "sort_order": 4, "description": "Stay connected with residents through real-time messaging and alerts."}, {"pk": 24, "page": 46, "title": "Visitor Management", "icon_image": null, "sort_order": 5, "description": "Digital tracking of entry and exit times to keep your society safe."}], "hero_bg_image": 4, "hero_cta_link": "/features/", "hero_cta_text": "More Features", "hero_subtitle": "Resident E-Services", "instagram_url": "", "live_revision": 10, "show_in_menus": false, "about_subtitle": "Empowering Communities", "benefits_title": "Why Choose Resident eServices", "counter1_label": "successful client", "counter1_value": 98, "counter2_label": "solutions delivered", "counter2_value": 1500, "counter3_label": "years of experience", "counter3_value": 12, "facility_items": [{"pk": 19, "page": 46, "title": "Complaint Management", "icon_image": null, "sort_order": 0}, {"pk": 20, "page": 46, "title": "E-Payments Integration", "icon_image": null, "sort_order": 1}, {"pk": 21, "page": 46, "title": "Medical Services", "icon_image": null, "sort_order": 2}, {"pk": 22, "page": 46, "title": "SOS Emergency", "icon_image": null, "sort_order": 3}, {"pk": 23, "page": 46, "title": "Tenant Management", "icon_image": null, "sort_order": 4}, {"pk": 24, "page": 46, "title": "Community Center", "icon_image": null, "sort_order": 5}], "features_image": 3, "features_title": "Comprehensive Society Management", "footer_tagline": "Transforming Your Lifestyle with Seamless Convenience", "hero_cta2_link": "/contact/", "hero_cta2_text": "Contact Us", "home_faq_items": [{"pk": 16, "page": 46, "answer": "Resident eServices is an all-in-one society management platform that simplifies community operations including complaint management, e-payments, visitor tracking, medical services, and more.", "question": "What is Resident eServices?", "sort_order": 0}, {"pk": 17, "page": 46, "answer": "Our platform streamlines administrative tasks, improves communication between residents and management, enables digital payments, and provides data-driven insights for better decision-making.", "question": "How can my society benefit from Resident eServices?", "sort_order": 1}, {"pk": 18, "page": 46, "answer": "Absolutely. We use industry-standard encryption and secure payment gateways to ensure all financial transactions are protected.", "question": "Is the platform secure for payments?", "sort_order": 2}, {"pk": 19, "page": 46, "answer": "Yes, our platform is highly customizable. We tailor solutions to meet the specific needs of each society, ensuring a perfect fit for your community.", "question": "Can Resident eServices be customized for our society?", "sort_order": 3}, {"pk": 20, "page": 46, "answer": "Simply contact us through our website or reach out via email at info@residenteservices.com. Our team will guide you through the onboarding process.", "question": "How do we get started with Resident eServices?", "sort_order": 4}], "topbar_address": "Islamabad, Pakistan", "video_bg_image": null, "counter1_suffix": "%", "counter2_suffix": "+", "counter3_suffix": "+", "latest_revision": 21, "translation_key": "f408bb35-8cb5-40c7-942b-0ac121f902ce", "about_item1_desc": "Simplify tracking and managing repair requests with our easy-to-use online system.", "about_item1_icon": null, "about_item2_desc": "Process payments and manage budgets securely and effortlessly.", "about_item2_icon": null, "benefits_image_1": null, "benefits_image_2": null, "footer_cta_title": "Empowering Communities with Smart Technology", "hero_description": "Resident eServices represents a paradigm shift in community management, leveraging technology to enhance efficiency, convenience, and security.", "about_description": "At Resident Eservices, we believe that technology should work for you. Our all-in-one solution brings efficiency, transparency, and convenience to community management.", "about_item1_title": "Complaint Management", "about_item2_title": "E-Payments Integration", "benefits_subtitle": "Benefits", "features_subtitle": "Our Features", "last_published_at": "2026-08-22T13:59:47.653Z", "testimonial_items": [{"pk": 13, "page": 46, "rating": 5, "content": "Exceptional quality and outstanding service! Resident eServices has transformed how our society operates. The complaint management and payment systems are seamless.", "sort_order": 0, "author_name": "Arlene McCoy", "author_image": null}, {"pk": 14, "page": 46, "rating": 5, "content": "The platform is incredibly user-friendly. Managing visitor entries and tenant records has never been easier. Highly recommend to any housing society.", "sort_order": 1, "author_name": "David Lee", "author_image": null}, {"pk": 15, "page": 46, "rating": 5, "content": "We've been using Resident eServices for over a year now, and the efficiency improvements are remarkable. The SOS feature gives our residents peace of mind.", "sort_order": 2, "author_name": "Tom Marsh", "author_image": null}, {"pk": 16, "page": 46, "rating": 5, "content": "The digital communication hub keeps everyone informed. No more missed announcements. This platform truly brings our community together.", "sort_order": 3, "author_name": "Sarah Johnson", "author_image": null}], "first_published_at": "2026-08-22T11:16:21.043Z", "footer_ticker_text": "Schedule a Free Consultation for Society Management Solutions", "search_description": "", "testimonials_title": "Client testimonials your satisfaction matters", "work_facility_items": [], "about_customer_label": "happy customer", "benefits_description": "By embracing this innovative platform, societies and building owners can elevate service standards, foster community engagement, and establish themselves as leaders.", "features_description": "Reduce administrative tasks, automate processes, and focus on improving community engagement while driving growth and enhancing overall operational efficiency effectively.", "testimonials_subtitle": "client testimonials", "wagtail_admin_comments": [], "has_unpublished_changes": true, "testimonials_description": "We strive for excellence in every project. Our clients share their satisfaction and experiences, showcasing our commitment to quality and service.", "about_customer_percentage": 70, "latest_revision_created_at": "2026-08-24T14:23:59.429Z"}	\N	46	1	3	1	Home
 22	2026-08-24 19:24:05.943252+05	{"pk": 46, "live": true, "path": "00010001", "slug": "home", "depth": 2, "owner": null, "title": "Home", "locale": 1, "locked": false, "expired": false, "alias_of": null, "numchild": 6, "url_path": "/home/", "expire_at": null, "faq_image": null, "faq_title": "Answers to your most asked questions", "locked_at": null, "locked_by": null, "seo_title": "", "video_url": "https://www.youtube.com/watch?v=Y-x0efG1seA", "go_live_at": null, "hero_title": "We create real solutions to real problems.", "about_image": null, "about_title": "Smart Technology for Smart Societies", "draft_title": "Home", "twitter_url": "", "content_type": 3, "facebook_url": "https://www.facebook.com/residenteservices", "faq_subtitle": "frequently asked questions", "hero_image_1": 5, "hero_image_2": null, "hero_image_3": null, "hero_image_4": null, "hero_tagline": "Empowering Communities with Smart Technology", "linkedin_url": "https://www.linkedin.com/pulse/resident-eservices-resident-eservices-3vylf/", "topbar_email": "info@residenteservices.com", "benefit_items": [{"pk": 13, "page": 46, "title": "Enhanced Efficiency", "sort_order": 0}, {"pk": 14, "page": 46, "title": "Improved Transparency", "sort_order": 1}, {"pk": 15, "page": 46, "title": "User-Friendly Interface", "sort_order": 2}, {"pk": 16, "page": 46, "title": "Customizable Solutions", "sort_order": 3}], "feature_items": [{"pk": 19, "page": 46, "title": "Complaint Management", "icon_image": null, "sort_order": 0, "description": "Residents can easily lodge and track complaints for quick resolutions."}, {"pk": 20, "page": 46, "title": "E-Payments Integration", "icon_image": null, "sort_order": 1, "description": "Process payments and manage budgets securely and effortlessly."}, {"pk": 21, "page": 46, "title": "Medical Services", "icon_image": null, "sort_order": 2, "description": "Access emergency medical assistance easily through our integrated platform."}, {"pk": 22, "page": 46, "title": "SOS Emergency (Panic Button)", "icon_image": null, "sort_order": 3, "description": "Ensure quick response mechanisms with an SOS panic button module."}, {"pk": 23, "page": 46, "title": "Digital Communication Hub", "icon_image": null, "sort_order": 4, "description": "Stay connected with residents through real-time messaging and alerts."}, {"pk": 24, "page": 46, "title": "Visitor Management", "icon_image": null, "sort_order": 5, "description": "Digital tracking of entry and exit times to keep your society safe."}], "hero_bg_image": 4, "hero_cta_link": "/features/", "hero_cta_text": "More Features", "hero_subtitle": "Resident E-Services", "instagram_url": "", "live_revision": 10, "show_in_menus": false, "about_subtitle": "Empowering Communities", "benefits_title": "Why Choose Resident eServices", "counter1_label": "successful client", "counter1_value": 98, "counter2_label": "solutions delivered", "counter2_value": 1500, "counter3_label": "years of experience", "counter3_value": 12, "facility_items": [{"pk": 19, "page": 46, "title": "Complaint Management", "icon_image": null, "sort_order": 0}, {"pk": 20, "page": 46, "title": "E-Payments Integration", "icon_image": null, "sort_order": 1}, {"pk": 21, "page": 46, "title": "Medical Services", "icon_image": null, "sort_order": 2}, {"pk": 22, "page": 46, "title": "SOS Emergency", "icon_image": null, "sort_order": 3}, {"pk": 23, "page": 46, "title": "Tenant Management", "icon_image": null, "sort_order": 4}, {"pk": 24, "page": 46, "title": "Community Center", "icon_image": null, "sort_order": 5}], "features_image": 3, "features_title": "Comprehensive Society Management", "footer_tagline": "Transforming Your Lifestyle with Seamless Convenience", "hero_cta2_link": "/contact/", "hero_cta2_text": "Contact Us", "home_faq_items": [{"pk": 16, "page": 46, "answer": "Resident eServices is an all-in-one society management platform that simplifies community operations including complaint management, e-payments, visitor tracking, medical services, and more.", "question": "What is Resident eServices?", "sort_order": 0}, {"pk": 17, "page": 46, "answer": "Our platform streamlines administrative tasks, improves communication between residents and management, enables digital payments, and provides data-driven insights for better decision-making.", "question": "How can my society benefit from Resident eServices?", "sort_order": 1}, {"pk": 18, "page": 46, "answer": "Absolutely. We use industry-standard encryption and secure payment gateways to ensure all financial transactions are protected.", "question": "Is the platform secure for payments?", "sort_order": 2}, {"pk": 19, "page": 46, "answer": "Yes, our platform is highly customizable. We tailor solutions to meet the specific needs of each society, ensuring a perfect fit for your community.", "question": "Can Resident eServices be customized for our society?", "sort_order": 3}, {"pk": 20, "page": 46, "answer": "Simply contact us through our website or reach out via email at info@residenteservices.com. Our team will guide you through the onboarding process.", "question": "How do we get started with Resident eServices?", "sort_order": 4}], "topbar_address": "Islamabad, Pakistan", "video_bg_image": null, "counter1_suffix": "%", "counter2_suffix": "+", "counter3_suffix": "+", "latest_revision": 21, "translation_key": "f408bb35-8cb5-40c7-942b-0ac121f902ce", "about_item1_desc": "Simplify tracking and managing repair requests with our easy-to-use online system.", "about_item1_icon": null, "about_item2_desc": "Process payments and manage budgets securely and effortlessly.", "about_item2_icon": null, "benefits_image_1": null, "benefits_image_2": null, "footer_cta_title": "Empowering Communities with Smart Technology", "hero_description": "Resident eServices represents a paradigm shift in community management, leveraging technology to enhance efficiency, convenience, and security.", "about_description": "At Resident Eservices, we believe that technology should work for you. Our all-in-one solution brings efficiency, transparency, and convenience to community management.", "about_item1_title": "Complaint Management", "about_item2_title": "E-Payments Integration", "benefits_subtitle": "Benefits", "features_subtitle": "Our Features", "last_published_at": "2026-08-22T13:59:47.653Z", "testimonial_items": [{"pk": 13, "page": 46, "rating": 5, "content": "Exceptional quality and outstanding service! Resident eServices has transformed how our society operates. The complaint management and payment systems are seamless.", "sort_order": 0, "author_name": "Arlene McCoy", "author_image": null}, {"pk": 14, "page": 46, "rating": 5, "content": "The platform is incredibly user-friendly. Managing visitor entries and tenant records has never been easier. Highly recommend to any housing society.", "sort_order": 1, "author_name": "David Lee", "author_image": null}, {"pk": 15, "page": 46, "rating": 5, "content": "We've been using Resident eServices for over a year now, and the efficiency improvements are remarkable. The SOS feature gives our residents peace of mind.", "sort_order": 2, "author_name": "Tom Marsh", "author_image": null}, {"pk": 16, "page": 46, "rating": 5, "content": "The digital communication hub keeps everyone informed. No more missed announcements. This platform truly brings our community together.", "sort_order": 3, "author_name": "Sarah Johnson", "author_image": null}], "first_published_at": "2026-08-22T11:16:21.043Z", "footer_ticker_text": "Schedule a Free Consultation for Society Management Solutions", "search_description": "", "testimonials_title": "Client testimonials your satisfaction matters", "work_facility_items": [], "about_customer_label": "happy customer", "benefits_description": "By embracing this innovative platform, societies and building owners can elevate service standards, foster community engagement, and establish themselves as leaders.", "features_description": "Reduce administrative tasks, automate processes, and focus on improving community engagement while driving growth and enhancing overall operational efficiency effectively.", "testimonials_subtitle": "client testimonials", "wagtail_admin_comments": [], "has_unpublished_changes": true, "testimonials_description": "We strive for excellence in every project. Our clients share their satisfaction and experiences, showcasing our commitment to quality and service.", "about_customer_percentage": 70, "latest_revision_created_at": "2026-08-24T14:24:02.329Z"}	\N	46	1	3	1	Home
 23	2026-08-24 19:24:23.091561+05	{"pk": 46, "live": true, "path": "00010001", "slug": "home", "depth": 2, "owner": null, "title": "Home", "locale": 1, "locked": false, "expired": false, "alias_of": null, "numchild": 6, "url_path": "/home/", "expire_at": null, "faq_image": null, "faq_title": "Answers to your most asked questions", "locked_at": null, "locked_by": null, "seo_title": "", "video_url": "https://www.youtube.com/watch?v=Y-x0efG1seA", "go_live_at": null, "hero_title": "We create real solutions to real problems.", "about_image": null, "about_title": "Smart Technology for Smart Societies", "draft_title": "Home", "twitter_url": "", "content_type": 3, "facebook_url": "https://www.facebook.com/residenteservices", "faq_subtitle": "frequently asked questions", "hero_image_1": 5, "hero_image_2": null, "hero_image_3": null, "hero_image_4": null, "hero_tagline": "Empowering Communities with Smart Technology", "linkedin_url": "https://www.linkedin.com/pulse/resident-eservices-resident-eservices-3vylf/", "topbar_email": "info@residenteservices.com", "benefit_items": [{"pk": 13, "page": 46, "title": "Enhanced Efficiency", "sort_order": 0}, {"pk": 14, "page": 46, "title": "Improved Transparency", "sort_order": 1}, {"pk": 15, "page": 46, "title": "User-Friendly Interface", "sort_order": 2}, {"pk": 16, "page": 46, "title": "Customizable Solutions", "sort_order": 3}], "feature_items": [{"pk": 19, "page": 46, "title": "Complaint Management", "icon_image": null, "sort_order": 0, "description": "Residents can easily lodge and track complaints for quick resolutions."}, {"pk": 20, "page": 46, "title": "E-Payments Integration", "icon_image": null, "sort_order": 1, "description": "Process payments and manage budgets securely and effortlessly."}, {"pk": 21, "page": 46, "title": "Medical Services", "icon_image": null, "sort_order": 2, "description": "Access emergency medical assistance easily through our integrated platform."}, {"pk": 22, "page": 46, "title": "SOS Emergency (Panic Button)", "icon_image": null, "sort_order": 3, "description": "Ensure quick response mechanisms with an SOS panic button module."}, {"pk": 23, "page": 46, "title": "Digital Communication Hub", "icon_image": null, "sort_order": 4, "description": "Stay connected with residents through real-time messaging and alerts."}, {"pk": 24, "page": 46, "title": "Visitor Management", "icon_image": null, "sort_order": 5, "description": "Digital tracking of entry and exit times to keep your society safe."}], "hero_bg_image": 4, "hero_cta_link": "/features/", "hero_cta_text": "More Features", "hero_subtitle": "Resident E-Services", "instagram_url": "", "live_revision": 22, "show_in_menus": false, "about_subtitle": "Empowering Communities", "benefits_title": "Why Choose Resident eServices", "counter1_label": "successful client", "counter1_value": 98, "counter2_label": "solutions delivered", "counter2_value": 1500, "counter3_label": "years of experience", "counter3_value": 12, "facility_items": [{"pk": 19, "page": 46, "title": "Complaint Management", "icon_image": null, "sort_order": 0}, {"pk": 20, "page": 46, "title": "E-Payments Integration", "icon_image": null, "sort_order": 1}, {"pk": 21, "page": 46, "title": "Medical Services", "icon_image": null, "sort_order": 2}, {"pk": 22, "page": 46, "title": "SOS Emergency", "icon_image": null, "sort_order": 3}, {"pk": 23, "page": 46, "title": "Tenant Management", "icon_image": null, "sort_order": 4}, {"pk": 24, "page": 46, "title": "Community Center", "icon_image": null, "sort_order": 5}], "features_image": 6, "features_title": "Comprehensive Society Management", "footer_tagline": "Transforming Your Lifestyle with Seamless Convenience", "hero_cta2_link": "/contact/", "hero_cta2_text": "Contact Us", "home_faq_items": [{"pk": 16, "page": 46, "answer": "Resident eServices is an all-in-one society management platform that simplifies community operations including complaint management, e-payments, visitor tracking, medical services, and more.", "question": "What is Resident eServices?", "sort_order": 0}, {"pk": 17, "page": 46, "answer": "Our platform streamlines administrative tasks, improves communication between residents and management, enables digital payments, and provides data-driven insights for better decision-making.", "question": "How can my society benefit from Resident eServices?", "sort_order": 1}, {"pk": 18, "page": 46, "answer": "Absolutely. We use industry-standard encryption and secure payment gateways to ensure all financial transactions are protected.", "question": "Is the platform secure for payments?", "sort_order": 2}, {"pk": 19, "page": 46, "answer": "Yes, our platform is highly customizable. We tailor solutions to meet the specific needs of each society, ensuring a perfect fit for your community.", "question": "Can Resident eServices be customized for our society?", "sort_order": 3}, {"pk": 20, "page": 46, "answer": "Simply contact us through our website or reach out via email at info@residenteservices.com. Our team will guide you through the onboarding process.", "question": "How do we get started with Resident eServices?", "sort_order": 4}], "topbar_address": "Islamabad, Pakistan", "video_bg_image": null, "counter1_suffix": "%", "counter2_suffix": "+", "counter3_suffix": "+", "latest_revision": 22, "translation_key": "f408bb35-8cb5-40c7-942b-0ac121f902ce", "about_item1_desc": "Simplify tracking and managing repair requests with our easy-to-use online system.", "about_item1_icon": null, "about_item2_desc": "Process payments and manage budgets securely and effortlessly.", "about_item2_icon": null, "benefits_image_1": null, "benefits_image_2": null, "footer_cta_title": "Empowering Communities with Smart Technology", "hero_description": "Resident eServices represents a paradigm shift in community management, leveraging technology to enhance efficiency, convenience, and security.", "about_description": "At Resident Eservices, we believe that technology should work for you. Our all-in-one solution brings efficiency, transparency, and convenience to community management.", "about_item1_title": "Complaint Management", "about_item2_title": "E-Payments Integration", "benefits_subtitle": "Benefits", "features_subtitle": "Our Features", "last_published_at": "2026-08-24T14:24:06.069Z", "testimonial_items": [{"pk": 13, "page": 46, "rating": 5, "content": "Exceptional quality and outstanding service! Resident eServices has transformed how our society operates. The complaint management and payment systems are seamless.", "sort_order": 0, "author_name": "Arlene McCoy", "author_image": null}, {"pk": 14, "page": 46, "rating": 5, "content": "The platform is incredibly user-friendly. Managing visitor entries and tenant records has never been easier. Highly recommend to any housing society.", "sort_order": 1, "author_name": "David Lee", "author_image": null}, {"pk": 15, "page": 46, "rating": 5, "content": "We've been using Resident eServices for over a year now, and the efficiency improvements are remarkable. The SOS feature gives our residents peace of mind.", "sort_order": 2, "author_name": "Tom Marsh", "author_image": null}, {"pk": 16, "page": 46, "rating": 5, "content": "The digital communication hub keeps everyone informed. No more missed announcements. This platform truly brings our community together.", "sort_order": 3, "author_name": "Sarah Johnson", "author_image": null}], "first_published_at": "2026-08-22T11:16:21.043Z", "footer_ticker_text": "Schedule a Free Consultation for Society Management Solutions", "search_description": "", "testimonials_title": "Client testimonials your satisfaction matters", "work_facility_items": [], "about_customer_label": "happy customer", "benefits_description": "By embracing this innovative platform, societies and building owners can elevate service standards, foster community engagement, and establish themselves as leaders.", "features_description": "Reduce administrative tasks, automate processes, and focus on improving community engagement while driving growth and enhancing overall operational efficiency effectively.", "testimonials_subtitle": "client testimonials", "wagtail_admin_comments": [], "has_unpublished_changes": false, "testimonials_description": "We strive for excellence in every project. Our clients share their satisfaction and experiences, showcasing our commitment to quality and service.", "about_customer_percentage": 70, "latest_revision_created_at": "2026-08-24T14:24:05.943Z"}	\N	46	\N	3	1	Home
@@ -4458,11 +4106,12 @@ COPY public.wagtailcore_revision (id, created_at, content, approved_go_live_at, 
 42	2026-12-05 16:03:58.341553+05	{"pk": 61, "live": true, "path": "000100010003", "slug": "contact", "depth": 3, "owner": null, "title": "Contact Us", "locale": 1, "locked": false, "expired": false, "alias_of": null, "numchild": 0, "url_path": "/home/contact/", "expire_at": null, "locations": [], "locked_at": null, "locked_by": null, "seo_title": "Contact Us — Book a Free Society ERP Demo", "form_title": "Get in touch with us", "go_live_at": null, "draft_title": "Contact Us", "email_title": "emails:", "phone_title": "phones:", "content_type": 43, "email_primary": "info@residenteservices.com", "form_subtitle": "Contact now", "live_revision": 14, "phone_primary": "", "section_title": "Happy to answer all your questions", "show_in_menus": false, "location_title": "our location:", "email_secondary": "", "header_bg_image": 4, "latest_revision": 42, "phone_secondary": "", "translation_key": "6d846313-7730-4102-ba16-300fe94ff828", "location_address": "Islamabad, Pakistan", "section_subtitle": "contact details", "google_maps_embed": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d212645.31528083466!2d72.92988869453122!3d33.61611555!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38dfbfd07891722f%3A0x6059515c3b81b8f4!2sIslamabad%2C%20Islamabad%20Capital%20Territory%2C%20Pakistan!5e0!3m2!1sen!2s!4v1706008331370!5m2!1sen!2s", "last_published_at": "2026-08-22T14:27:54.910Z", "first_published_at": "2026-08-22T14:27:54.910Z", "search_description": "Schedule a live demo of Resident E-Services for your housing society or residential complex. Contact our Islamabad team for tailored pricing.", "wagtail_admin_comments": [], "has_unpublished_changes": true, "latest_revision_created_at": "2026-12-05T11:03:49.704Z"}	\N	61	1	43	1	Contact Us
 93	2026-12-23 18:20:27.22055+05	{"pk": 57, "body": "<p>News & Announcements replaces paper noticeboards with rich digital circulars, multi-channel push notifications, and interactive event calendars.</p>", "live": true, "path": "000100010001000A", "slug": "news-announcements", "depth": 4, "owner": null, "title": "News & Announcements", "locale": 1, "locked": false, "expired": false, "tagline": "Centralized Community Broadcasting Hub", "alias_of": null, "icon_svg": "icon-service-item-4.svg", "numchild": 0, "url_path": "/home/features/news-announcements/", "cta_title": "Interested in News & Announcements?", "expire_at": null, "locked_at": null, "locked_by": null, "seo_title": "Community News & Announcements Hub | Resident E-Services", "flow_steps": [{"pk": 99, "page": 57, "title": "Admin Publishes Announcement", "icon_name": "fa-solid fa-arrow-right", "sort_order": null, "step_image": "steps/news-announcements-01.svg", "description": "Management creates categorized notices with attachments, dates, and target resident groups.", "step_number": "01"}, {"pk": 100, "page": 57, "title": "Instant Push & SMS Broadcast", "icon_name": "fa-solid fa-arrow-right", "sort_order": null, "step_image": "steps/news-announcements-02.svg", "description": "High-priority alerts delivered to all residents' smartphones in seconds.", "step_number": "02"}, {"pk": 101, "page": 57, "title": "View on Community Wall", "icon_name": "fa-solid fa-arrow-right", "sort_order": null, "step_image": "steps/news-announcements-03.svg", "description": "Residents view full flyers, documents, and updates in their personal app feed.", "step_number": "03"}, {"pk": 102, "page": 57, "title": "Event RSVP & Calendar Integration", "icon_name": "fa-solid fa-arrow-right", "sort_order": null, "step_image": "steps/news-announcements-04.svg", "description": "Residents RSVP for community events and sync them with their personal calendars.", "step_number": "04"}], "go_live_at": null, "draft_title": "News & Announcements", "content_type": 67, "flow_heading": "Broadcast & Notification Sequence", "live_revision": 68, "show_in_menus": false, "cta_description": "Contact our team to schedule a custom demonstration for your society committee.", "flow_subheading": "Direct communication channel between management and residents.", "header_bg_image": null, "latest_revision": 68, "translation_key": "aba77646-9224-47ee-b475-0ca6e5c9d539", "feature_benefits": [{"pk": 68, "page": 57, "title": "100% Message Delivery", "icon_class": "fa-solid fa-bullhorn", "sort_order": null, "description": "Multi-channel notifications guarantee critical circulars reach every resident."}, {"pk": 69, "page": 57, "title": "Categorized Circulars", "icon_class": "fa-solid fa-tags", "sort_order": null, "description": "Filter between emergency notices, maintenance schedules, and social events."}, {"pk": 70, "page": 57, "title": "Eco-Friendly & Cost Effective", "icon_class": "fa-solid fa-leaf", "sort_order": null, "description": "Save thousands on paper circulars and manual door-to-door distribution."}], "last_published_at": "2026-12-23T09:16:55.809Z", "short_description": "Your own digital community wall to get important society notifications, water/power supply updates, election results, and event announcements instantly.", "first_published_at": "2026-12-23T09:16:55.809Z", "illustration_image": "65fad1d70ed38942698714.jpg", "search_description": "Broadcast real-time notices, maintenance schedules, event updates, and emergency alerts directly to every resident mobile app.", "wagtail_admin_comments": [], "has_unpublished_changes": false, "latest_revision_created_at": "2026-12-23T09:16:55.754Z"}	\N	57	\N	67	1	News & Announcements
 94	2026-12-23 18:20:27.344282+05	{"pk": 58, "body": "<p>The Community Center module coordinates shared society resources, banquet halls, recreational facilities, and accurate daily prayer schedules.</p>", "live": true, "path": "000100010001000B", "slug": "community-center", "depth": 4, "owner": null, "title": "Community Center", "locale": 1, "locked": false, "expired": false, "tagline": "Mosque Timings, Halls & Facility Bookings", "alias_of": null, "icon_svg": "icon-service-item-5.svg", "numchild": 0, "url_path": "/home/features/community-center/", "cta_title": "Interested in Community Center?", "expire_at": null, "locked_at": null, "locked_by": null, "seo_title": "Community Center & Amenity Booking | Resident E-Services", "flow_steps": [{"pk": 106, "page": 58, "title": "Approval & Gate Access", "icon_name": "fa-solid fa-arrow-right", "sort_order": null, "step_image": "steps/community-center-04.svg", "description": "Receive official booking confirmation and automated guest gate entry passes for private functions.", "step_number": "04"}, {"pk": 103, "page": 58, "title": "Mosque Prayer Timings", "icon_name": "fa-solid fa-arrow-right", "sort_order": null, "step_image": "steps/community-center-01.svg", "description": "Access updated daily Namaz timings, Jummah schedules, and Eid venues configured by the society.", "step_number": "01"}, {"pk": 104, "page": 58, "title": "Browse Available Amenities", "icon_name": "fa-solid fa-arrow-right", "sort_order": null, "step_image": "steps/community-center-02.svg", "description": "Check live calendar availability for event halls, tennis courts, barbecue areas, and guest rooms.", "step_number": "02"}, {"pk": 105, "page": 58, "title": "Reserve & Pay Deposit Online", "icon_name": "fa-solid fa-arrow-right", "sort_order": null, "step_image": "steps/community-center-03.svg", "description": "Submit booking requests and pay reservation fees seamlessly through the e-payment module.", "step_number": "03"}], "go_live_at": null, "draft_title": "Community Center", "content_type": 67, "flow_heading": "Amenity Booking & Schedule Flow", "live_revision": 69, "show_in_menus": false, "cta_description": "Contact our team to schedule a custom demonstration for your society committee.", "flow_subheading": "Easy scheduling for shared community spaces and prayer times.", "header_bg_image": null, "latest_revision": 69, "translation_key": "df6016ce-40c0-4e60-99dc-2cfb36fdc4bf", "feature_benefits": [{"pk": 71, "page": 58, "title": "Real-Time Prayer Schedules", "icon_class": "fa-solid fa-mosque", "sort_order": null, "description": "Accurate, society-verified prayer and religious event timings at your fingertips."}, {"pk": 72, "page": 58, "title": "Conflict-Free Booking", "icon_class": "fa-solid fa-calendar-check", "sort_order": null, "description": "Live availability calendar eliminates double-booking of shared spaces."}, {"pk": 73, "page": 58, "title": "Online Security Deposits", "icon_class": "fa-solid fa-receipt", "sort_order": null, "description": "Automated deposit collection and refund handling."}], "last_published_at": "2026-12-23T09:16:55.948Z", "short_description": "Facilitate the management of various community aspects like daily mosque prayer schedules, Eid timings, clubhouse booking, sports facilities, and event venues.", "first_published_at": "2026-12-23T09:16:55.948Z", "illustration_image": "65fad1cd2018b836425182.jpg", "search_description": "Simplify reservations for clubhouses, halls, and sports facilities with online availability calendars, approval workflows, and booking receipts.", "wagtail_admin_comments": [], "has_unpublished_changes": false, "latest_revision_created_at": "2026-12-23T09:16:55.901Z"}	\N	58	\N	67	1	Community Center
+44	2026-12-05 16:05:18.568133+05	{"pk": 62, "live": true, "path": "000100010004", "slug": "faqs", "depth": 3, "owner": null, "title": "FAQs", "locale": 1, "locked": false, "expired": false, "alias_of": null, "numchild": 0, "url_path": "/home/faqs/", "expire_at": null, "faq_items": [{"pk": 76, "page": 62, "answer": "Resident eServices is an all-in-one SaaS platform designed to streamline society and building management operations. It integrates complaint management, e-payments, visitor tracking, medical services, and more into a single digital solution.", "category": "General Information", "question": "What is Resident eServices?", "sort_order": 0, "category_slug": "general-information"}, {"pk": 77, "page": 62, "answer": "Our platform is designed for housing societies, building management companies, property administrators, and community associations of all sizes.", "category": "General Information", "question": "Who can use Resident eServices?", "sort_order": 1, "category_slug": "general-information"}, {"pk": 78, "page": 62, "answer": "Simply visit our Contact page or email us at info@residenteservices.com. Our team will assess your needs and provide a tailored quote.", "category": "General Information", "question": "How do I get a quote for my society?", "sort_order": 2, "category_slug": "general-information"}, {"pk": 79, "page": 62, "answer": "Yes, Resident eServices is a cloud-based platform accessible from anywhere. We currently serve communities across Pakistan and internationally.", "category": "General Information", "question": "Is Resident eServices available in my city?", "sort_order": 3, "category_slug": "general-information"}, {"pk": 80, "page": 62, "answer": "We offer a comprehensive, customizable solution with 12+ features, backed by 12+ years of industry experience and dedicated 24/7 support.", "category": "General Information", "question": "What makes Resident eServices different from other platforms?", "sort_order": 4, "category_slug": "general-information"}, {"pk": 81, "page": 62, "answer": "Our typical onboarding takes 1-2 weeks depending on the size of your society and the features you need. Our team handles the complete setup process.", "category": "Platform Setup", "question": "How long does the setup process take?", "sort_order": 5, "category_slug": "platform-setup"}, {"pk": 82, "page": 62, "answer": "No special hardware is required. Resident eServices is fully cloud-based and works on any device with an internet connection through a web browser or our mobile app.", "category": "Platform Setup", "question": "Do we need special hardware or software?", "sort_order": 6, "category_slug": "platform-setup"}, {"pk": 83, "page": 62, "answer": "Yes, we support bulk data import from Excel sheets and other formats. Our team will assist you with data migration during the onboarding process.", "category": "Platform Setup", "question": "Can we import existing resident data?", "sort_order": 7, "category_slug": "platform-setup"}, {"pk": 84, "page": 62, "answer": "Absolutely! We provide comprehensive training for all administrators and key staff members, along with detailed documentation and video tutorials.", "category": "Platform Setup", "question": "Is training provided for administrators?", "sort_order": 8, "category_slug": "platform-setup"}, {"pk": 85, "page": 62, "answer": "Yes, our platform is highly customizable. We tailor modules, workflows, and interfaces to match your society's unique requirements.", "category": "Platform Setup", "question": "Can the platform be customized for our specific needs?", "sort_order": 9, "category_slug": "platform-setup"}, {"pk": 86, "page": 62, "answer": "We offer flexible pricing plans based on the number of units and features needed. Contact us for a detailed pricing breakdown tailored to your community.", "category": "Account & Billing", "question": "What are the pricing plans?", "sort_order": 10, "category_slug": "account-billing"}, {"pk": 87, "page": 62, "answer": "Yes, we offer a demo and trial period so you can experience the platform before committing. Contact us to schedule your demo.", "category": "Account & Billing", "question": "Is there a free trial available?", "sort_order": 11, "category_slug": "account-billing"}, {"pk": 88, "page": 62, "answer": "All transactions are processed through bank-grade encrypted payment gateways, ensuring complete security for all financial operations.", "category": "Account & Billing", "question": "How secure are the payment processes?", "sort_order": 12, "category_slug": "account-billing"}, {"pk": 89, "page": 62, "answer": "Yes, residents can make all payments including maintenance fees, utility bills, and other charges directly through the platform using multiple payment methods.", "category": "Account & Billing", "question": "Can residents pay their dues online?", "sort_order": 13, "category_slug": "account-billing"}, {"pk": 90, "page": 62, "answer": "Setup fees vary based on the package and customization requirements. Contact our sales team for detailed pricing information.", "category": "Account & Billing", "question": "Are there any setup fees?", "sort_order": 14, "category_slug": "account-billing"}, {"pk": 91, "page": 62, "answer": "Our platform includes Complaint Management, E-Payments, Medical Services, SOS Emergency, Tenant Management, Visitor Management, Servant Management, Pet Registration, News & Announcements, Community Center, Resource Management, and Data-Driven Insights.", "category": "Features & Services", "question": "What features are included in the platform?", "sort_order": 15, "category_slug": "features-services"}, {"pk": 92, "page": 62, "answer": "Residents can easily lodge complaints through the app or web portal. Each complaint is tracked with a unique ticket number and routed to the appropriate department for resolution.", "category": "Features & Services", "question": "How does the complaint management system work?", "sort_order": 16, "category_slug": "features-services"}, {"pk": 93, "page": 62, "answer": "The SOS Emergency feature provides a panic button that residents can use in emergencies. It instantly alerts security and management, ensuring rapid response to critical situations.", "category": "Features & Services", "question": "What is the SOS Emergency feature?", "sort_order": 17, "category_slug": "features-services"}, {"pk": 94, "page": 62, "answer": "Yes, our Visitor Management module provides digital check-in/out, pre-approval for expected visitors, and real-time notifications to residents when their guests arrive.", "category": "Features & Services", "question": "Can we track visitors digitally?", "sort_order": 18, "category_slug": "features-services"}, {"pk": 95, "page": 62, "answer": "Absolutely! Our News & Announcements and Digital Communication Hub features enable management to broadcast important notices, updates, and events to all residents instantly.", "category": "Features & Services", "question": "Does the platform support community communication?", "sort_order": 19, "category_slug": "features-services"}, {"pk": 96, "page": 62, "answer": "We offer 24/7 technical support via email, phone, and live chat. Our dedicated support team is always ready to assist you with any issues.", "category": "Technical Support", "question": "What kind of support is available?", "sort_order": 20, "category_slug": "technical-support"}, {"pk": 97, "page": 62, "answer": "Yes, Resident eServices has a dedicated mobile app available for both iOS and Android devices, providing full functionality on the go.", "category": "Technical Support", "question": "Is the platform available on mobile devices?", "sort_order": 21, "category_slug": "technical-support"}, {"pk": 98, "page": 62, "answer": "We regularly release updates with new features, improvements, and security patches. All updates are automatically applied with zero downtime.", "category": "Technical Support", "question": "How often is the platform updated?", "sort_order": 22, "category_slug": "technical-support"}, {"pk": 99, "page": 62, "answer": "We employ industry-leading security measures including SSL encryption, regular backups, and secure cloud hosting to protect all your data.", "category": "Technical Support", "question": "Is my data safe and secure?", "sort_order": 23, "category_slug": "technical-support"}, {"pk": 100, "page": 62, "answer": "Our support team is available 24/7 to resolve any issues. We also provide a comprehensive knowledge base and video tutorials for self-help.", "category": "Technical Support", "question": "What if we encounter issues after setup?", "sort_order": 24, "category_slug": "technical-support"}], "faq_title": "Frequently Asked Questions", "locked_at": null, "locked_by": null, "seo_title": "Frequently Asked Questions — Setup, Billing & Security", "go_live_at": null, "draft_title": "FAQs", "content_type": 45, "live_revision": 20, "show_in_menus": false, "sidebar_email": "info@residenteservices.com", "sidebar_phone": "", "faq_description": "Find answers to common questions about Resident eServices, features, and pricing.", "header_bg_image": 5, "latest_revision": 44, "sidebar_address": "Islamabad, Pakistan", "translation_key": "b26391f6-83dc-42a2-8e88-af3133344076", "last_published_at": "2026-08-24T14:17:21.038Z", "first_published_at": "2026-08-24T14:17:21.038Z", "search_description": "Find answers on Resident E-Services platform setup, society billing automation, QR visitor gate security, mobile app support, and pricing.", "wagtail_admin_comments": [], "has_unpublished_changes": true, "latest_revision_created_at": "2026-12-05T11:05:14.092Z"}	\N	62	1	45	1	FAQs
+45	2026-12-05 16:05:50.009904+05	{"pk": 62, "live": true, "path": "000100010004", "slug": "faqs", "depth": 3, "owner": null, "title": "FAQs", "locale": 1, "locked": false, "expired": false, "alias_of": null, "numchild": 0, "url_path": "/home/faqs/", "expire_at": null, "faq_items": [{"pk": 76, "page": 62, "answer": "Resident eServices is an all-in-one SaaS platform designed to streamline society and building management operations. It integrates complaint management, e-payments, visitor tracking, medical services, and more into a single digital solution.", "category": "General Information", "question": "What is Resident eServices?", "sort_order": 0, "category_slug": "general-information"}, {"pk": 77, "page": 62, "answer": "Our platform is designed for housing societies, building management companies, property administrators, and community associations of all sizes.", "category": "General Information", "question": "Who can use Resident eServices?", "sort_order": 1, "category_slug": "general-information"}, {"pk": 78, "page": 62, "answer": "Simply visit our Contact page or email us at info@residenteservices.com. Our team will assess your needs and provide a tailored quote.", "category": "General Information", "question": "How do I get a quote for my society?", "sort_order": 2, "category_slug": "general-information"}, {"pk": 79, "page": 62, "answer": "Yes, Resident eServices is a cloud-based platform accessible from anywhere. We currently serve communities across Pakistan and internationally.", "category": "General Information", "question": "Is Resident eServices available in my city?", "sort_order": 3, "category_slug": "general-information"}, {"pk": 80, "page": 62, "answer": "We offer a comprehensive, customizable solution with 12+ features, backed by 12+ years of industry experience and dedicated 24/7 support.", "category": "General Information", "question": "What makes Resident eServices different from other platforms?", "sort_order": 4, "category_slug": "general-information"}, {"pk": 81, "page": 62, "answer": "Our typical onboarding takes 1-2 weeks depending on the size of your society and the features you need. Our team handles the complete setup process.", "category": "Platform Setup", "question": "How long does the setup process take?", "sort_order": 5, "category_slug": "platform-setup"}, {"pk": 82, "page": 62, "answer": "No special hardware is required. Resident eServices is fully cloud-based and works on any device with an internet connection through a web browser or our mobile app.", "category": "Platform Setup", "question": "Do we need special hardware or software?", "sort_order": 6, "category_slug": "platform-setup"}, {"pk": 83, "page": 62, "answer": "Yes, we support bulk data import from Excel sheets and other formats. Our team will assist you with data migration during the onboarding process.", "category": "Platform Setup", "question": "Can we import existing resident data?", "sort_order": 7, "category_slug": "platform-setup"}, {"pk": 84, "page": 62, "answer": "Absolutely! We provide comprehensive training for all administrators and key staff members, along with detailed documentation and video tutorials.", "category": "Platform Setup", "question": "Is training provided for administrators?", "sort_order": 8, "category_slug": "platform-setup"}, {"pk": 85, "page": 62, "answer": "Yes, our platform is highly customizable. We tailor modules, workflows, and interfaces to match your society's unique requirements.", "category": "Platform Setup", "question": "Can the platform be customized for our specific needs?", "sort_order": 9, "category_slug": "platform-setup"}, {"pk": 86, "page": 62, "answer": "We offer flexible pricing plans based on the number of units and features needed. Contact us for a detailed pricing breakdown tailored to your community.", "category": "Account & Billing", "question": "What are the pricing plans?", "sort_order": 10, "category_slug": "account-billing"}, {"pk": 87, "page": 62, "answer": "Yes, we offer a demo and trial period so you can experience the platform before committing. Contact us to schedule your demo.", "category": "Account & Billing", "question": "Is there a free trial available?", "sort_order": 11, "category_slug": "account-billing"}, {"pk": 88, "page": 62, "answer": "All transactions are processed through bank-grade encrypted payment gateways, ensuring complete security for all financial operations.", "category": "Account & Billing", "question": "How secure are the payment processes?", "sort_order": 12, "category_slug": "account-billing"}, {"pk": 89, "page": 62, "answer": "Yes, residents can make all payments including maintenance fees, utility bills, and other charges directly through the platform using multiple payment methods.", "category": "Account & Billing", "question": "Can residents pay their dues online?", "sort_order": 13, "category_slug": "account-billing"}, {"pk": 90, "page": 62, "answer": "Setup fees vary based on the package and customization requirements. Contact our sales team for detailed pricing information.", "category": "Account & Billing", "question": "Are there any setup fees?", "sort_order": 14, "category_slug": "account-billing"}, {"pk": 91, "page": 62, "answer": "Our platform includes Complaint Management, E-Payments, Medical Services, SOS Emergency, Tenant Management, Visitor Management, Servant Management, Pet Registration, News & Announcements, Community Center, Resource Management, and Data-Driven Insights.", "category": "Features & Services", "question": "What features are included in the platform?", "sort_order": 15, "category_slug": "features-services"}, {"pk": 92, "page": 62, "answer": "Residents can easily lodge complaints through the app or web portal. Each complaint is tracked with a unique ticket number and routed to the appropriate department for resolution.", "category": "Features & Services", "question": "How does the complaint management system work?", "sort_order": 16, "category_slug": "features-services"}, {"pk": 93, "page": 62, "answer": "The SOS Emergency feature provides a panic button that residents can use in emergencies. It instantly alerts security and management, ensuring rapid response to critical situations.", "category": "Features & Services", "question": "What is the SOS Emergency feature?", "sort_order": 17, "category_slug": "features-services"}, {"pk": 94, "page": 62, "answer": "Yes, our Visitor Management module provides digital check-in/out, pre-approval for expected visitors, and real-time notifications to residents when their guests arrive.", "category": "Features & Services", "question": "Can we track visitors digitally?", "sort_order": 18, "category_slug": "features-services"}, {"pk": 95, "page": 62, "answer": "Absolutely! Our News & Announcements and Digital Communication Hub features enable management to broadcast important notices, updates, and events to all residents instantly.", "category": "Features & Services", "question": "Does the platform support community communication?", "sort_order": 19, "category_slug": "features-services"}, {"pk": 96, "page": 62, "answer": "We offer 24/7 technical support via email, phone, and live chat. Our dedicated support team is always ready to assist you with any issues.", "category": "Technical Support", "question": "What kind of support is available?", "sort_order": 20, "category_slug": "technical-support"}, {"pk": 97, "page": 62, "answer": "Yes, Resident eServices has a dedicated mobile app available for both iOS and Android devices, providing full functionality on the go.", "category": "Technical Support", "question": "Is the platform available on mobile devices?", "sort_order": 21, "category_slug": "technical-support"}, {"pk": 98, "page": 62, "answer": "We regularly release updates with new features, improvements, and security patches. All updates are automatically applied with zero downtime.", "category": "Technical Support", "question": "How often is the platform updated?", "sort_order": 22, "category_slug": "technical-support"}, {"pk": 99, "page": 62, "answer": "We employ industry-leading security measures including SSL encryption, regular backups, and secure cloud hosting to protect all your data.", "category": "Technical Support", "question": "Is my data safe and secure?", "sort_order": 23, "category_slug": "technical-support"}, {"pk": 100, "page": 62, "answer": "Our support team is available 24/7 to resolve any issues. We also provide a comprehensive knowledge base and video tutorials for self-help.", "category": "Technical Support", "question": "What if we encounter issues after setup?", "sort_order": 24, "category_slug": "technical-support"}], "faq_title": "Frequently Asked Questions", "locked_at": null, "locked_by": null, "seo_title": "Frequently Asked Questions — Setup, Billing & Security", "go_live_at": null, "draft_title": "FAQs", "content_type": 45, "live_revision": 20, "show_in_menus": false, "sidebar_email": "info@residenteservices.com", "sidebar_phone": "", "faq_description": "Find answers to common questions about Resident eServices, features, and pricing.", "header_bg_image": 5, "latest_revision": 44, "sidebar_address": "Islamabad, Pakistan", "translation_key": "b26391f6-83dc-42a2-8e88-af3133344076", "last_published_at": "2026-08-24T14:17:21.038Z", "first_published_at": "2026-08-24T14:17:21.038Z", "search_description": "Find answers on Resident E-Services platform setup, society billing automation, QR visitor gate security, mobile app support, and pricing.", "wagtail_admin_comments": [], "has_unpublished_changes": true, "latest_revision_created_at": "2026-12-05T11:05:18.568Z"}	\N	62	1	45	1	FAQs
 114	2026-12-24 19:20:58.393899+05	{"pk": 48, "body": "<p>Resident eServices Complaint Management system eliminates paper complaint registers, lost requests, and unmonitored delays. Every issue raised by a resident is timestamped, categorized, assigned to the qualified technician, and tracked with real-time SLA metrics.</p>", "live": true, "path": "0001000100010001", "slug": "complaint-management", "depth": 4, "owner": null, "title": "Complaint Management", "locale": 1, "locked": false, "expired": false, "tagline": "Instant Ticketing & Fast Resolution", "alias_of": null, "icon_svg": "icon-service-item-1.svg", "numchild": 0, "url_path": "/home/features/complaint-management/", "cta_title": "Interested in Complaint Management?", "expire_at": null, "locked_at": null, "locked_by": null, "seo_title": "Complaint Management System | Resident E-Services", "flow_steps": [{"pk": 111, "page": 48, "title": "Homepage", "icon_name": "fa-solid fa-arrow-right", "sort_order": 0, "step_image": "steps/complaint-management-01.svg", "description": "Log in to the app and land on the homepage.", "step_number": "01"}, {"pk": 112, "page": 48, "title": "Initiate Complaint Registration", "icon_name": "fa-solid fa-arrow-right", "sort_order": 1, "step_image": "steps/complaint-management-02.svg", "description": "Navigate to the designated section for complaint registration within the app.", "step_number": "02"}, {"pk": 113, "page": 48, "title": "Select Complaint Category", "icon_name": "fa-solid fa-arrow-right", "sort_order": 2, "step_image": "steps/complaint-management-03.svg", "description": "The system prompts user to select the category of their complaint from a list of predefined categories.", "step_number": "03"}, {"pk": 114, "page": 48, "title": "Provide Detailed Description", "icon_name": "fa-solid fa-arrow-right", "sort_order": 3, "step_image": "steps/complaint-management-04.svg", "description": "Provide a detailed description of the complaint, specifying relevant information to aid in resolution.", "step_number": "04"}, {"pk": 115, "page": 48, "title": "Upload Attachments (Optional)", "icon_name": "fa-solid fa-arrow-right", "sort_order": 4, "step_image": "steps/complaint-management-05.svg", "description": "Users have the option to upload attachments, such as images or documents, to provide additional context to their complaint.", "step_number": "05"}, {"pk": 116, "page": 48, "title": "Submit the Complaint", "icon_name": "fa-solid fa-arrow-right", "sort_order": 5, "step_image": "steps/complaint-management-06.svg", "description": "After entering all necessary details, submit the complaint to the system.", "step_number": "06"}, {"pk": 117, "page": 48, "title": "Select Complaint Type", "icon_name": "fa-solid fa-arrow-right", "sort_order": 6, "step_image": "steps/complaint-management-07.svg", "description": "Specify whether the complaint is related to which department so that they send relevant resource to resolve the problem.", "step_number": "07"}, {"pk": 118, "page": 48, "title": "Complaint Tracking and Notifications", "icon_name": "fa-solid fa-arrow-right", "sort_order": 7, "step_image": "steps/complaint-management-08.svg", "description": "The system generates a unique ticket for the registered complaint, enabling users to track the progress. Real-time updates and notifications are sent to users about the status of their complaint.", "step_number": "08"}, {"pk": 119, "page": 48, "title": "Complaint Forwarding", "icon_name": "fa-solid fa-arrow-right", "sort_order": 8, "step_image": "steps/complaint-management-09.svg", "description": "The complaint is automatically forwarded to the relevant resource by the management based on the selected category and urgency.", "step_number": "09"}, {"pk": 120, "page": 48, "title": "Resolution and Confirmation", "icon_name": "fa-solid fa-arrow-right", "sort_order": 9, "step_image": "steps/complaint-management-10.svg", "description": "The relevant resource works on resolving the complaint. Users receive notifications on the progress, and once resolved, they get a confirmation along with details of the resolution.", "step_number": "10"}, {"pk": 121, "page": 48, "title": "Feedback", "icon_name": "fa-solid fa-arrow-right", "sort_order": 10, "step_image": "steps/complaint-management-11.svg", "description": "Users have the option to provide feedback on the resolution process, including the efficiency of the response, clarity of communication, and overall satisfaction. Users submit their feedback, which is recorded for continuous improvement.", "step_number": "11"}], "go_live_at": null, "draft_title": "Complaint Management", "content_type": 67, "flow_heading": "Step-by-Step Complaint Resolution Flow", "live_revision": 106, "show_in_menus": false, "cta_description": "Contact our team to schedule a custom demonstration for your society committee.", "flow_subheading": "Follow the seamless process from reporting an issue to final resident sign-off.", "header_bg_image": null, "latest_revision": 106, "translation_key": "463ac48d-01d2-49ee-9150-d91d2f666b96", "feature_benefits": [{"pk": 39, "page": 48, "title": "Rapid Turnaround", "icon_class": "fa-solid fa-bolt", "sort_order": null, "description": "Automated ticket routing ensures zero delays in assigning technicians to urgent repairs."}, {"pk": 40, "page": 48, "title": "Real-time Tracking", "icon_class": "fa-solid fa-clock-rotate-left", "sort_order": null, "description": "Residents and committee members have 24/7 visibility into ticket status and history."}, {"pk": 41, "page": 48, "title": "Photo & Media Uploads", "icon_class": "fa-solid fa-camera", "sort_order": null, "description": "Provide clear visual context to prevent repeated inspection visits."}, {"pk": 42, "page": 48, "title": "Satisfaction Ratings", "icon_class": "fa-solid fa-star", "sort_order": null, "description": "Quality control feedback loops keep maintenance staff accountable and motivated."}], "last_published_at": "2026-12-23T14:36:13.742Z", "short_description": "Get your complaints resolved lightning fast! All you need to do is raise a complaint here. The committee members will be notified instantly, and you can track your complaint status at any time.", "first_published_at": "2026-12-23T09:16:54.574Z", "illustration_image": "65fad240ab771355454434.jpg", "search_description": "Streamline resident complaints with automated ticketing, real-time status tracking, staff assignment, and faster resolution across gated communities.", "wagtail_admin_comments": [], "has_unpublished_changes": false, "latest_revision_created_at": "2026-12-23T14:36:13.332Z"}	\N	48	\N	67	1	Complaint Management
 57	2026-12-23 13:00:26.88544+05	{"pk": 46, "live": true, "path": "00010001", "slug": "home", "depth": 2, "owner": null, "title": "Home", "locale": 1, "locked": false, "expired": false, "alias_of": null, "numchild": 6, "url_path": "/home/", "expire_at": null, "faq_image": null, "faq_title": "Answers to your most asked questions", "locked_at": null, "locked_by": null, "seo_title": "Housing Society & Community Management Software", "video_url": "https://www.youtube.com/watch?v=Y-x0efG1seA", "go_live_at": null, "hero_title": "Shaping Smart Societies for Tomorrow.", "about_image": null, "about_title": "Smart Technology for Smart Societies", "draft_title": "Home", "twitter_url": "", "content_type": 3, "facebook_url": "https://www.facebook.com/residenteservices", "faq_subtitle": "frequently asked questions", "hero_image_1": 5, "hero_image_2": null, "hero_image_3": null, "hero_image_4": null, "hero_tagline": "Empowering Communities with Smart Technology", "linkedin_url": "https://www.linkedin.com/pulse/resident-eservices-resident-eservices-3vylf/", "topbar_email": "info@residenteservices.com", "benefit_items": [{"pk": 13, "page": 46, "title": "Enhanced Efficiency", "sort_order": 0}, {"pk": 14, "page": 46, "title": "Improved Transparency", "sort_order": 1}, {"pk": 15, "page": 46, "title": "User-Friendly Interface", "sort_order": 2}, {"pk": 16, "page": 46, "title": "Customizable Solutions", "sort_order": 3}], "feature_items": [{"pk": 19, "page": 46, "title": "Complaint Management", "icon_image": null, "sort_order": 0, "description": "Residents can easily lodge and track complaints for quick resolutions."}, {"pk": 20, "page": 46, "title": "E-Payments Integration", "icon_image": null, "sort_order": 1, "description": "Process payments and manage budgets securely and effortlessly."}, {"pk": 21, "page": 46, "title": "Medical Services", "icon_image": null, "sort_order": 2, "description": "Access emergency medical assistance easily through our integrated platform."}, {"pk": 22, "page": 46, "title": "SOS Emergency (Panic Button)", "icon_image": null, "sort_order": 3, "description": "Ensure quick response mechanisms with an SOS panic button module."}, {"pk": 23, "page": 46, "title": "Digital Communication Hub", "icon_image": null, "sort_order": 4, "description": "Stay connected with residents through real-time messaging and alerts."}, {"pk": 24, "page": 46, "title": "Visitor Management", "icon_image": null, "sort_order": 5, "description": "Digital tracking of entry and exit times to keep your society safe."}], "hero_bg_image": 9, "hero_cta_link": "/features/", "hero_cta_text": "Explore More", "hero_subtitle": "Resident E-Services", "instagram_url": "", "live_revision": 52, "show_in_menus": false, "about_subtitle": "Empowering Communities", "benefits_title": "Why Choose Resident eServices", "counter1_label": "successful client", "counter1_value": 98, "counter2_label": "solutions delivered", "counter2_value": 1500, "counter3_label": "years of experience", "counter3_value": 12, "facility_items": [{"pk": 19, "page": 46, "title": "Complaint Management", "icon_image": null, "sort_order": 0}, {"pk": 20, "page": 46, "title": "E-Payments Integration", "icon_image": null, "sort_order": 1}, {"pk": 21, "page": 46, "title": "Medical Services", "icon_image": null, "sort_order": 2}, {"pk": 22, "page": 46, "title": "SOS Emergency", "icon_image": null, "sort_order": 3}, {"pk": 23, "page": 46, "title": "Tenant Management", "icon_image": null, "sort_order": 4}, {"pk": 24, "page": 46, "title": "Community Center", "icon_image": null, "sort_order": 5}], "features_image": 10, "features_title": "Comprehensive Society Management", "footer_tagline": "Transforming Your Lifestyle with Seamless Convenience", "hero_cta2_link": "/contact/", "hero_cta2_text": "Contact Us", "home_faq_items": [{"pk": 16, "page": 46, "answer": "Resident eServices is an all-in-one society management platform that simplifies community operations including complaint management, e-payments, visitor tracking, medical services, and more.", "question": "What is Resident eServices?", "sort_order": 0}, {"pk": 17, "page": 46, "answer": "Our platform streamlines administrative tasks, improves communication between residents and management, enables digital payments, and provides data-driven insights for better decision-making.", "question": "How can my society benefit from Resident eServices?", "sort_order": 1}, {"pk": 18, "page": 46, "answer": "Absolutely. We use industry-standard encryption and secure payment gateways to ensure all financial transactions are protected.", "question": "Is the platform secure for payments?", "sort_order": 2}, {"pk": 19, "page": 46, "answer": "Yes, our platform is highly customizable. We tailor solutions to meet the specific needs of each society, ensuring a perfect fit for your community.", "question": "Can Resident eServices be customized for our society?", "sort_order": 3}, {"pk": 20, "page": 46, "answer": "Simply contact us through our website or reach out via email at info@residenteservices.com. Our team will guide you through the onboarding process.", "question": "How do we get started with Resident eServices?", "sort_order": 4}], "topbar_address": "Islamabad, Pakistan", "video_bg_image": null, "counter1_suffix": "%", "counter2_suffix": "+", "counter3_suffix": "+", "latest_revision": 52, "translation_key": "f408bb35-8cb5-40c7-942b-0ac121f902ce", "about_item1_desc": "Simplify tracking and managing repair requests with our easy-to-use online system.", "about_item1_icon": null, "about_item2_desc": "Process payments and manage budgets securely and effortlessly.", "about_item2_icon": null, "benefits_image_1": null, "benefits_image_2": null, "footer_cta_title": "Empowering Communities with Smart Technology", "hero_description": "An all-in-one SaaS platform for residential societies and commercial buildings—streamlining operations, e-payments, security, and resident engagement.", "about_description": "At Resident Eservices, we believe that technology should work for you. Our all-in-one solution brings efficiency, transparency, and convenience to community management.", "about_item1_title": "Complaint Management", "about_item2_title": "E-Payments Integration", "benefits_subtitle": "Benefits", "features_subtitle": "Our Features", "last_published_at": "2026-12-11T12:40:58.483Z", "testimonial_items": [{"pk": 13, "page": 46, "rating": 5, "content": "Exceptional quality and outstanding service! Resident eServices has transformed how our society operates. The complaint management and payment systems are seamless.", "sort_order": 0, "author_name": "Arlene McCoy", "author_image": null}, {"pk": 14, "page": 46, "rating": 5, "content": "The platform is incredibly user-friendly. Managing visitor entries and tenant records has never been easier. Highly recommend to any housing society.", "sort_order": 1, "author_name": "David Lee", "author_image": null}, {"pk": 15, "page": 46, "rating": 5, "content": "We've been using Resident eServices for over a year now, and the efficiency improvements are remarkable. The SOS feature gives our residents peace of mind.", "sort_order": 2, "author_name": "Tom Marsh", "author_image": null}, {"pk": 16, "page": 46, "rating": 5, "content": "The digital communication hub keeps everyone informed. No more missed announcements. This platform truly brings our community together.", "sort_order": 3, "author_name": "Sarah Johnson", "author_image": null}], "first_published_at": "2026-08-22T11:16:21.043Z", "footer_ticker_text": "Schedule a Free Consultation for Society Management Solutions", "search_description": "All-in-one housing society ERP in Pakistan for automated e-payments, touchless QR visitor gate passes, 5-second SOS alerts, and SLA complaint tracking.", "testimonials_title": "Client testimonials your satisfaction matters", "work_facility_items": [], "about_customer_label": "happy customer", "benefits_description": "By embracing this innovative platform, societies and building owners can elevate service standards, foster community engagement, and establish themselves as leaders.", "features_description": "Reduce administrative tasks, automate processes, and focus on improving community engagement while driving growth and enhancing overall operational efficiency effectively.", "testimonials_subtitle": "client testimonials", "wagtail_admin_comments": [], "has_unpublished_changes": false, "testimonials_description": "We strive for excellence in every project. Our clients share their satisfaction and experiences, showcasing our commitment to quality and service.", "about_customer_percentage": 70, "latest_revision_created_at": "2026-12-11T12:40:58.239Z"}	\N	46	\N	3	1	Home
 69	2026-12-23 14:16:55.901159+05	{"pk": 58, "body": "<p>The Community Center module coordinates shared society resources, banquet halls, recreational facilities, and accurate daily prayer schedules.</p>", "live": true, "path": "000100010001000B", "slug": "community-center", "depth": 4, "owner": null, "title": "Community Center", "locale": 1, "locked": false, "expired": false, "tagline": "Mosque Timings, Halls & Facility Bookings", "alias_of": null, "icon_svg": "icon-service-item-5.svg", "numchild": 0, "url_path": "/home/features/community-center/", "cta_title": "Interested in Community Center?", "expire_at": null, "locked_at": null, "locked_by": null, "seo_title": "Community Center & Amenity Booking | Resident E-Services", "flow_steps": [{"pk": 103, "page": 58, "title": "Mosque Prayer Timings", "icon_name": "fa-solid fa-arrow-right", "sort_order": null, "step_image": "step_default.png", "description": "Access updated daily Namaz timings, Jummah schedules, and Eid venues configured by the society.", "step_number": "01"}, {"pk": 104, "page": 58, "title": "Browse Available Amenities", "icon_name": "fa-solid fa-arrow-right", "sort_order": null, "step_image": "step_default.png", "description": "Check live calendar availability for event halls, tennis courts, barbecue areas, and guest rooms.", "step_number": "02"}, {"pk": 105, "page": 58, "title": "Reserve & Pay Deposit Online", "icon_name": "fa-solid fa-arrow-right", "sort_order": null, "step_image": "step_default.png", "description": "Submit booking requests and pay reservation fees seamlessly through the e-payment module.", "step_number": "03"}, {"pk": 106, "page": 58, "title": "Approval & Gate Access", "icon_name": "fa-solid fa-arrow-right", "sort_order": null, "step_image": "step_default.png", "description": "Receive official booking confirmation and automated guest gate entry passes for private functions.", "step_number": "04"}], "go_live_at": null, "draft_title": "Community Center", "content_type": 67, "flow_heading": "Amenity Booking & Schedule Flow", "live_revision": null, "show_in_menus": false, "cta_description": "Contact our team to schedule a custom demonstration for your society committee.", "flow_subheading": "Easy scheduling for shared community spaces and prayer times.", "header_bg_image": null, "latest_revision": null, "translation_key": "df6016ce-40c0-4e60-99dc-2cfb36fdc4bf", "feature_benefits": [{"pk": 71, "page": 58, "title": "Real-Time Prayer Schedules", "icon_class": "fa-solid fa-mosque", "sort_order": null, "description": "Accurate, society-verified prayer and religious event timings at your fingertips."}, {"pk": 72, "page": 58, "title": "Conflict-Free Booking", "icon_class": "fa-solid fa-calendar-check", "sort_order": null, "description": "Live availability calendar eliminates double-booking of shared spaces."}, {"pk": 73, "page": 58, "title": "Online Security Deposits", "icon_class": "fa-solid fa-receipt", "sort_order": null, "description": "Automated deposit collection and refund handling."}], "last_published_at": null, "short_description": "Facilitate the management of various community aspects like daily mosque prayer schedules, Eid timings, clubhouse booking, sports facilities, and event venues.", "first_published_at": null, "illustration_image": "65fad1cd2018b836425182.jpg", "search_description": "Simplify reservations for clubhouses, halls, and sports facilities with online availability calendars, approval workflows, and booking receipts.", "wagtail_admin_comments": [], "has_unpublished_changes": false, "latest_revision_created_at": null}	\N	58	\N	67	1	Community Center
 56	2026-12-22 19:14:44.683994+05	{"pk": 60, "live": true, "path": "000100010002", "slug": "about", "depth": 3, "owner": null, "title": "About Us", "locale": 1, "locked": false, "expired": false, "alias_of": null, "numchild": 0, "url_path": "/home/about/", "expire_at": null, "faq_items": [], "faq_title": "Frequently Asked Questions", "locked_at": null, "locked_by": null, "seo_title": "About Us — Smart Community Management Platform", "why_title": "Why Choose Resident eServices for Your Community", "go_live_at": null, "about_title": "Your Premier Partner for Society Management.", "draft_title": "About Us", "story_title": "Resident eServices: The Ultimate Solution for Society & Building Management", "capabilities": [], "content_type": 40, "faq_subtitle": "Learn More", "story_body_1": "In today's dynamic world, managing residential societies and commercial buildings requires a blend of advanced technology and seamless operational integration. Resident eServices stands out as the ultimate solution, offering societies and building owners a tailored platform to meet their diverse needs.", "story_body_2": "This Software as a Service (SaaS) not only streamlines processes but also enhances the brand presence of societies and builders across various digital platforms. With a rich history rooted in understanding the intricacies of property management, Resident eServices offers a complete package — ensuring efficiency, transparency, and peace of mind for property owners and managers.", "vision_title": "Our Vision", "why_subtitle": "why work with us", "benefit_items": [{"pk": 13, "page": 60, "title": "Enhanced Efficiency", "sort_order": 0}, {"pk": 14, "page": 60, "title": "Improved Transparency", "sort_order": 1}, {"pk": 15, "page": 60, "title": "User-Friendly Interface", "sort_order": 2}, {"pk": 16, "page": 60, "title": "Customizable Solutions", "sort_order": 3}], "live_revision": 41, "mission_title": "Our Mission", "show_in_menus": false, "solution_body": "By embracing this innovative platform, societies and building owners can elevate service standards, foster community engagement, and establish themselves as leaders in the digital real estate space. Experience the evolution of property management — a product designed to anticipate and meet your every need.", "story_eyebrow": "Our Story", "about_subtitle": "About Resident E-Services", "counter1_label": "successful client", "counter1_value": 98, "counter2_label": "solutions delivered", "counter2_value": 1500, "counter3_label": "years of experience", "counter3_value": 12, "facility_items": [{"pk": 19, "page": 60, "title": "Improve Communication", "icon_svg": "icon-about-facility-1.svg", "sort_order": 0}, {"pk": 20, "page": 60, "title": "Digital Payments", "icon_svg": "icon-about-facility-2.svg", "sort_order": 1}, {"pk": 21, "page": 60, "title": "Safety Management", "icon_svg": "icon-about-facility-3.svg", "sort_order": 2}, {"pk": 22, "page": 60, "title": "Community Engagement", "icon_svg": "icon-about-facility-4.svg", "sort_order": 3}, {"pk": 23, "page": 60, "title": "Tenant Management", "icon_svg": "icon-about-facility-5.svg", "sort_order": 4}, {"pk": 24, "page": 60, "title": "Resource Coordination", "icon_svg": "icon-about-facility-6.svg", "sort_order": 5}], "solution_title": "Built for Societies. Designed for People.", "counter1_suffix": "%", "counter2_suffix": "+", "counter3_suffix": "+", "faq_description": "Everything you need to know about how Resident eServices works and how it transforms community living.", "header_bg_image": 4, "latest_revision": 41, "translation_key": "ea74c074-e442-46e0-93a8-0e68e0c172f4", "why_description": "Partner with a company dedicated to excellence in community management, ensuring each project is handled with precision and care.", "solution_eyebrow": "Why Resident eServices", "about_description": "Established in 2016, our property management system, Resident Eservices, embodies years of expertise in the dynamic landscape of real estate. Evolving with the industry, our comprehensive solution integrates complaint management, resource coordination, digital bill processing, and safety management.", "last_published_at": "2026-12-05T11:01:39.748Z", "solution_cta_link": "/features/", "solution_cta_text": "Explore All Features", "solution_features": [], "story_established": "Established 2016 — Trusted by Communities Nationwide", "testimonial_items": [{"pk": 13, "page": 60, "rating": 5, "content": "Exceptional quality and outstanding service! Resident eServices has transformed how our society operates. The complaint management and payment systems are seamless.", "sort_order": 0, "author_name": "Tariq Mahmood"}, {"pk": 14, "page": 60, "rating": 5, "content": "The platform is incredibly user-friendly. Managing visitor entries and tenant records has never been easier. Highly recommend to any housing society.", "sort_order": 1, "author_name": "David Lee"}, {"pk": 15, "page": 60, "rating": 5, "content": "We've been using Resident eServices for over a year now, and the efficiency improvements are remarkable. The SOS feature gives our residents peace of mind.", "sort_order": 2, "author_name": "Ayesha Siddiqui"}, {"pk": 16, "page": 60, "rating": 5, "content": "The digital communication hub keeps everyone informed. No more missed announcements. This platform truly brings our community together.", "sort_order": 3, "author_name": "Usman Farooq"}], "capabilities_title": "A Paradigm Shift in Community Management", "first_published_at": "2026-08-22T14:29:13.435Z", "search_description": "Established in 2016 by Full Stack Zone (Pvt) Ltd, Resident E-Services empowers gated communities and housing societies with smart cloud management.", "vision_description": "Embrace advanced technology, optimize your operations, and stand out in the digital era with Resident eServices.", "mission_description": "Resident eServices stands out as the ultimate solution, offering societies and building owners a tailored platform to meet their diverse needs.", "capabilities_subtitle": "What We Offer", "wagtail_admin_comments": [], "has_unpublished_changes": false, "capabilities_description": "Resident eServices leverages technology to enhance efficiency, convenience, and security — empowering societies and building owners to elevate service standards and foster community engagement.", "about_customer_percentage": 70, "latest_revision_created_at": "2026-12-05T11:01:39.607Z"}	\N	60	\N	40	1	About Us
-44	2026-12-05 16:05:18.568133+05	{"pk": 62, "live": true, "path": "000100010004", "slug": "faqs", "depth": 3, "owner": null, "title": "FAQs", "locale": 1, "locked": false, "expired": false, "alias_of": null, "numchild": 0, "url_path": "/home/faqs/", "expire_at": null, "faq_items": [{"pk": 76, "page": 62, "answer": "Resident eServices is an all-in-one SaaS platform designed to streamline society and building management operations. It integrates complaint management, e-payments, visitor tracking, medical services, and more into a single digital solution.", "category": "General Information", "question": "What is Resident eServices?", "sort_order": 0, "category_slug": "general-information"}, {"pk": 77, "page": 62, "answer": "Our platform is designed for housing societies, building management companies, property administrators, and community associations of all sizes.", "category": "General Information", "question": "Who can use Resident eServices?", "sort_order": 1, "category_slug": "general-information"}, {"pk": 78, "page": 62, "answer": "Simply visit our Contact page or email us at info@residenteservices.com. Our team will assess your needs and provide a tailored quote.", "category": "General Information", "question": "How do I get a quote for my society?", "sort_order": 2, "category_slug": "general-information"}, {"pk": 79, "page": 62, "answer": "Yes, Resident eServices is a cloud-based platform accessible from anywhere. We currently serve communities across Pakistan and internationally.", "category": "General Information", "question": "Is Resident eServices available in my city?", "sort_order": 3, "category_slug": "general-information"}, {"pk": 80, "page": 62, "answer": "We offer a comprehensive, customizable solution with 12+ features, backed by 12+ years of industry experience and dedicated 24/7 support.", "category": "General Information", "question": "What makes Resident eServices different from other platforms?", "sort_order": 4, "category_slug": "general-information"}, {"pk": 81, "page": 62, "answer": "Our typical onboarding takes 1-2 weeks depending on the size of your society and the features you need. Our team handles the complete setup process.", "category": "Platform Setup", "question": "How long does the setup process take?", "sort_order": 5, "category_slug": "platform-setup"}, {"pk": 82, "page": 62, "answer": "No special hardware is required. Resident eServices is fully cloud-based and works on any device with an internet connection through a web browser or our mobile app.", "category": "Platform Setup", "question": "Do we need special hardware or software?", "sort_order": 6, "category_slug": "platform-setup"}, {"pk": 83, "page": 62, "answer": "Yes, we support bulk data import from Excel sheets and other formats. Our team will assist you with data migration during the onboarding process.", "category": "Platform Setup", "question": "Can we import existing resident data?", "sort_order": 7, "category_slug": "platform-setup"}, {"pk": 84, "page": 62, "answer": "Absolutely! We provide comprehensive training for all administrators and key staff members, along with detailed documentation and video tutorials.", "category": "Platform Setup", "question": "Is training provided for administrators?", "sort_order": 8, "category_slug": "platform-setup"}, {"pk": 85, "page": 62, "answer": "Yes, our platform is highly customizable. We tailor modules, workflows, and interfaces to match your society's unique requirements.", "category": "Platform Setup", "question": "Can the platform be customized for our specific needs?", "sort_order": 9, "category_slug": "platform-setup"}, {"pk": 86, "page": 62, "answer": "We offer flexible pricing plans based on the number of units and features needed. Contact us for a detailed pricing breakdown tailored to your community.", "category": "Account & Billing", "question": "What are the pricing plans?", "sort_order": 10, "category_slug": "account-billing"}, {"pk": 87, "page": 62, "answer": "Yes, we offer a demo and trial period so you can experience the platform before committing. Contact us to schedule your demo.", "category": "Account & Billing", "question": "Is there a free trial available?", "sort_order": 11, "category_slug": "account-billing"}, {"pk": 88, "page": 62, "answer": "All transactions are processed through bank-grade encrypted payment gateways, ensuring complete security for all financial operations.", "category": "Account & Billing", "question": "How secure are the payment processes?", "sort_order": 12, "category_slug": "account-billing"}, {"pk": 89, "page": 62, "answer": "Yes, residents can make all payments including maintenance fees, utility bills, and other charges directly through the platform using multiple payment methods.", "category": "Account & Billing", "question": "Can residents pay their dues online?", "sort_order": 13, "category_slug": "account-billing"}, {"pk": 90, "page": 62, "answer": "Setup fees vary based on the package and customization requirements. Contact our sales team for detailed pricing information.", "category": "Account & Billing", "question": "Are there any setup fees?", "sort_order": 14, "category_slug": "account-billing"}, {"pk": 91, "page": 62, "answer": "Our platform includes Complaint Management, E-Payments, Medical Services, SOS Emergency, Tenant Management, Visitor Management, Servant Management, Pet Registration, News & Announcements, Community Center, Resource Management, and Data-Driven Insights.", "category": "Features & Services", "question": "What features are included in the platform?", "sort_order": 15, "category_slug": "features-services"}, {"pk": 92, "page": 62, "answer": "Residents can easily lodge complaints through the app or web portal. Each complaint is tracked with a unique ticket number and routed to the appropriate department for resolution.", "category": "Features & Services", "question": "How does the complaint management system work?", "sort_order": 16, "category_slug": "features-services"}, {"pk": 93, "page": 62, "answer": "The SOS Emergency feature provides a panic button that residents can use in emergencies. It instantly alerts security and management, ensuring rapid response to critical situations.", "category": "Features & Services", "question": "What is the SOS Emergency feature?", "sort_order": 17, "category_slug": "features-services"}, {"pk": 94, "page": 62, "answer": "Yes, our Visitor Management module provides digital check-in/out, pre-approval for expected visitors, and real-time notifications to residents when their guests arrive.", "category": "Features & Services", "question": "Can we track visitors digitally?", "sort_order": 18, "category_slug": "features-services"}, {"pk": 95, "page": 62, "answer": "Absolutely! Our News & Announcements and Digital Communication Hub features enable management to broadcast important notices, updates, and events to all residents instantly.", "category": "Features & Services", "question": "Does the platform support community communication?", "sort_order": 19, "category_slug": "features-services"}, {"pk": 96, "page": 62, "answer": "We offer 24/7 technical support via email, phone, and live chat. Our dedicated support team is always ready to assist you with any issues.", "category": "Technical Support", "question": "What kind of support is available?", "sort_order": 20, "category_slug": "technical-support"}, {"pk": 97, "page": 62, "answer": "Yes, Resident eServices has a dedicated mobile app available for both iOS and Android devices, providing full functionality on the go.", "category": "Technical Support", "question": "Is the platform available on mobile devices?", "sort_order": 21, "category_slug": "technical-support"}, {"pk": 98, "page": 62, "answer": "We regularly release updates with new features, improvements, and security patches. All updates are automatically applied with zero downtime.", "category": "Technical Support", "question": "How often is the platform updated?", "sort_order": 22, "category_slug": "technical-support"}, {"pk": 99, "page": 62, "answer": "We employ industry-leading security measures including SSL encryption, regular backups, and secure cloud hosting to protect all your data.", "category": "Technical Support", "question": "Is my data safe and secure?", "sort_order": 23, "category_slug": "technical-support"}, {"pk": 100, "page": 62, "answer": "Our support team is available 24/7 to resolve any issues. We also provide a comprehensive knowledge base and video tutorials for self-help.", "category": "Technical Support", "question": "What if we encounter issues after setup?", "sort_order": 24, "category_slug": "technical-support"}], "faq_title": "Frequently Asked Questions", "locked_at": null, "locked_by": null, "seo_title": "Frequently Asked Questions — Setup, Billing & Security", "go_live_at": null, "draft_title": "FAQs", "content_type": 45, "live_revision": 20, "show_in_menus": false, "sidebar_email": "info@residenteservices.com", "sidebar_phone": "", "faq_description": "Find answers to common questions about Resident eServices, features, and pricing.", "header_bg_image": 5, "latest_revision": 44, "sidebar_address": "Islamabad, Pakistan", "translation_key": "b26391f6-83dc-42a2-8e88-af3133344076", "last_published_at": "2026-08-24T14:17:21.038Z", "first_published_at": "2026-08-24T14:17:21.038Z", "search_description": "Find answers on Resident E-Services platform setup, society billing automation, QR visitor gate security, mobile app support, and pricing.", "wagtail_admin_comments": [], "has_unpublished_changes": true, "latest_revision_created_at": "2026-12-05T11:05:14.092Z"}	\N	62	1	45	1	FAQs
 107	2026-12-23 20:29:09.082729+05	{"pk": 46, "live": true, "path": "00010001", "slug": "home", "depth": 2, "owner": null, "title": "Home", "locale": 1, "locked": false, "expired": false, "alias_of": null, "numchild": 6, "url_path": "/home/", "expire_at": null, "faq_image": null, "faq_title": "Answers to your most asked questions", "locked_at": null, "locked_by": null, "seo_title": "Housing Society & Community Management Software", "video_url": "https://www.youtube.com/watch?v=Y-x0efG1seA", "go_live_at": null, "hero_title": "Shaping Smart Societies for Tomorrow.", "about_image": 21, "about_title": "Smart Technology for Smart Societies", "draft_title": "Home", "twitter_url": "", "content_type": 3, "facebook_url": "https://www.facebook.com/residenteservices", "faq_subtitle": "frequently asked questions", "hero_image_1": 5, "hero_image_2": null, "hero_image_3": null, "hero_image_4": null, "hero_tagline": "Empowering Communities with Smart Technology", "linkedin_url": "https://www.linkedin.com/pulse/resident-eservices-resident-eservices-3vylf/", "topbar_email": "info@residenteservices.com", "benefit_items": [{"pk": 13, "page": 46, "title": "Enhanced Efficiency", "sort_order": 0}, {"pk": 14, "page": 46, "title": "Improved Transparency", "sort_order": 1}, {"pk": 15, "page": 46, "title": "User-Friendly Interface", "sort_order": 2}, {"pk": 16, "page": 46, "title": "Customizable Solutions", "sort_order": 3}], "feature_items": [{"pk": 19, "page": 46, "title": "Complaint Management", "icon_image": null, "sort_order": 0, "description": "Residents can easily lodge and track complaints for quick resolutions."}, {"pk": 20, "page": 46, "title": "E-Payments Integration", "icon_image": null, "sort_order": 1, "description": "Process payments and manage budgets securely and effortlessly."}, {"pk": 21, "page": 46, "title": "Medical Services", "icon_image": null, "sort_order": 2, "description": "Access emergency medical assistance easily through our integrated platform."}, {"pk": 22, "page": 46, "title": "SOS Emergency (Panic Button)", "icon_image": null, "sort_order": 3, "description": "Ensure quick response mechanisms with an SOS panic button module."}, {"pk": 23, "page": 46, "title": "Digital Communication Hub", "icon_image": null, "sort_order": 4, "description": "Stay connected with residents through real-time messaging and alerts."}, {"pk": 24, "page": 46, "title": "Visitor Management", "icon_image": null, "sort_order": 5, "description": "Digital tracking of entry and exit times to keep your society safe."}], "hero_bg_image": 9, "hero_cta_link": "/features/", "hero_cta_text": "Explore More", "hero_subtitle": "Resident E-Services", "instagram_url": "", "live_revision": 83, "show_in_menus": false, "about_subtitle": "Empowering Communities", "benefits_title": "Why Choose Resident eServices", "counter1_label": "successful client", "counter1_value": 98, "counter2_label": "solutions delivered", "counter2_value": 1500, "counter3_label": "years of experience", "counter3_value": 12, "facility_items": [{"pk": 19, "page": 46, "title": "Complaint Management", "icon_image": null, "sort_order": 0}, {"pk": 20, "page": 46, "title": "E-Payments Integration", "icon_image": null, "sort_order": 1}, {"pk": 21, "page": 46, "title": "Medical Services", "icon_image": null, "sort_order": 2}, {"pk": 22, "page": 46, "title": "SOS Emergency", "icon_image": null, "sort_order": 3}, {"pk": 23, "page": 46, "title": "Tenant Management", "icon_image": null, "sort_order": 4}, {"pk": 24, "page": 46, "title": "Community Center", "icon_image": null, "sort_order": 5}], "features_image": 10, "features_title": "Comprehensive Society Management", "footer_tagline": "Transforming Your Lifestyle with Seamless Convenience", "hero_cta2_link": "/contact/", "hero_cta2_text": "Contact Us", "home_faq_items": [{"pk": 16, "page": 46, "answer": "Resident eServices is an all-in-one society management platform that simplifies community operations including complaint management, e-payments, visitor tracking, medical services, and more.", "question": "What is Resident eServices?", "sort_order": 0}, {"pk": 17, "page": 46, "answer": "Our platform streamlines administrative tasks, improves communication between residents and management, enables digital payments, and provides data-driven insights for better decision-making.", "question": "How can my society benefit from Resident eServices?", "sort_order": 1}, {"pk": 18, "page": 46, "answer": "Absolutely. We use industry-standard encryption and secure payment gateways to ensure all financial transactions are protected.", "question": "Is the platform secure for payments?", "sort_order": 2}, {"pk": 19, "page": 46, "answer": "Yes, our platform is highly customizable. We tailor solutions to meet the specific needs of each society, ensuring a perfect fit for your community.", "question": "Can Resident eServices be customized for our society?", "sort_order": 3}, {"pk": 20, "page": 46, "answer": "Simply contact us through our website or reach out via email at info@residenteservices.com. Our team will guide you through the onboarding process.", "question": "How do we get started with Resident eServices?", "sort_order": 4}], "topbar_address": "Islamabad, Pakistan", "video_bg_image": null, "counter1_suffix": "%", "counter2_suffix": "+", "counter3_suffix": "+", "latest_revision": 83, "translation_key": "f408bb35-8cb5-40c7-942b-0ac121f902ce", "about_item1_desc": "Simplify tracking and managing repair requests with our easy-to-use online system.", "about_item1_icon": null, "about_item2_desc": "Process payments and manage budgets securely and effortlessly.", "about_item2_icon": null, "benefits_image_1": null, "benefits_image_2": null, "footer_cta_title": "Empowering Communities with Smart Technology", "hero_description": "An all-in-one SaaS platform for residential societies and commercial buildings—streamlining operations, e-payments, security, and resident engagement.", "about_description": "At Resident Eservices, we believe that technology should work for you. Our all-in-one solution brings efficiency, transparency, and convenience to community management.", "about_item1_title": "Complaint Management", "about_item2_title": "E-Payments Integration", "benefits_subtitle": "Benefits", "features_subtitle": "Our Features", "last_published_at": "2026-12-23T12:19:10.604Z", "testimonial_items": [{"pk": 13, "page": 46, "rating": 5, "content": "Exceptional quality and outstanding service! Resident eServices has transformed how our society operates. The complaint management and payment systems are seamless.", "sort_order": 0, "author_name": "Arlene McCoy", "author_image": null}, {"pk": 14, "page": 46, "rating": 5, "content": "The platform is incredibly user-friendly. Managing visitor entries and tenant records has never been easier. Highly recommend to any housing society.", "sort_order": 1, "author_name": "David Lee", "author_image": null}, {"pk": 15, "page": 46, "rating": 5, "content": "We've been using Resident eServices for over a year now, and the efficiency improvements are remarkable. The SOS feature gives our residents peace of mind.", "sort_order": 2, "author_name": "Tom Marsh", "author_image": null}, {"pk": 16, "page": 46, "rating": 5, "content": "The digital communication hub keeps everyone informed. No more missed announcements. This platform truly brings our community together.", "sort_order": 3, "author_name": "Sarah Johnson", "author_image": null}], "first_published_at": "2026-08-22T11:16:21.043Z", "footer_ticker_text": "Schedule a Free Consultation for Society Management Solutions", "search_description": "All-in-one housing society ERP in Pakistan for automated e-payments, touchless QR visitor gate passes, 5-second SOS alerts, and SLA complaint tracking.", "testimonials_title": "Client testimonials your satisfaction matters", "work_facility_items": [], "about_customer_label": "happy customer", "benefits_description": "By embracing this innovative platform, societies and building owners can elevate service standards, foster community engagement, and establish themselves as leaders.", "features_description": "Reduce administrative tasks, automate processes, and focus on improving community engagement while driving growth and enhancing overall operational efficiency effectively.", "testimonials_subtitle": "client testimonials", "wagtail_admin_comments": [], "has_unpublished_changes": false, "testimonials_description": "We strive for excellence in every project. Our clients share their satisfaction and experiences, showcasing our commitment to quality and service.", "about_customer_percentage": 70, "latest_revision_created_at": "2026-12-23T12:19:10.433Z"}	\N	46	\N	3	1	Home
 39	2026-12-05 16:00:17.394596+05	{"pk": 47, "live": true, "path": "000100010001", "slug": "features", "depth": 3, "owner": null, "title": "Features", "locale": 1, "locked": false, "expired": false, "heading": "Comprehensive Society Management Solutions", "alias_of": null, "numchild": 12, "subtitle": "Our Features", "url_path": "/home/features/", "cta_title": "Have Questions? Contact Us Today", "expire_at": null, "locked_at": null, "locked_by": null, "seo_title": "12 Smart Society & Property Management Modules", "go_live_at": null, "description": "Manage operations like payment tracking, complaint resolution, visitor management, and more with Resident eServices. Streamline your community!", "draft_title": "Features", "content_type": 37, "live_revision": 12, "show_in_menus": false, "cta_description": "Ready to transform your community management? Reach out to our team and discover how Resident eServices can streamline your society operations.", "header_bg_image": 4, "latest_revision": 38, "translation_key": "501cda60-bc00-4907-87ae-52b6117030d1", "last_published_at": "2026-08-22T14:27:37.545Z", "first_published_at": "2026-08-22T14:27:37.545Z", "search_description": "Explore 12 integrated modules: Complaint SLA tracking, E-Payments, QR Visitor Gate Passes, SOS Panic Button, 24/7 Medical, Tenant & Servant Management.", "wagtail_admin_comments": [], "has_unpublished_changes": true, "latest_revision_created_at": "2026-12-05T11:00:15.094Z"}	\N	47	1	37	1	Features
 12	2026-08-22 19:27:37.500408+05	{"pk": 47, "live": true, "path": "000100010001", "slug": "features", "depth": 3, "owner": null, "title": "Features", "locale": 1, "locked": false, "expired": false, "heading": "Comprehensive Society Management Solutions", "alias_of": null, "numchild": 12, "subtitle": "Our Features", "url_path": "/home/features/", "cta_title": "Have Questions? Contact Us Today", "expire_at": null, "locked_at": null, "locked_by": null, "seo_title": "", "go_live_at": null, "description": "Manage operations like payment tracking, complaint resolution, visitor management, and more with Resident eServices. Streamline your community!", "draft_title": "Features", "content_type": 37, "live_revision": null, "show_in_menus": false, "cta_description": "Ready to transform your community management? Reach out to our team and discover how Resident eServices can streamline your society operations.", "header_bg_image": 4, "latest_revision": 11, "translation_key": "501cda60-bc00-4907-87ae-52b6117030d1", "last_published_at": null, "first_published_at": null, "search_description": "", "wagtail_admin_comments": [], "has_unpublished_changes": true, "latest_revision_created_at": "2026-08-22T14:27:34.986Z"}	\N	47	1	37	1	Features
@@ -4472,7 +4121,6 @@ COPY public.wagtailcore_revision (id, created_at, content, approved_go_live_at, 
 117	2026-12-24 19:20:58.756881+05	{"pk": 51, "body": "<p>The SOS Emergency feature is an indispensable safety net for families, senior citizens, and children. When triggered, it broadcasts high-priority alarms to the entire security apparatus.</p>", "live": true, "path": "0001000100010004", "slug": "sos-emergency", "depth": 4, "owner": null, "title": "SOS Emergency (Panic Button)", "locale": 1, "locked": false, "expired": false, "tagline": "One-Touch Neighborhood Panic Button", "alias_of": null, "icon_svg": "icon-service-item-4.svg", "numchild": 0, "url_path": "/home/features/sos-emergency/", "cta_title": "Interested in SOS Emergency (Panic Button)?", "expire_at": null, "locked_at": null, "locked_by": null, "seo_title": "SOS Emergency Panic Button | Resident E-Services", "flow_steps": [{"pk": 130, "page": 51, "title": "Homepage", "icon_name": "fa-solid fa-arrow-right", "sort_order": 0, "step_image": "steps/sos-emergency-01.svg", "description": "Land on the homepage, where they see a prominent \\"SOS\\" button.", "step_number": "01"}, {"pk": 131, "page": 51, "title": "SOS Button Click", "icon_name": "fa-solid fa-arrow-right", "sort_order": 1, "step_image": "steps/sos-emergency-02.svg", "description": "Scroll down on the home page to find the 'SOS Alert' button.", "step_number": "02"}, {"pk": 132, "page": 51, "title": "Emergency Services Options", "icon_name": "fa-solid fa-arrow-right", "sort_order": 2, "step_image": "steps/sos-emergency-03.svg", "description": "Tap it to send an alert. Select the type of emergency you are facing. There are four different tiles; tap the one that best fits your situation. It takes 5 seconds to send out the SOS alert.", "step_number": "03"}, {"pk": 133, "page": 51, "title": "Notifies the Control Room", "icon_name": "fa-solid fa-arrow-right", "sort_order": 3, "step_image": "steps/sos-emergency-04.svg", "description": "This button notifies all on-duty security guards and family members.", "step_number": "04"}], "go_live_at": null, "draft_title": "SOS Emergency (Panic Button)", "content_type": 67, "flow_heading": "SOS Panic Alert Sequence", "live_revision": 98, "show_in_menus": false, "cta_description": "Contact our team to schedule a custom demonstration for your society committee.", "flow_subheading": "Instant security deployment when you need urgent help.", "header_bg_image": null, "latest_revision": 98, "translation_key": "5b1cc567-fd1c-46e2-8118-156836230f03", "feature_benefits": [{"pk": 50, "page": 51, "title": "Simultaneous Alerting", "icon_class": "fa-solid fa-triangle-exclamation", "sort_order": null, "description": "Alerts gate security, mobile guards, and family members simultaneously."}, {"pk": 51, "page": 51, "title": "Accidental Trigger Prevention", "icon_class": "fa-solid fa-hand-holding-hand", "sort_order": null, "description": "3-second cancellation countdown prevents false alarms."}, {"pk": 52, "page": 51, "title": "24/7 Command Center Link", "icon_class": "fa-solid fa-walkie-talkie", "sort_order": null, "description": "Direct connection to the society security monitoring center."}], "last_published_at": "2026-12-23T14:28:21.490Z", "short_description": "Ensure quick response mechanisms with an SOS panic button module that notifies on-duty security guards, command center, and family members in under 5 seconds.", "first_published_at": "2026-12-23T09:16:55.033Z", "illustration_image": "65c4e18d0e066800487556.gif", "search_description": "One-tap SOS panic button sends instant 5-second emergency alerts directly to on-duty security guards and family members for rapid safety response.", "wagtail_admin_comments": [], "has_unpublished_changes": false, "latest_revision_created_at": "2026-12-23T14:28:21.436Z"}	\N	51	\N	67	1	SOS Emergency (Panic Button)
 118	2026-12-24 19:20:58.878574+05	{"pk": 52, "body": "<p>Tenant Management provides property owners and society administrations with total transparency over residential occupancy, legal agreements, and rental disbursements.</p>", "live": true, "path": "0001000100010005", "slug": "tenant-management", "depth": 4, "owner": null, "title": "Tenant Management", "locale": 1, "locked": false, "expired": false, "tagline": "End-to-End Tenant & Lease Administration", "alias_of": null, "icon_svg": "icon-service-item-5.svg", "numchild": 0, "url_path": "/home/features/tenant-management/", "cta_title": "Interested in Tenant Management?", "expire_at": null, "locked_at": null, "locked_by": null, "seo_title": "Tenant & Lease Management Software | Resident E-Services", "flow_steps": [{"pk": 134, "page": 52, "title": "Homepage", "icon_name": "fa-solid fa-arrow-right", "sort_order": 0, "step_image": "steps/tenant-management-01.svg", "description": "Log in to the mobile application and land on the homepage.", "step_number": "01"}, {"pk": 135, "page": 52, "title": "Register Tenant", "icon_name": "fa-solid fa-arrow-right", "sort_order": 1, "step_image": "steps/tenant-management-02.svg", "description": "Navigate to the dedicated Tenant Management section within the app. Register new tenants by providing details such as contact information and lease agreements. Can update and maintain accurate tenant information, including changes in contact details or lease terms.", "step_number": "02"}, {"pk": 136, "page": 52, "title": "Online Rental Payments", "icon_name": "fa-solid fa-arrow-right", "sort_order": 2, "step_image": "steps/tenant-management-03.svg", "description": "Tenants receive notifications and reminders for online rental payments through the app. They can make secure payments using integrated payment gateways.", "step_number": "03"}, {"pk": 137, "page": 52, "title": "Online Rental Agreements", "icon_name": "fa-solid fa-arrow-right", "sort_order": 3, "step_image": "steps/tenant-management-04.svg", "description": "Members can upload and manage rental agreements online, ensuring a centralized and easily accessible repository for all community stakeholders.", "step_number": "04"}, {"pk": 138, "page": 52, "title": "Smart Inspection", "icon_name": "fa-solid fa-arrow-right", "sort_order": 4, "step_image": "steps/tenant-management-05.svg", "description": "The system facilitates smart inspections for property managers or administrators to efficiently monitor and manage the condition of properties.", "step_number": "05"}, {"pk": 139, "page": 52, "title": "Reporting and Insights", "icon_name": "fa-solid fa-arrow-right", "sort_order": 5, "step_image": "steps/tenant-management-06.svg", "description": "Members have access to reporting and insights, providing a comprehensive overview of tenant and employee data, rental payments, maintenance status, and other relevant information.", "step_number": "06"}], "go_live_at": null, "draft_title": "Tenant Management", "content_type": 67, "flow_heading": "Tenant Lifecycle Management Flow", "live_revision": 99, "show_in_menus": false, "cta_description": "Contact our team to schedule a custom demonstration for your society committee.", "flow_subheading": "Streamlined onboarding, contract storage, and rent collection.", "header_bg_image": null, "latest_revision": 99, "translation_key": "b60e404d-2d81-4a32-9fdc-cc32be785978", "feature_benefits": [{"pk": 53, "page": 52, "title": "100% Digital Records", "icon_class": "fa-solid fa-file-contract", "sort_order": null, "description": "Eliminates lost paperwork with cloud-stored lease agreements and ID documents."}, {"pk": 54, "page": 52, "title": "Automated Rent Reminders", "icon_class": "fa-solid fa-money-bill-wave", "sort_order": null, "description": "Improves on-time rental payments with scheduled notifications."}, {"pk": 55, "page": 52, "title": "Smart Inspections", "icon_class": "fa-solid fa-list-check", "sort_order": null, "description": "Document property condition before move-in to avoid security deposit disputes."}], "last_published_at": "2026-12-23T14:28:21.661Z", "short_description": "Members can register and update details about their tenants or employees, manage digital lease agreements, handle online rent payments, and conduct smart property inspections.", "first_published_at": "2026-12-23T09:16:55.164Z", "illustration_image": "65fad1c21ee2e517817483.jpg", "search_description": "Digitize tenant registration, online rental agreements, automated rent reminders, smart property inspections, and real-time occupancy insights.", "wagtail_admin_comments": [], "has_unpublished_changes": false, "latest_revision_created_at": "2026-12-23T14:28:21.603Z"}	\N	52	\N	67	1	Tenant Management
 68	2026-12-23 14:16:55.754744+05	{"pk": 57, "body": "<p>News & Announcements replaces paper noticeboards with rich digital circulars, multi-channel push notifications, and interactive event calendars.</p>", "live": true, "path": "000100010001000A", "slug": "news-announcements", "depth": 4, "owner": null, "title": "News & Announcements", "locale": 1, "locked": false, "expired": false, "tagline": "Centralized Community Broadcasting Hub", "alias_of": null, "icon_svg": "icon-service-item-4.svg", "numchild": 0, "url_path": "/home/features/news-announcements/", "cta_title": "Interested in News & Announcements?", "expire_at": null, "locked_at": null, "locked_by": null, "seo_title": "Community News & Announcements Hub | Resident E-Services", "flow_steps": [{"pk": 99, "page": 57, "title": "Admin Publishes Announcement", "icon_name": "fa-solid fa-arrow-right", "sort_order": null, "step_image": "step_default.png", "description": "Management creates categorized notices with attachments, dates, and target resident groups.", "step_number": "01"}, {"pk": 100, "page": 57, "title": "Instant Push & SMS Broadcast", "icon_name": "fa-solid fa-arrow-right", "sort_order": null, "step_image": "step_default.png", "description": "High-priority alerts delivered to all residents' smartphones in seconds.", "step_number": "02"}, {"pk": 101, "page": 57, "title": "View on Community Wall", "icon_name": "fa-solid fa-arrow-right", "sort_order": null, "step_image": "step_default.png", "description": "Residents view full flyers, documents, and updates in their personal app feed.", "step_number": "03"}, {"pk": 102, "page": 57, "title": "Event RSVP & Calendar Integration", "icon_name": "fa-solid fa-arrow-right", "sort_order": null, "step_image": "step_default.png", "description": "Residents RSVP for community events and sync them with their personal calendars.", "step_number": "04"}], "go_live_at": null, "draft_title": "News & Announcements", "content_type": 67, "flow_heading": "Broadcast & Notification Sequence", "live_revision": null, "show_in_menus": false, "cta_description": "Contact our team to schedule a custom demonstration for your society committee.", "flow_subheading": "Direct communication channel between management and residents.", "header_bg_image": null, "latest_revision": null, "translation_key": "aba77646-9224-47ee-b475-0ca6e5c9d539", "feature_benefits": [{"pk": 68, "page": 57, "title": "100% Message Delivery", "icon_class": "fa-solid fa-bullhorn", "sort_order": null, "description": "Multi-channel notifications guarantee critical circulars reach every resident."}, {"pk": 69, "page": 57, "title": "Categorized Circulars", "icon_class": "fa-solid fa-tags", "sort_order": null, "description": "Filter between emergency notices, maintenance schedules, and social events."}, {"pk": 70, "page": 57, "title": "Eco-Friendly & Cost Effective", "icon_class": "fa-solid fa-leaf", "sort_order": null, "description": "Save thousands on paper circulars and manual door-to-door distribution."}], "last_published_at": null, "short_description": "Your own digital community wall to get important society notifications, water/power supply updates, election results, and event announcements instantly.", "first_published_at": null, "illustration_image": "65fad1d70ed38942698714.jpg", "search_description": "Broadcast real-time notices, maintenance schedules, event updates, and emergency alerts directly to every resident mobile app.", "wagtail_admin_comments": [], "has_unpublished_changes": false, "latest_revision_created_at": null}	\N	57	\N	67	1	News & Announcements
-45	2026-12-05 16:05:50.009904+05	{"pk": 62, "live": true, "path": "000100010004", "slug": "faqs", "depth": 3, "owner": null, "title": "FAQs", "locale": 1, "locked": false, "expired": false, "alias_of": null, "numchild": 0, "url_path": "/home/faqs/", "expire_at": null, "faq_items": [{"pk": 76, "page": 62, "answer": "Resident eServices is an all-in-one SaaS platform designed to streamline society and building management operations. It integrates complaint management, e-payments, visitor tracking, medical services, and more into a single digital solution.", "category": "General Information", "question": "What is Resident eServices?", "sort_order": 0, "category_slug": "general-information"}, {"pk": 77, "page": 62, "answer": "Our platform is designed for housing societies, building management companies, property administrators, and community associations of all sizes.", "category": "General Information", "question": "Who can use Resident eServices?", "sort_order": 1, "category_slug": "general-information"}, {"pk": 78, "page": 62, "answer": "Simply visit our Contact page or email us at info@residenteservices.com. Our team will assess your needs and provide a tailored quote.", "category": "General Information", "question": "How do I get a quote for my society?", "sort_order": 2, "category_slug": "general-information"}, {"pk": 79, "page": 62, "answer": "Yes, Resident eServices is a cloud-based platform accessible from anywhere. We currently serve communities across Pakistan and internationally.", "category": "General Information", "question": "Is Resident eServices available in my city?", "sort_order": 3, "category_slug": "general-information"}, {"pk": 80, "page": 62, "answer": "We offer a comprehensive, customizable solution with 12+ features, backed by 12+ years of industry experience and dedicated 24/7 support.", "category": "General Information", "question": "What makes Resident eServices different from other platforms?", "sort_order": 4, "category_slug": "general-information"}, {"pk": 81, "page": 62, "answer": "Our typical onboarding takes 1-2 weeks depending on the size of your society and the features you need. Our team handles the complete setup process.", "category": "Platform Setup", "question": "How long does the setup process take?", "sort_order": 5, "category_slug": "platform-setup"}, {"pk": 82, "page": 62, "answer": "No special hardware is required. Resident eServices is fully cloud-based and works on any device with an internet connection through a web browser or our mobile app.", "category": "Platform Setup", "question": "Do we need special hardware or software?", "sort_order": 6, "category_slug": "platform-setup"}, {"pk": 83, "page": 62, "answer": "Yes, we support bulk data import from Excel sheets and other formats. Our team will assist you with data migration during the onboarding process.", "category": "Platform Setup", "question": "Can we import existing resident data?", "sort_order": 7, "category_slug": "platform-setup"}, {"pk": 84, "page": 62, "answer": "Absolutely! We provide comprehensive training for all administrators and key staff members, along with detailed documentation and video tutorials.", "category": "Platform Setup", "question": "Is training provided for administrators?", "sort_order": 8, "category_slug": "platform-setup"}, {"pk": 85, "page": 62, "answer": "Yes, our platform is highly customizable. We tailor modules, workflows, and interfaces to match your society's unique requirements.", "category": "Platform Setup", "question": "Can the platform be customized for our specific needs?", "sort_order": 9, "category_slug": "platform-setup"}, {"pk": 86, "page": 62, "answer": "We offer flexible pricing plans based on the number of units and features needed. Contact us for a detailed pricing breakdown tailored to your community.", "category": "Account & Billing", "question": "What are the pricing plans?", "sort_order": 10, "category_slug": "account-billing"}, {"pk": 87, "page": 62, "answer": "Yes, we offer a demo and trial period so you can experience the platform before committing. Contact us to schedule your demo.", "category": "Account & Billing", "question": "Is there a free trial available?", "sort_order": 11, "category_slug": "account-billing"}, {"pk": 88, "page": 62, "answer": "All transactions are processed through bank-grade encrypted payment gateways, ensuring complete security for all financial operations.", "category": "Account & Billing", "question": "How secure are the payment processes?", "sort_order": 12, "category_slug": "account-billing"}, {"pk": 89, "page": 62, "answer": "Yes, residents can make all payments including maintenance fees, utility bills, and other charges directly through the platform using multiple payment methods.", "category": "Account & Billing", "question": "Can residents pay their dues online?", "sort_order": 13, "category_slug": "account-billing"}, {"pk": 90, "page": 62, "answer": "Setup fees vary based on the package and customization requirements. Contact our sales team for detailed pricing information.", "category": "Account & Billing", "question": "Are there any setup fees?", "sort_order": 14, "category_slug": "account-billing"}, {"pk": 91, "page": 62, "answer": "Our platform includes Complaint Management, E-Payments, Medical Services, SOS Emergency, Tenant Management, Visitor Management, Servant Management, Pet Registration, News & Announcements, Community Center, Resource Management, and Data-Driven Insights.", "category": "Features & Services", "question": "What features are included in the platform?", "sort_order": 15, "category_slug": "features-services"}, {"pk": 92, "page": 62, "answer": "Residents can easily lodge complaints through the app or web portal. Each complaint is tracked with a unique ticket number and routed to the appropriate department for resolution.", "category": "Features & Services", "question": "How does the complaint management system work?", "sort_order": 16, "category_slug": "features-services"}, {"pk": 93, "page": 62, "answer": "The SOS Emergency feature provides a panic button that residents can use in emergencies. It instantly alerts security and management, ensuring rapid response to critical situations.", "category": "Features & Services", "question": "What is the SOS Emergency feature?", "sort_order": 17, "category_slug": "features-services"}, {"pk": 94, "page": 62, "answer": "Yes, our Visitor Management module provides digital check-in/out, pre-approval for expected visitors, and real-time notifications to residents when their guests arrive.", "category": "Features & Services", "question": "Can we track visitors digitally?", "sort_order": 18, "category_slug": "features-services"}, {"pk": 95, "page": 62, "answer": "Absolutely! Our News & Announcements and Digital Communication Hub features enable management to broadcast important notices, updates, and events to all residents instantly.", "category": "Features & Services", "question": "Does the platform support community communication?", "sort_order": 19, "category_slug": "features-services"}, {"pk": 96, "page": 62, "answer": "We offer 24/7 technical support via email, phone, and live chat. Our dedicated support team is always ready to assist you with any issues.", "category": "Technical Support", "question": "What kind of support is available?", "sort_order": 20, "category_slug": "technical-support"}, {"pk": 97, "page": 62, "answer": "Yes, Resident eServices has a dedicated mobile app available for both iOS and Android devices, providing full functionality on the go.", "category": "Technical Support", "question": "Is the platform available on mobile devices?", "sort_order": 21, "category_slug": "technical-support"}, {"pk": 98, "page": 62, "answer": "We regularly release updates with new features, improvements, and security patches. All updates are automatically applied with zero downtime.", "category": "Technical Support", "question": "How often is the platform updated?", "sort_order": 22, "category_slug": "technical-support"}, {"pk": 99, "page": 62, "answer": "We employ industry-leading security measures including SSL encryption, regular backups, and secure cloud hosting to protect all your data.", "category": "Technical Support", "question": "Is my data safe and secure?", "sort_order": 23, "category_slug": "technical-support"}, {"pk": 100, "page": 62, "answer": "Our support team is available 24/7 to resolve any issues. We also provide a comprehensive knowledge base and video tutorials for self-help.", "category": "Technical Support", "question": "What if we encounter issues after setup?", "sort_order": 24, "category_slug": "technical-support"}], "faq_title": "Frequently Asked Questions", "locked_at": null, "locked_by": null, "seo_title": "Frequently Asked Questions — Setup, Billing & Security", "go_live_at": null, "draft_title": "FAQs", "content_type": 45, "live_revision": 20, "show_in_menus": false, "sidebar_email": "info@residenteservices.com", "sidebar_phone": "", "faq_description": "Find answers to common questions about Resident eServices, features, and pricing.", "header_bg_image": 5, "latest_revision": 44, "sidebar_address": "Islamabad, Pakistan", "translation_key": "b26391f6-83dc-42a2-8e88-af3133344076", "last_published_at": "2026-08-24T14:17:21.038Z", "first_published_at": "2026-08-24T14:17:21.038Z", "search_description": "Find answers on Resident E-Services platform setup, society billing automation, QR visitor gate security, mobile app support, and pricing.", "wagtail_admin_comments": [], "has_unpublished_changes": true, "latest_revision_created_at": "2026-12-05T11:05:18.568Z"}	\N	62	1	45	1	FAQs
 46	2026-12-05 16:10:13.790295+05	{"pk": 63, "live": true, "path": "000100010005", "slug": "partner", "depth": 3, "owner": null, "title": "Partners", "locale": 1, "locked": false, "expired": false, "alias_of": null, "numchild": 0, "url_path": "/home/partner/", "cta_title": "Become a Partner", "expire_at": null, "locked_at": null, "locked_by": null, "seo_title": "Technology Partners & Community Network", "go_live_at": null, "hero_title": "Our Partners & Collaborations", "draft_title": "Partners", "stat1_label": "Active Partners", "stat1_value": "50+", "stat2_label": "Projects Completed", "stat2_value": "100+", "stat3_label": "Cities Covered", "stat3_value": "25+", "stat4_label": "Satisfaction Rate", "stat4_value": "99%", "content_type": 47, "hero_subtitle": "Building stronger communities through strategic partnerships and innovative collaborations.", "live_revision": null, "partner_items": [{"pk": 10, "name": "Full Stack Zone (Pvt) Ltd", "page": 63, "category": "Technology Partner", "location": "Islamabad, Pakistan", "sort_order": 0, "description": "Full Stack Zone is a leading software development company specializing in web and mobile applications. As the parent company of Resident eServices, they provide the technological backbone for all our solutions.", "established": "2016", "website_url": "https://fullstackzone.com"}, {"pk": 11, "name": "Smart Security Solutions", "page": 63, "category": "Security Partner", "location": "Lahore, Pakistan", "sort_order": 1, "description": "Providing cutting-edge security systems and integration services for residential communities. Their expertise enhances our visitor management and SOS emergency features.", "established": "2018", "website_url": ""}, {"pk": 12, "name": "DigiPay Systems", "page": 63, "category": "Payment Gateway Partner", "location": "Karachi, Pakistan", "sort_order": 2, "description": "A leading fintech company providing secure and reliable digital payment solutions. They power our e-payment integration, enabling seamless financial transactions for societies.", "established": "2019", "website_url": ""}], "section_title": "Our Trusted Partners", "show_in_menus": false, "cta_description": "Join our growing network of partners and help transform community management together.", "latest_revision": 46, "translation_key": "270ce204-a4ae-4602-a446-ff68a4689c34", "last_published_at": null, "first_published_at": null, "search_description": "Discover Resident E-Services' partner network across 25+ cities, backed by Full Stack Zone (Pvt) Ltd, payment gateways, and security providers.", "section_description": "We collaborate with industry leaders to deliver comprehensive community management solutions.", "wagtail_admin_comments": [], "has_unpublished_changes": true, "latest_revision_created_at": "2026-12-05T11:10:03.445Z"}	\N	63	1	47	1	Partners
 16	2026-08-22 19:28:11.993969+05	{"pk": 64, "live": true, "path": "000100010006", "slug": "blog", "depth": 3, "intro": "Stay informed with professional advice, design trends, and practical solutions for enhancing community living.", "owner": null, "title": "Blog", "locale": 1, "locked": false, "expired": false, "alias_of": null, "numchild": 3, "url_path": "/home/blog/", "expire_at": null, "locked_at": null, "locked_by": null, "seo_title": "", "go_live_at": null, "draft_title": "Blog", "content_type": 48, "live_revision": null, "show_in_menus": false, "header_bg_image": 4, "latest_revision": 15, "translation_key": "efa01b8d-a677-466c-bf25-1ac9fd92cb71", "last_published_at": null, "first_published_at": null, "search_description": "", "wagtail_admin_comments": [], "has_unpublished_changes": true, "latest_revision_created_at": "2026-08-22T14:28:10.211Z"}	\N	64	1	48	1	Blog
 35	2026-11-30 15:56:16.71203+05	{"pk": 64, "live": true, "path": "000100010006", "slug": "blog", "depth": 3, "intro": "Smart insights & practical solutions for modern community living.", "owner": null, "title": "Blog", "locale": 1, "locked": false, "expired": false, "alias_of": null, "numchild": 3, "url_path": "/home/blog/", "expire_at": null, "locked_at": null, "locked_by": null, "seo_title": "", "go_live_at": null, "draft_title": "Blog", "content_type": 48, "live_revision": 16, "show_in_menus": false, "header_bg_image": 4, "latest_revision": 16, "translation_key": "efa01b8d-a677-466c-bf25-1ac9fd92cb71", "last_published_at": "2026-08-22T14:28:12.035Z", "first_published_at": "2026-08-22T14:28:12.035Z", "search_description": "", "wagtail_admin_comments": [], "has_unpublished_changes": false, "latest_revision_created_at": "2026-08-22T14:28:11.993Z"}	\N	64	\N	48	1	Blog
@@ -4484,6 +4132,7 @@ COPY public.wagtailcore_revision (id, created_at, content, approved_go_live_at, 
 122	2026-12-24 19:20:59.355855+05	{"pk": 56, "body": "<p>The Pet Registration module helps housing communities maintain up-to-date health records, vaccination compliance, and rapid identification for lost pets.</p>", "live": true, "path": "0001000100010009", "slug": "pet-registration", "depth": 4, "owner": null, "title": "Pet Registration", "locale": 1, "locked": false, "expired": false, "tagline": "Community Pet Health & Licensing", "alias_of": null, "icon_svg": "icon-service-item-3.svg", "numchild": 0, "url_path": "/home/features/pet-registration/", "cta_title": "Interested in Pet Registration?", "expire_at": null, "locked_at": null, "locked_by": null, "seo_title": "Community Pet Registration | Resident E-Services", "flow_steps": [{"pk": 151, "page": 56, "title": "Pet Registration", "icon_name": "fa-solid fa-arrow-right", "sort_order": 0, "step_image": "steps/pet-registration-01.svg", "description": "Log in to the mobile application, navigate to the Pet Registration section, enter details (name, breed, age, photo), upload vaccination records and proof of ownership, enter license details, and submit for review.", "step_number": "01"}, {"pk": 152, "page": 56, "title": "Pet Information Verification", "icon_name": "fa-solid fa-arrow-right", "sort_order": 1, "step_image": "steps/pet-registration-02.svg", "description": "The submitted pet registration details and documents are sent to community administrators for review. Admins cross-check documents and vaccination records and issue a pet license if approved.", "step_number": "02"}, {"pk": 153, "page": 56, "title": "Society Card Issuance", "icon_name": "fa-solid fa-arrow-right", "sort_order": 2, "step_image": "steps/pet-registration-03.svg", "description": "Authority will issue a society card for the owner, indicating the associated pet and relevant details.", "step_number": "03"}], "go_live_at": null, "draft_title": "Pet Registration", "content_type": 67, "flow_heading": "Pet Registration & Licensing Flow", "live_revision": 103, "show_in_menus": false, "cta_description": "Contact our team to schedule a custom demonstration for your society committee.", "flow_subheading": "Promoting responsible pet ownership and community safety.", "header_bg_image": null, "latest_revision": 103, "translation_key": "740214c3-7106-4b6c-9e6e-f2f8888a3217", "feature_benefits": [{"pk": 65, "page": 56, "title": "Vaccination Compliance", "icon_class": "fa-solid fa-syringe", "sort_order": null, "description": "Automatic reminders for annual rabies and immunization renewals."}, {"pk": 66, "page": 56, "title": "Lost Pet Recovery", "icon_class": "fa-solid fa-paw", "sort_order": null, "description": "Community-wide alerts and microchip records assist in fast lost pet recovery."}, {"pk": 67, "page": 56, "title": "Transparent Community Rules", "icon_class": "fa-solid fa-shield-cat", "sort_order": null, "description": "Clear pet guidelines maintain harmony among pet owners and neighbors."}], "last_published_at": "2026-12-23T14:28:22.266Z", "short_description": "User-friendly feature allows effortless registration, pet licensing, rabies vaccination tracking, and centralized health records for a safe, pet-friendly community.", "first_published_at": "2026-12-23T09:16:55.672Z", "illustration_image": "65fad1e773458115149714.jpg", "search_description": "Manage pet profiles, vaccination records, ownership verification, and digital society pet cards smoothly through the Resident E-Services mobile app.", "wagtail_admin_comments": [], "has_unpublished_changes": false, "latest_revision_created_at": "2026-12-23T14:28:22.227Z"}	\N	56	\N	67	1	Pet Registration
 58	2026-12-23 14:13:18.979953+05	{"pk": 60, "live": true, "path": "000100010002", "slug": "about", "depth": 3, "owner": null, "title": "About Us", "locale": 1, "locked": false, "expired": false, "alias_of": null, "numchild": 0, "url_path": "/home/about/", "expire_at": null, "faq_items": [], "faq_title": "Frequently Asked Questions", "locked_at": null, "locked_by": null, "seo_title": "About Us — Smart Community Management Platform", "why_title": "Why Choose Resident eServices for Your Community", "go_live_at": null, "about_title": "Your Premier Partner for Society Management.", "draft_title": "About Us", "story_title": "The Ultimate Society Management Solution", "capabilities": [], "content_type": 40, "faq_subtitle": "Learn More", "story_body_1": "In today's dynamic world, managing residential societies and commercial buildings requires a blend of advanced technology and seamless operational integration. Resident eServices stands out as the ultimate solution, offering societies and building owners a tailored platform to meet their diverse needs.", "story_body_2": "This Software as a Service (SaaS) not only streamlines processes but also enhances the brand presence of societies and builders across various digital platforms. With a rich history rooted in understanding the intricacies of property management, Resident eServices offers a complete package — ensuring efficiency, transparency, and peace of mind for property owners and managers.", "vision_title": "Our Vision", "why_subtitle": "why work with us", "benefit_items": [{"pk": 13, "page": 60, "title": "Enhanced Efficiency", "sort_order": 0}, {"pk": 14, "page": 60, "title": "Improved Transparency", "sort_order": 1}, {"pk": 15, "page": 60, "title": "User-Friendly Interface", "sort_order": 2}, {"pk": 16, "page": 60, "title": "Customizable Solutions", "sort_order": 3}], "live_revision": 56, "mission_title": "Our Mission", "show_in_menus": false, "solution_body": "By embracing this innovative platform, societies and building owners can elevate service standards, foster community engagement, and establish themselves as leaders in the digital real estate space. Experience the evolution of property management — a product designed to anticipate and meet your every need.", "story_eyebrow": "Our Story", "about_subtitle": "About Resident E-Services", "counter1_label": "successful client", "counter1_value": 98, "counter2_label": "solutions delivered", "counter2_value": 1500, "counter3_label": "years of experience", "counter3_value": 12, "facility_items": [{"pk": 19, "page": 60, "title": "Improve Communication", "icon_svg": "icon-about-facility-1.svg", "sort_order": 0}, {"pk": 20, "page": 60, "title": "Digital Payments", "icon_svg": "icon-about-facility-2.svg", "sort_order": 1}, {"pk": 21, "page": 60, "title": "Safety Management", "icon_svg": "icon-about-facility-3.svg", "sort_order": 2}, {"pk": 22, "page": 60, "title": "Community Engagement", "icon_svg": "icon-about-facility-4.svg", "sort_order": 3}, {"pk": 23, "page": 60, "title": "Tenant Management", "icon_svg": "icon-about-facility-5.svg", "sort_order": 4}, {"pk": 24, "page": 60, "title": "Resource Coordination", "icon_svg": "icon-about-facility-6.svg", "sort_order": 5}], "solution_title": "Built for Societies. Designed for People.", "counter1_suffix": "%", "counter2_suffix": "+", "counter3_suffix": "+", "faq_description": "Everything you need to know about how Resident eServices works and how it transforms community living.", "header_bg_image": 4, "latest_revision": 56, "translation_key": "ea74c074-e442-46e0-93a8-0e68e0c172f4", "why_description": "Partner with a company dedicated to excellence in community management, ensuring each project is handled with precision and care.", "solution_eyebrow": "Why Resident eServices", "about_description": "Established in 2016, our property management system, Resident Eservices, embodies years of expertise in the dynamic landscape of real estate. Evolving with the industry, our comprehensive solution integrates complaint management, resource coordination, digital bill processing, and safety management.", "last_published_at": "2026-12-22T14:14:45.214Z", "solution_cta_link": "/features/", "solution_cta_text": "Explore All Features", "solution_features": [], "story_established": "Established 2016 — Trusted by Communities Nationwide", "testimonial_items": [{"pk": 13, "page": 60, "rating": 5, "content": "Exceptional quality and outstanding service! Resident eServices has transformed how our society operates. The complaint management and payment systems are seamless.", "sort_order": 0, "author_name": "Tariq Mahmood"}, {"pk": 14, "page": 60, "rating": 5, "content": "The platform is incredibly user-friendly. Managing visitor entries and tenant records has never been easier. Highly recommend to any housing society.", "sort_order": 1, "author_name": "David Lee"}, {"pk": 15, "page": 60, "rating": 5, "content": "We've been using Resident eServices for over a year now, and the efficiency improvements are remarkable. The SOS feature gives our residents peace of mind.", "sort_order": 2, "author_name": "Ayesha Siddiqui"}, {"pk": 16, "page": 60, "rating": 5, "content": "The digital communication hub keeps everyone informed. No more missed announcements. This platform truly brings our community together.", "sort_order": 3, "author_name": "Usman Farooq"}], "capabilities_title": "A Paradigm Shift in Community Management", "first_published_at": "2026-08-22T14:29:13.435Z", "search_description": "Established in 2016 by Full Stack Zone (Pvt) Ltd, Resident E-Services empowers gated communities and housing societies with smart cloud management.", "vision_description": "Embrace advanced technology, optimize your operations, and stand out in the digital era with Resident eServices.", "mission_description": "Resident eServices stands out as the ultimate solution, offering societies and building owners a tailored platform to meet their diverse needs.", "capabilities_subtitle": "What We Offer", "wagtail_admin_comments": [], "has_unpublished_changes": false, "capabilities_description": "Resident eServices leverages technology to enhance efficiency, convenience, and security — empowering societies and building owners to elevate service standards and foster community engagement.", "about_customer_percentage": 70, "latest_revision_created_at": "2026-12-22T14:14:44.683Z"}	\N	60	\N	40	1	About Us
 51	2026-12-11 16:32:45.112174+05	{"pk": 68, "body": "<p>Even the most basic software can help you automate the redundant but important tasks such as rent collection, lease renewals, maintenance requests, and accounting. Instead of putting the burden on your staff—and your business’s bottom line—you can let the software save you resources so you can focus on building your business.</p><p>There are three big ways in which the right property management software can help you do that:</p><p><strong>1. Automated Accounting &amp; Billing:</strong> Property management accounting software can automate reconciling transactions, tracking rent and fee payments, and generating automated invoices without manual entry.</p><p><strong>2. Seamless Communication:</strong> Facilitate conversations between owners, tenants, and your team for scheduled maintenance, upcoming events, or check-ins so everyone stays in the loop.</p><p><strong>3. Lead-to-Lease Automation:</strong> Speed and accuracy are integral in the lead-to-lease process. Streamline applications, background checks, legal documentation, and deposits in one simple portal.</p>", "date": "2024-01-29", "live": true, "path": "0001000100060004", "slug": "best-software-solutions-grow-your-property-management-portfolio-2024", "depth": 4, "intro": "Even the most basic software can help you automate redundant but important tasks such as rent collection, lease renewals, maintenance requests, and accounting.", "owner": null, "title": "The best software solutions to grow your property management portfolio in 2024", "author": "Admin", "locale": 1, "locked": false, "expired": false, "alias_of": null, "numchild": 0, "url_path": "/home/blog/best-software-solutions-grow-your-property-management-portfolio-2024/", "expire_at": null, "locked_at": null, "locked_by": null, "seo_title": "", "go_live_at": null, "draft_title": "The best software solutions to grow your property management portfolio in 2024", "content_type": 49, "live_revision": null, "show_in_menus": false, "header_bg_image": null, "latest_revision": null, "translation_key": "6ef20cdf-e42e-4df2-80ce-aa1765289e64", "last_published_at": null, "first_published_at": null, "search_description": "", "wagtail_admin_comments": [], "has_unpublished_changes": false, "latest_revision_created_at": null}	\N	68	\N	49	1	The best software solutions to grow your property management portfolio in 2024
+134	2026-12-26 19:08:32.93135+05	{"pk": 62, "live": true, "path": "000100010004", "slug": "faqs", "depth": 3, "owner": null, "title": "FAQs", "locale": 1, "locked": false, "expired": false, "alias_of": null, "numchild": 0, "url_path": "/home/faqs/", "expire_at": null, "faq_items": [{"pk": 76, "page": 62, "answer": "Resident eServices is an all-in-one SaaS platform designed to streamline society and building management operations. It integrates complaint management, e-payments, visitor tracking, medical services, and more into a single digital solution.", "category": "General Information", "question": "What is Resident eServices?", "sort_order": 0, "category_slug": "general-information"}, {"pk": 77, "page": 62, "answer": "Our platform is designed for housing societies, building management companies, property administrators, and community associations of all sizes.", "category": "General Information", "question": "Who can use Resident eServices?", "sort_order": 1, "category_slug": "general-information"}, {"pk": 78, "page": 62, "answer": "Simply visit our Contact page or email us at info@residenteservices.com. Our team will assess your needs and provide a tailored quote.", "category": "General Information", "question": "How do I get a quote for my society?", "sort_order": 2, "category_slug": "general-information"}, {"pk": 79, "page": 62, "answer": "Yes, Resident eServices is a cloud-based platform accessible from anywhere. We currently serve communities across Pakistan and internationally.", "category": "General Information", "question": "Is Resident eServices available in my city?", "sort_order": 3, "category_slug": "general-information"}, {"pk": 80, "page": 62, "answer": "We offer a comprehensive, customizable solution with 12+ features, backed by 12+ years of industry experience and dedicated 24/7 support.", "category": "General Information", "question": "What makes Resident eServices different from other platforms?", "sort_order": 4, "category_slug": "general-information"}, {"pk": 81, "page": 62, "answer": "Our typical onboarding takes 1-2 weeks depending on the size of your society and the features you need. Our team handles the complete setup process.", "category": "Platform Setup", "question": "How long does the setup process take?", "sort_order": 5, "category_slug": "platform-setup"}, {"pk": 82, "page": 62, "answer": "No special hardware is required. Resident eServices is fully cloud-based and works on any device with an internet connection through a web browser or our mobile app.", "category": "Platform Setup", "question": "Do we need special hardware or software?", "sort_order": 6, "category_slug": "platform-setup"}, {"pk": 83, "page": 62, "answer": "Yes, we support bulk data import from Excel sheets and other formats. Our team will assist you with data migration during the onboarding process.", "category": "Platform Setup", "question": "Can we import existing resident data?", "sort_order": 7, "category_slug": "platform-setup"}, {"pk": 84, "page": 62, "answer": "Absolutely! We provide comprehensive training for all administrators and key staff members, along with detailed documentation and video tutorials.", "category": "Platform Setup", "question": "Is training provided for administrators?", "sort_order": 8, "category_slug": "platform-setup"}, {"pk": 85, "page": 62, "answer": "Yes, our platform is highly customizable. We tailor modules, workflows, and interfaces to match your society's unique requirements.", "category": "Platform Setup", "question": "Can the platform be customized for our specific needs?", "sort_order": 9, "category_slug": "platform-setup"}, {"pk": 86, "page": 62, "answer": "We offer flexible pricing plans based on the number of units and features needed. Contact us for a detailed pricing breakdown tailored to your community.", "category": "Account & Billing", "question": "What are the pricing plans?", "sort_order": 10, "category_slug": "account-billing"}, {"pk": 87, "page": 62, "answer": "Yes, we offer a demo and trial period so you can experience the platform before committing. Contact us to schedule your demo.", "category": "Account & Billing", "question": "Is there a free trial available?", "sort_order": 11, "category_slug": "account-billing"}, {"pk": 88, "page": 62, "answer": "All transactions are processed through bank-grade encrypted payment gateways, ensuring complete security for all financial operations.", "category": "Account & Billing", "question": "How secure are the payment processes?", "sort_order": 12, "category_slug": "account-billing"}, {"pk": 89, "page": 62, "answer": "Yes, residents can make all payments including maintenance fees, utility bills, and other charges directly through the platform using multiple payment methods.", "category": "Account & Billing", "question": "Can residents pay their dues online?", "sort_order": 13, "category_slug": "account-billing"}, {"pk": 90, "page": 62, "answer": "Setup fees vary based on the package and customization requirements. Contact our sales team for detailed pricing information.", "category": "Account & Billing", "question": "Are there any setup fees?", "sort_order": 14, "category_slug": "account-billing"}, {"pk": 91, "page": 62, "answer": "Our platform includes Complaint Management, E-Payments, Medical Services, SOS Emergency, Tenant Management, Visitor Management, Servant Management, Pet Registration, News & Announcements, Community Center, Resource Management, and Data-Driven Insights.", "category": "Features & Services", "question": "What features are included in the platform?", "sort_order": 15, "category_slug": "features-services"}, {"pk": 92, "page": 62, "answer": "Residents can easily lodge complaints through the app or web portal. Each complaint is tracked with a unique ticket number and routed to the appropriate department for resolution.", "category": "Features & Services", "question": "How does the complaint management system work?", "sort_order": 16, "category_slug": "features-services"}, {"pk": 93, "page": 62, "answer": "The SOS Emergency feature provides a panic button that residents can use in emergencies. It instantly alerts security and management, ensuring rapid response to critical situations.", "category": "Features & Services", "question": "What is the SOS Emergency feature?", "sort_order": 17, "category_slug": "features-services"}, {"pk": 94, "page": 62, "answer": "Yes, our Visitor Management module provides digital check-in/out, pre-approval for expected visitors, and real-time notifications to residents when their guests arrive.", "category": "Features & Services", "question": "Can we track visitors digitally?", "sort_order": 18, "category_slug": "features-services"}, {"pk": 95, "page": 62, "answer": "Absolutely! Our News & Announcements and Digital Communication Hub features enable management to broadcast important notices, updates, and events to all residents instantly.", "category": "Features & Services", "question": "Does the platform support community communication?", "sort_order": 19, "category_slug": "features-services"}, {"pk": 96, "page": 62, "answer": "We offer 24/7 technical support via email, phone, and live chat. Our dedicated support team is always ready to assist you with any issues.", "category": "Technical Support", "question": "What kind of support is available?", "sort_order": 20, "category_slug": "technical-support"}, {"pk": 97, "page": 62, "answer": "Yes, Resident eServices has a dedicated mobile app available for both iOS and Android devices, providing full functionality on the go.", "category": "Technical Support", "question": "Is the platform available on mobile devices?", "sort_order": 21, "category_slug": "technical-support"}, {"pk": 98, "page": 62, "answer": "We regularly release updates with new features, improvements, and security patches. All updates are automatically applied with zero downtime.", "category": "Technical Support", "question": "How often is the platform updated?", "sort_order": 22, "category_slug": "technical-support"}, {"pk": 99, "page": 62, "answer": "We employ industry-leading security measures including SSL encryption, regular backups, and secure cloud hosting to protect all your data.", "category": "Technical Support", "question": "Is my data safe and secure?", "sort_order": 23, "category_slug": "technical-support"}, {"pk": 100, "page": 62, "answer": "Our support team is available 24/7 to resolve any issues. We also provide a comprehensive knowledge base and video tutorials for self-help.", "category": "Technical Support", "question": "What if we encounter issues after setup?", "sort_order": 24, "category_slug": "technical-support"}], "faq_title": "Frequently Asked Questions", "locked_at": null, "locked_by": null, "seo_title": "Frequently Asked Questions | Resident E-Services", "go_live_at": null, "draft_title": "FAQs", "content_type": 45, "live_revision": 127, "show_in_menus": false, "sidebar_email": "info@residenteservices.com", "sidebar_phone": "", "faq_description": "Find answers to common questions about Resident eServices, features, and pricing.", "header_bg_image": 5, "latest_revision": 127, "sidebar_address": "Pakistan, UAE & US", "translation_key": "b26391f6-83dc-42a2-8e88-af3133344076", "last_published_at": "2026-12-24T14:21:00.276Z", "first_published_at": "2026-08-24T14:17:21.038Z", "search_description": "Find clear answers about Resident E-Services setup, automated society billing, QR visitor passes, SOS alerts, mobile app access, and ongoing support.", "wagtail_admin_comments": [], "has_unpublished_changes": false, "latest_revision_created_at": "2026-12-24T14:21:00.166Z"}	\N	62	\N	45	1	FAQs
 50	2026-12-11 16:32:43.365557+05	{"pk": 46, "live": true, "path": "00010001", "slug": "home", "depth": 2, "owner": null, "title": "Home", "locale": 1, "locked": false, "expired": false, "alias_of": null, "numchild": 6, "url_path": "/home/", "expire_at": null, "faq_image": null, "faq_title": "Answers to your most asked questions", "locked_at": null, "locked_by": null, "seo_title": "Housing Society & Community Management Software", "video_url": "https://www.youtube.com/watch?v=Y-x0efG1seA", "go_live_at": null, "hero_title": "Shaping Smart Societies for Tomorrow.", "about_image": null, "about_title": "Smart Technology for Smart Societies", "draft_title": "Home", "twitter_url": "", "content_type": 3, "facebook_url": "https://www.facebook.com/residenteservices", "faq_subtitle": "frequently asked questions", "hero_image_1": 5, "hero_image_2": null, "hero_image_3": null, "hero_image_4": null, "hero_tagline": "Empowering Communities with Smart Technology", "linkedin_url": "https://www.linkedin.com/pulse/resident-eservices-resident-eservices-3vylf/", "topbar_email": "info@residenteservices.com", "benefit_items": [{"pk": 13, "page": 46, "title": "Enhanced Efficiency", "sort_order": 0}, {"pk": 14, "page": 46, "title": "Improved Transparency", "sort_order": 1}, {"pk": 15, "page": 46, "title": "User-Friendly Interface", "sort_order": 2}, {"pk": 16, "page": 46, "title": "Customizable Solutions", "sort_order": 3}], "feature_items": [{"pk": 19, "page": 46, "title": "Complaint Management", "icon_image": null, "sort_order": 0, "description": "Residents can easily lodge and track complaints for quick resolutions."}, {"pk": 20, "page": 46, "title": "E-Payments Integration", "icon_image": null, "sort_order": 1, "description": "Process payments and manage budgets securely and effortlessly."}, {"pk": 21, "page": 46, "title": "Medical Services", "icon_image": null, "sort_order": 2, "description": "Access emergency medical assistance easily through our integrated platform."}, {"pk": 22, "page": 46, "title": "SOS Emergency (Panic Button)", "icon_image": null, "sort_order": 3, "description": "Ensure quick response mechanisms with an SOS panic button module."}, {"pk": 23, "page": 46, "title": "Digital Communication Hub", "icon_image": null, "sort_order": 4, "description": "Stay connected with residents through real-time messaging and alerts."}, {"pk": 24, "page": 46, "title": "Visitor Management", "icon_image": null, "sort_order": 5, "description": "Digital tracking of entry and exit times to keep your society safe."}], "hero_bg_image": 9, "hero_cta_link": "/features/", "hero_cta_text": "Explore More", "hero_subtitle": "Resident E-Services", "instagram_url": "", "live_revision": 37, "show_in_menus": false, "about_subtitle": "Empowering Communities", "benefits_title": "Why Choose Resident eServices", "counter1_label": "successful client", "counter1_value": 98, "counter2_label": "solutions delivered", "counter2_value": 1500, "counter3_label": "years of experience", "counter3_value": 12, "facility_items": [{"pk": 19, "page": 46, "title": "Complaint Management", "icon_image": null, "sort_order": 0}, {"pk": 20, "page": 46, "title": "E-Payments Integration", "icon_image": null, "sort_order": 1}, {"pk": 21, "page": 46, "title": "Medical Services", "icon_image": null, "sort_order": 2}, {"pk": 22, "page": 46, "title": "SOS Emergency", "icon_image": null, "sort_order": 3}, {"pk": 23, "page": 46, "title": "Tenant Management", "icon_image": null, "sort_order": 4}, {"pk": 24, "page": 46, "title": "Community Center", "icon_image": null, "sort_order": 5}], "features_image": 6, "features_title": "Comprehensive Society Management", "footer_tagline": "Transforming Your Lifestyle with Seamless Convenience", "hero_cta2_link": "/contact/", "hero_cta2_text": "Contact Us", "home_faq_items": [{"pk": 16, "page": 46, "answer": "Resident eServices is an all-in-one society management platform that simplifies community operations including complaint management, e-payments, visitor tracking, medical services, and more.", "question": "What is Resident eServices?", "sort_order": 0}, {"pk": 17, "page": 46, "answer": "Our platform streamlines administrative tasks, improves communication between residents and management, enables digital payments, and provides data-driven insights for better decision-making.", "question": "How can my society benefit from Resident eServices?", "sort_order": 1}, {"pk": 18, "page": 46, "answer": "Absolutely. We use industry-standard encryption and secure payment gateways to ensure all financial transactions are protected.", "question": "Is the platform secure for payments?", "sort_order": 2}, {"pk": 19, "page": 46, "answer": "Yes, our platform is highly customizable. We tailor solutions to meet the specific needs of each society, ensuring a perfect fit for your community.", "question": "Can Resident eServices be customized for our society?", "sort_order": 3}, {"pk": 20, "page": 46, "answer": "Simply contact us through our website or reach out via email at info@residenteservices.com. Our team will guide you through the onboarding process.", "question": "How do we get started with Resident eServices?", "sort_order": 4}], "topbar_address": "Islamabad, Pakistan", "video_bg_image": null, "counter1_suffix": "%", "counter2_suffix": "+", "counter3_suffix": "+", "latest_revision": 37, "translation_key": "f408bb35-8cb5-40c7-942b-0ac121f902ce", "about_item1_desc": "Simplify tracking and managing repair requests with our easy-to-use online system.", "about_item1_icon": null, "about_item2_desc": "Process payments and manage budgets securely and effortlessly.", "about_item2_icon": null, "benefits_image_1": null, "benefits_image_2": null, "footer_cta_title": "Empowering Communities with Smart Technology", "hero_description": "In today's dynamic world, managing residential societies and commercial buildings requires a blend of advanced technology and seamless operational integration. Resident eServices stands out as the ultimate solution, offering societies and building owners a tailored platform to meet their diverse needs. This Software as a Service (SaaS) not only streamlines processes but also enhances the brand presence of societies and builders across various digital platforms.", "about_description": "At Resident Eservices, we believe that technology should work for you. Our all-in-one solution brings efficiency, transparency, and convenience to community management.", "about_item1_title": "Complaint Management", "about_item2_title": "E-Payments Integration", "benefits_subtitle": "Benefits", "features_subtitle": "Our Features", "last_published_at": "2026-12-05T10:58:53.100Z", "testimonial_items": [{"pk": 13, "page": 46, "rating": 5, "content": "Exceptional quality and outstanding service! Resident eServices has transformed how our society operates. The complaint management and payment systems are seamless.", "sort_order": 0, "author_name": "Arlene McCoy", "author_image": null}, {"pk": 14, "page": 46, "rating": 5, "content": "The platform is incredibly user-friendly. Managing visitor entries and tenant records has never been easier. Highly recommend to any housing society.", "sort_order": 1, "author_name": "David Lee", "author_image": null}, {"pk": 15, "page": 46, "rating": 5, "content": "We've been using Resident eServices for over a year now, and the efficiency improvements are remarkable. The SOS feature gives our residents peace of mind.", "sort_order": 2, "author_name": "Tom Marsh", "author_image": null}, {"pk": 16, "page": 46, "rating": 5, "content": "The digital communication hub keeps everyone informed. No more missed announcements. This platform truly brings our community together.", "sort_order": 3, "author_name": "Sarah Johnson", "author_image": null}], "first_published_at": "2026-08-22T11:16:21.043Z", "footer_ticker_text": "Schedule a Free Consultation for Society Management Solutions", "search_description": "All-in-one housing society ERP in Pakistan for automated e-payments, touchless QR visitor gate passes, 5-second SOS alerts, and SLA complaint tracking.", "testimonials_title": "Client testimonials your satisfaction matters", "work_facility_items": [], "about_customer_label": "happy customer", "benefits_description": "By embracing this innovative platform, societies and building owners can elevate service standards, foster community engagement, and establish themselves as leaders.", "features_description": "Reduce administrative tasks, automate processes, and focus on improving community engagement while driving growth and enhancing overall operational efficiency effectively.", "testimonials_subtitle": "client testimonials", "wagtail_admin_comments": [], "has_unpublished_changes": false, "testimonials_description": "We strive for excellence in every project. Our clients share their satisfaction and experiences, showcasing our commitment to quality and service.", "about_customer_percentage": 70, "latest_revision_created_at": "2026-12-05T10:58:52.925Z"}	\N	46	\N	3	1	Home
 52	2026-12-11 17:40:58.239979+05	{"pk": 46, "live": true, "path": "00010001", "slug": "home", "depth": 2, "owner": null, "title": "Home", "locale": 1, "locked": false, "expired": false, "alias_of": null, "numchild": 6, "url_path": "/home/", "expire_at": null, "faq_image": null, "faq_title": "Answers to your most asked questions", "locked_at": null, "locked_by": null, "seo_title": "Housing Society & Community Management Software", "video_url": "https://www.youtube.com/watch?v=Y-x0efG1seA", "go_live_at": null, "hero_title": "Shaping Smart Societies for Tomorrow.", "about_image": null, "about_title": "Smart Technology for Smart Societies", "draft_title": "Home", "twitter_url": "", "content_type": 3, "facebook_url": "https://www.facebook.com/residenteservices", "faq_subtitle": "frequently asked questions", "hero_image_1": 5, "hero_image_2": null, "hero_image_3": null, "hero_image_4": null, "hero_tagline": "Empowering Communities with Smart Technology", "linkedin_url": "https://www.linkedin.com/pulse/resident-eservices-resident-eservices-3vylf/", "topbar_email": "info@residenteservices.com", "benefit_items": [{"pk": 13, "page": 46, "title": "Enhanced Efficiency", "sort_order": 0}, {"pk": 14, "page": 46, "title": "Improved Transparency", "sort_order": 1}, {"pk": 15, "page": 46, "title": "User-Friendly Interface", "sort_order": 2}, {"pk": 16, "page": 46, "title": "Customizable Solutions", "sort_order": 3}], "feature_items": [{"pk": 19, "page": 46, "title": "Complaint Management", "icon_image": null, "sort_order": 0, "description": "Residents can easily lodge and track complaints for quick resolutions."}, {"pk": 20, "page": 46, "title": "E-Payments Integration", "icon_image": null, "sort_order": 1, "description": "Process payments and manage budgets securely and effortlessly."}, {"pk": 21, "page": 46, "title": "Medical Services", "icon_image": null, "sort_order": 2, "description": "Access emergency medical assistance easily through our integrated platform."}, {"pk": 22, "page": 46, "title": "SOS Emergency (Panic Button)", "icon_image": null, "sort_order": 3, "description": "Ensure quick response mechanisms with an SOS panic button module."}, {"pk": 23, "page": 46, "title": "Digital Communication Hub", "icon_image": null, "sort_order": 4, "description": "Stay connected with residents through real-time messaging and alerts."}, {"pk": 24, "page": 46, "title": "Visitor Management", "icon_image": null, "sort_order": 5, "description": "Digital tracking of entry and exit times to keep your society safe."}], "hero_bg_image": 9, "hero_cta_link": "/features/", "hero_cta_text": "Explore More", "hero_subtitle": "Resident E-Services", "instagram_url": "", "live_revision": 50, "show_in_menus": false, "about_subtitle": "Empowering Communities", "benefits_title": "Why Choose Resident eServices", "counter1_label": "successful client", "counter1_value": 98, "counter2_label": "solutions delivered", "counter2_value": 1500, "counter3_label": "years of experience", "counter3_value": 12, "facility_items": [{"pk": 19, "page": 46, "title": "Complaint Management", "icon_image": null, "sort_order": 0}, {"pk": 20, "page": 46, "title": "E-Payments Integration", "icon_image": null, "sort_order": 1}, {"pk": 21, "page": 46, "title": "Medical Services", "icon_image": null, "sort_order": 2}, {"pk": 22, "page": 46, "title": "SOS Emergency", "icon_image": null, "sort_order": 3}, {"pk": 23, "page": 46, "title": "Tenant Management", "icon_image": null, "sort_order": 4}, {"pk": 24, "page": 46, "title": "Community Center", "icon_image": null, "sort_order": 5}], "features_image": 6, "features_title": "Comprehensive Society Management", "footer_tagline": "Transforming Your Lifestyle with Seamless Convenience", "hero_cta2_link": "/contact/", "hero_cta2_text": "Contact Us", "home_faq_items": [{"pk": 16, "page": 46, "answer": "Resident eServices is an all-in-one society management platform that simplifies community operations including complaint management, e-payments, visitor tracking, medical services, and more.", "question": "What is Resident eServices?", "sort_order": 0}, {"pk": 17, "page": 46, "answer": "Our platform streamlines administrative tasks, improves communication between residents and management, enables digital payments, and provides data-driven insights for better decision-making.", "question": "How can my society benefit from Resident eServices?", "sort_order": 1}, {"pk": 18, "page": 46, "answer": "Absolutely. We use industry-standard encryption and secure payment gateways to ensure all financial transactions are protected.", "question": "Is the platform secure for payments?", "sort_order": 2}, {"pk": 19, "page": 46, "answer": "Yes, our platform is highly customizable. We tailor solutions to meet the specific needs of each society, ensuring a perfect fit for your community.", "question": "Can Resident eServices be customized for our society?", "sort_order": 3}, {"pk": 20, "page": 46, "answer": "Simply contact us through our website or reach out via email at info@residenteservices.com. Our team will guide you through the onboarding process.", "question": "How do we get started with Resident eServices?", "sort_order": 4}], "topbar_address": "Islamabad, Pakistan", "video_bg_image": null, "counter1_suffix": "%", "counter2_suffix": "+", "counter3_suffix": "+", "latest_revision": 50, "translation_key": "f408bb35-8cb5-40c7-942b-0ac121f902ce", "about_item1_desc": "Simplify tracking and managing repair requests with our easy-to-use online system.", "about_item1_icon": null, "about_item2_desc": "Process payments and manage budgets securely and effortlessly.", "about_item2_icon": null, "benefits_image_1": null, "benefits_image_2": null, "footer_cta_title": "Empowering Communities with Smart Technology", "hero_description": "An all-in-one SaaS platform for residential societies and commercial buildings—streamlining operations, e-payments, security, and resident engagement.", "about_description": "At Resident Eservices, we believe that technology should work for you. Our all-in-one solution brings efficiency, transparency, and convenience to community management.", "about_item1_title": "Complaint Management", "about_item2_title": "E-Payments Integration", "benefits_subtitle": "Benefits", "features_subtitle": "Our Features", "last_published_at": "2026-12-11T11:32:43.957Z", "testimonial_items": [{"pk": 13, "page": 46, "rating": 5, "content": "Exceptional quality and outstanding service! Resident eServices has transformed how our society operates. The complaint management and payment systems are seamless.", "sort_order": 0, "author_name": "Arlene McCoy", "author_image": null}, {"pk": 14, "page": 46, "rating": 5, "content": "The platform is incredibly user-friendly. Managing visitor entries and tenant records has never been easier. Highly recommend to any housing society.", "sort_order": 1, "author_name": "David Lee", "author_image": null}, {"pk": 15, "page": 46, "rating": 5, "content": "We've been using Resident eServices for over a year now, and the efficiency improvements are remarkable. The SOS feature gives our residents peace of mind.", "sort_order": 2, "author_name": "Tom Marsh", "author_image": null}, {"pk": 16, "page": 46, "rating": 5, "content": "The digital communication hub keeps everyone informed. No more missed announcements. This platform truly brings our community together.", "sort_order": 3, "author_name": "Sarah Johnson", "author_image": null}], "first_published_at": "2026-08-22T11:16:21.043Z", "footer_ticker_text": "Schedule a Free Consultation for Society Management Solutions", "search_description": "All-in-one housing society ERP in Pakistan for automated e-payments, touchless QR visitor gate passes, 5-second SOS alerts, and SLA complaint tracking.", "testimonials_title": "Client testimonials your satisfaction matters", "work_facility_items": [], "about_customer_label": "happy customer", "benefits_description": "By embracing this innovative platform, societies and building owners can elevate service standards, foster community engagement, and establish themselves as leaders.", "features_description": "Reduce administrative tasks, automate processes, and focus on improving community engagement while driving growth and enhancing overall operational efficiency effectively.", "testimonials_subtitle": "client testimonials", "wagtail_admin_comments": [], "has_unpublished_changes": false, "testimonials_description": "We strive for excellence in every project. Our clients share their satisfaction and experiences, showcasing our commitment to quality and service.", "about_customer_percentage": 70, "latest_revision_created_at": "2026-12-11T11:32:43.365Z"}	\N	46	\N	3	1	Home
 109	2026-12-23 20:43:54.688162+05	{"pk": 46, "live": true, "path": "00010001", "slug": "home", "depth": 2, "owner": null, "title": "Home", "locale": 1, "locked": false, "expired": false, "alias_of": null, "numchild": 6, "url_path": "/home/", "expire_at": null, "faq_image": null, "faq_title": "Answers to your most asked questions", "locked_at": null, "locked_by": null, "seo_title": "Housing Society & Community Management Software", "video_url": "https://www.youtube.com/watch?v=Y-x0efG1seA", "go_live_at": null, "hero_title": "Shaping Smart Societies for Tomorrow.", "about_image": 23, "about_title": "Smart Technology for Smart Societies", "draft_title": "Home", "twitter_url": "", "content_type": 3, "facebook_url": "https://www.facebook.com/residenteservices", "faq_subtitle": "frequently asked questions", "hero_image_1": 5, "hero_image_2": null, "hero_image_3": null, "hero_image_4": null, "hero_tagline": "Empowering Communities with Smart Technology", "linkedin_url": "https://www.linkedin.com/pulse/resident-eservices-resident-eservices-3vylf/", "topbar_email": "info@residenteservices.com", "benefit_items": [{"pk": 13, "page": 46, "title": "Enhanced Efficiency", "sort_order": 0}, {"pk": 14, "page": 46, "title": "Improved Transparency", "sort_order": 1}, {"pk": 15, "page": 46, "title": "User-Friendly Interface", "sort_order": 2}, {"pk": 16, "page": 46, "title": "Customizable Solutions", "sort_order": 3}], "feature_items": [{"pk": 19, "page": 46, "title": "Complaint Management", "icon_image": null, "sort_order": 0, "description": "Residents can easily lodge and track complaints for quick resolutions."}, {"pk": 20, "page": 46, "title": "E-Payments Integration", "icon_image": null, "sort_order": 1, "description": "Process payments and manage budgets securely and effortlessly."}, {"pk": 21, "page": 46, "title": "Medical Services", "icon_image": null, "sort_order": 2, "description": "Access emergency medical assistance easily through our integrated platform."}, {"pk": 22, "page": 46, "title": "SOS Emergency (Panic Button)", "icon_image": null, "sort_order": 3, "description": "Ensure quick response mechanisms with an SOS panic button module."}, {"pk": 23, "page": 46, "title": "Digital Communication Hub", "icon_image": null, "sort_order": 4, "description": "Stay connected with residents through real-time messaging and alerts."}, {"pk": 24, "page": 46, "title": "Visitor Management", "icon_image": null, "sort_order": 5, "description": "Digital tracking of entry and exit times to keep your society safe."}], "hero_bg_image": 9, "hero_cta_link": "/features/", "hero_cta_text": "Explore More", "hero_subtitle": "Resident E-Services", "instagram_url": "", "live_revision": 108, "show_in_menus": false, "about_subtitle": "Empowering Communities", "benefits_title": "Why Choose Resident eServices", "counter1_label": "successful client", "counter1_value": 98, "counter2_label": "solutions delivered", "counter2_value": 1500, "counter3_label": "years of experience", "counter3_value": 12, "facility_items": [{"pk": 19, "page": 46, "title": "Complaint Management", "icon_image": null, "sort_order": 0}, {"pk": 20, "page": 46, "title": "E-Payments Integration", "icon_image": null, "sort_order": 1}, {"pk": 21, "page": 46, "title": "Medical Services", "icon_image": null, "sort_order": 2}, {"pk": 22, "page": 46, "title": "SOS Emergency", "icon_image": null, "sort_order": 3}, {"pk": 23, "page": 46, "title": "Tenant Management", "icon_image": null, "sort_order": 4}, {"pk": 24, "page": 46, "title": "Community Center", "icon_image": null, "sort_order": 5}], "features_image": 10, "features_title": "Comprehensive Society Management", "footer_tagline": "Transforming Your Lifestyle with Seamless Convenience", "hero_cta2_link": "/contact/", "hero_cta2_text": "Contact Us", "home_faq_items": [{"pk": 16, "page": 46, "answer": "Resident eServices is an all-in-one society management platform that simplifies community operations including complaint management, e-payments, visitor tracking, medical services, and more.", "question": "What is Resident eServices?", "sort_order": 0}, {"pk": 17, "page": 46, "answer": "Our platform streamlines administrative tasks, improves communication between residents and management, enables digital payments, and provides data-driven insights for better decision-making.", "question": "How can my society benefit from Resident eServices?", "sort_order": 1}, {"pk": 18, "page": 46, "answer": "Absolutely. We use industry-standard encryption and secure payment gateways to ensure all financial transactions are protected.", "question": "Is the platform secure for payments?", "sort_order": 2}, {"pk": 19, "page": 46, "answer": "Yes, our platform is highly customizable. We tailor solutions to meet the specific needs of each society, ensuring a perfect fit for your community.", "question": "Can Resident eServices be customized for our society?", "sort_order": 3}, {"pk": 20, "page": 46, "answer": "Simply contact us through our website or reach out via email at info@residenteservices.com. Our team will guide you through the onboarding process.", "question": "How do we get started with Resident eServices?", "sort_order": 4}], "topbar_address": "Islamabad, Pakistan", "video_bg_image": null, "counter1_suffix": "%", "counter2_suffix": "+", "counter3_suffix": "+", "latest_revision": 108, "translation_key": "f408bb35-8cb5-40c7-942b-0ac121f902ce", "about_item1_desc": "Simplify tracking and managing repair requests with our easy-to-use online system.", "about_item1_icon": null, "about_item2_desc": "Process payments and manage budgets securely and effortlessly.", "about_item2_icon": null, "benefits_image_1": null, "benefits_image_2": null, "footer_cta_title": "Empowering Communities with Smart Technology", "hero_description": "An all-in-one SaaS platform for residential societies and commercial buildings—streamlining operations, e-payments, security, and resident engagement.", "about_description": "At Resident Eservices, we believe that technology should work for you. Our all-in-one solution brings efficiency, transparency, and convenience to community management.", "about_item1_title": "Complaint Management", "about_item2_title": "E-Payments Integration", "benefits_subtitle": "Benefits", "features_subtitle": "Our Features", "last_published_at": "2026-12-23T15:42:20.719Z", "testimonial_items": [{"pk": 13, "page": 46, "rating": 5, "content": "Exceptional quality and outstanding service! Resident eServices has transformed how our society operates. The complaint management and payment systems are seamless.", "sort_order": 0, "author_name": "Arlene McCoy", "author_image": null}, {"pk": 14, "page": 46, "rating": 5, "content": "The platform is incredibly user-friendly. Managing visitor entries and tenant records has never been easier. Highly recommend to any housing society.", "sort_order": 1, "author_name": "David Lee", "author_image": null}, {"pk": 15, "page": 46, "rating": 5, "content": "We've been using Resident eServices for over a year now, and the efficiency improvements are remarkable. The SOS feature gives our residents peace of mind.", "sort_order": 2, "author_name": "Tom Marsh", "author_image": null}, {"pk": 16, "page": 46, "rating": 5, "content": "The digital communication hub keeps everyone informed. No more missed announcements. This platform truly brings our community together.", "sort_order": 3, "author_name": "Sarah Johnson", "author_image": null}], "first_published_at": "2026-08-22T11:16:21.043Z", "footer_ticker_text": "Schedule a Free Consultation for Society Management Solutions", "search_description": "All-in-one housing society ERP in Pakistan for automated e-payments, touchless QR visitor gate passes, 5-second SOS alerts, and SLA complaint tracking.", "testimonials_title": "Client testimonials your satisfaction matters", "work_facility_items": [], "about_customer_label": "happy customer", "benefits_description": "By embracing this innovative platform, societies and building owners can elevate service standards, foster community engagement, and establish themselves as leaders.", "features_description": "Reduce administrative tasks, automate processes, and focus on improving community engagement while driving growth and enhancing overall operational efficiency effectively.", "testimonials_subtitle": "client testimonials", "wagtail_admin_comments": [], "has_unpublished_changes": false, "testimonials_description": "We strive for excellence in every project. Our clients share their satisfaction and experiences, showcasing our commitment to quality and service.", "about_customer_percentage": 70, "latest_revision_created_at": "2026-12-23T15:42:20.533Z"}	\N	46	\N	3	1	Home
@@ -4509,10 +4158,10 @@ COPY public.wagtailcore_revision (id, created_at, content, approved_go_live_at, 
 14	2026-08-22 19:27:54.863313+05	{"pk": 61, "live": true, "path": "000100010003", "slug": "contact", "depth": 3, "owner": null, "title": "Contact Us", "locale": 1, "locked": false, "expired": false, "alias_of": null, "numchild": 0, "url_path": "/home/contact/", "expire_at": null, "locations": [], "locked_at": null, "locked_by": null, "seo_title": "", "form_title": "Get in touch with us", "go_live_at": null, "draft_title": "Contact Us", "email_title": "emails:", "phone_title": "phones:", "content_type": 43, "email_primary": "info@residenteservices.com", "form_subtitle": "Contact now", "live_revision": null, "phone_primary": "", "section_title": "Happy to answer all your questions", "show_in_menus": false, "location_title": "our location:", "email_secondary": "", "header_bg_image": 4, "latest_revision": 13, "phone_secondary": "", "translation_key": "6d846313-7730-4102-ba16-300fe94ff828", "location_address": "Islamabad, Pakistan", "section_subtitle": "contact details", "google_maps_embed": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d212645.31528083466!2d72.92988869453122!3d33.61611555!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38dfbfd07891722f%3A0x6059515c3b81b8f4!2sIslamabad%2C%20Islamabad%20Capital%20Territory%2C%20Pakistan!5e0!3m2!1sen!2s!4v1706008331370!5m2!1sen!2s", "last_published_at": null, "first_published_at": null, "search_description": "", "wagtail_admin_comments": [], "has_unpublished_changes": true, "latest_revision_created_at": "2026-08-22T14:27:52.747Z"}	\N	61	1	43	1	Contact Us
 43	2026-12-05 16:04:03.101567+05	{"pk": 61, "live": true, "path": "000100010003", "slug": "contact", "depth": 3, "owner": null, "title": "Contact Us", "locale": 1, "locked": false, "expired": false, "alias_of": null, "numchild": 0, "url_path": "/home/contact/", "expire_at": null, "locations": [], "locked_at": null, "locked_by": null, "seo_title": "Contact Us — Book a Free Society ERP Demo", "form_title": "Get in touch with us", "go_live_at": null, "draft_title": "Contact Us", "email_title": "emails:", "phone_title": "phones:", "content_type": 43, "email_primary": "info@residenteservices.com", "form_subtitle": "Contact now", "live_revision": 14, "phone_primary": "", "section_title": "Happy to answer all your questions", "show_in_menus": false, "location_title": "our location:", "email_secondary": "", "header_bg_image": 4, "latest_revision": 42, "phone_secondary": "", "translation_key": "6d846313-7730-4102-ba16-300fe94ff828", "location_address": "Islamabad, Pakistan", "section_subtitle": "contact details", "google_maps_embed": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d212645.31528083466!2d72.92988869453122!3d33.61611555!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38dfbfd07891722f%3A0x6059515c3b81b8f4!2sIslamabad%2C%20Islamabad%20Capital%20Territory%2C%20Pakistan!5e0!3m2!1sen!2s!4v1706008331370!5m2!1sen!2s", "last_published_at": "2026-08-22T14:27:54.910Z", "first_published_at": "2026-08-22T14:27:54.910Z", "search_description": "Schedule a live demo of Resident E-Services for your housing society or residential complex. Contact our Islamabad team for tailored pricing.", "wagtail_admin_comments": [], "has_unpublished_changes": true, "latest_revision_created_at": "2026-12-05T11:03:58.341Z"}	\N	61	1	43	1	Contact Us
 126	2026-12-24 19:21:00.042813+05	{"pk": 61, "live": true, "path": "000100010003", "slug": "contact", "depth": 3, "owner": null, "title": "Contact Us", "locale": 1, "locked": false, "expired": false, "alias_of": null, "numchild": 0, "url_path": "/home/contact/", "expire_at": null, "locations": [], "locked_at": null, "locked_by": null, "seo_title": "Contact Resident E-Services | Schedule a Live Demo", "form_title": "Get in touch with us", "go_live_at": null, "draft_title": "Contact Us", "email_title": "emails:", "phone_title": "phones:", "content_type": 43, "email_primary": "info@residenteservices.com", "form_subtitle": "Contact now", "live_revision": 43, "phone_primary": "", "section_title": "Happy to answer all your questions", "show_in_menus": false, "location_title": "our location:", "email_secondary": "", "header_bg_image": 4, "latest_revision": 43, "phone_secondary": "", "translation_key": "6d846313-7730-4102-ba16-300fe94ff828", "location_address": "Islamabad, Pakistan", "section_subtitle": "contact details", "google_maps_embed": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d212645.31528083466!2d72.92988869453122!3d33.61611555!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38dfbfd07891722f%3A0x6059515c3b81b8f4!2sIslamabad%2C%20Islamabad%20Capital%20Territory%2C%20Pakistan!5e0!3m2!1sen!2s!4v1706008331370!5m2!1sen!2s", "last_published_at": "2026-12-05T11:04:03.160Z", "first_published_at": "2026-08-22T14:27:54.910Z", "search_description": "Get in touch with Resident E-Services to schedule a live demo for your housing society, gated community, or apartment complex across Pakistan, US & UAE.", "wagtail_admin_comments": [], "has_unpublished_changes": false, "latest_revision_created_at": "2026-12-05T11:04:03.101Z"}	\N	61	\N	43	1	Contact Us
-127	2026-12-24 19:21:00.166051+05	{"pk": 62, "live": true, "path": "000100010004", "slug": "faqs", "depth": 3, "owner": null, "title": "FAQs", "locale": 1, "locked": false, "expired": false, "alias_of": null, "numchild": 0, "url_path": "/home/faqs/", "expire_at": null, "faq_items": [{"pk": 76, "page": 62, "answer": "Resident eServices is an all-in-one SaaS platform designed to streamline society and building management operations. It integrates complaint management, e-payments, visitor tracking, medical services, and more into a single digital solution.", "category": "General Information", "question": "What is Resident eServices?", "sort_order": 0, "category_slug": "general-information"}, {"pk": 77, "page": 62, "answer": "Our platform is designed for housing societies, building management companies, property administrators, and community associations of all sizes.", "category": "General Information", "question": "Who can use Resident eServices?", "sort_order": 1, "category_slug": "general-information"}, {"pk": 78, "page": 62, "answer": "Simply visit our Contact page or email us at info@residenteservices.com. Our team will assess your needs and provide a tailored quote.", "category": "General Information", "question": "How do I get a quote for my society?", "sort_order": 2, "category_slug": "general-information"}, {"pk": 79, "page": 62, "answer": "Yes, Resident eServices is a cloud-based platform accessible from anywhere. We currently serve communities across Pakistan and internationally.", "category": "General Information", "question": "Is Resident eServices available in my city?", "sort_order": 3, "category_slug": "general-information"}, {"pk": 80, "page": 62, "answer": "We offer a comprehensive, customizable solution with 12+ features, backed by 12+ years of industry experience and dedicated 24/7 support.", "category": "General Information", "question": "What makes Resident eServices different from other platforms?", "sort_order": 4, "category_slug": "general-information"}, {"pk": 81, "page": 62, "answer": "Our typical onboarding takes 1-2 weeks depending on the size of your society and the features you need. Our team handles the complete setup process.", "category": "Platform Setup", "question": "How long does the setup process take?", "sort_order": 5, "category_slug": "platform-setup"}, {"pk": 82, "page": 62, "answer": "No special hardware is required. Resident eServices is fully cloud-based and works on any device with an internet connection through a web browser or our mobile app.", "category": "Platform Setup", "question": "Do we need special hardware or software?", "sort_order": 6, "category_slug": "platform-setup"}, {"pk": 83, "page": 62, "answer": "Yes, we support bulk data import from Excel sheets and other formats. Our team will assist you with data migration during the onboarding process.", "category": "Platform Setup", "question": "Can we import existing resident data?", "sort_order": 7, "category_slug": "platform-setup"}, {"pk": 84, "page": 62, "answer": "Absolutely! We provide comprehensive training for all administrators and key staff members, along with detailed documentation and video tutorials.", "category": "Platform Setup", "question": "Is training provided for administrators?", "sort_order": 8, "category_slug": "platform-setup"}, {"pk": 85, "page": 62, "answer": "Yes, our platform is highly customizable. We tailor modules, workflows, and interfaces to match your society's unique requirements.", "category": "Platform Setup", "question": "Can the platform be customized for our specific needs?", "sort_order": 9, "category_slug": "platform-setup"}, {"pk": 86, "page": 62, "answer": "We offer flexible pricing plans based on the number of units and features needed. Contact us for a detailed pricing breakdown tailored to your community.", "category": "Account & Billing", "question": "What are the pricing plans?", "sort_order": 10, "category_slug": "account-billing"}, {"pk": 87, "page": 62, "answer": "Yes, we offer a demo and trial period so you can experience the platform before committing. Contact us to schedule your demo.", "category": "Account & Billing", "question": "Is there a free trial available?", "sort_order": 11, "category_slug": "account-billing"}, {"pk": 88, "page": 62, "answer": "All transactions are processed through bank-grade encrypted payment gateways, ensuring complete security for all financial operations.", "category": "Account & Billing", "question": "How secure are the payment processes?", "sort_order": 12, "category_slug": "account-billing"}, {"pk": 89, "page": 62, "answer": "Yes, residents can make all payments including maintenance fees, utility bills, and other charges directly through the platform using multiple payment methods.", "category": "Account & Billing", "question": "Can residents pay their dues online?", "sort_order": 13, "category_slug": "account-billing"}, {"pk": 90, "page": 62, "answer": "Setup fees vary based on the package and customization requirements. Contact our sales team for detailed pricing information.", "category": "Account & Billing", "question": "Are there any setup fees?", "sort_order": 14, "category_slug": "account-billing"}, {"pk": 91, "page": 62, "answer": "Our platform includes Complaint Management, E-Payments, Medical Services, SOS Emergency, Tenant Management, Visitor Management, Servant Management, Pet Registration, News & Announcements, Community Center, Resource Management, and Data-Driven Insights.", "category": "Features & Services", "question": "What features are included in the platform?", "sort_order": 15, "category_slug": "features-services"}, {"pk": 92, "page": 62, "answer": "Residents can easily lodge complaints through the app or web portal. Each complaint is tracked with a unique ticket number and routed to the appropriate department for resolution.", "category": "Features & Services", "question": "How does the complaint management system work?", "sort_order": 16, "category_slug": "features-services"}, {"pk": 93, "page": 62, "answer": "The SOS Emergency feature provides a panic button that residents can use in emergencies. It instantly alerts security and management, ensuring rapid response to critical situations.", "category": "Features & Services", "question": "What is the SOS Emergency feature?", "sort_order": 17, "category_slug": "features-services"}, {"pk": 94, "page": 62, "answer": "Yes, our Visitor Management module provides digital check-in/out, pre-approval for expected visitors, and real-time notifications to residents when their guests arrive.", "category": "Features & Services", "question": "Can we track visitors digitally?", "sort_order": 18, "category_slug": "features-services"}, {"pk": 95, "page": 62, "answer": "Absolutely! Our News & Announcements and Digital Communication Hub features enable management to broadcast important notices, updates, and events to all residents instantly.", "category": "Features & Services", "question": "Does the platform support community communication?", "sort_order": 19, "category_slug": "features-services"}, {"pk": 96, "page": 62, "answer": "We offer 24/7 technical support via email, phone, and live chat. Our dedicated support team is always ready to assist you with any issues.", "category": "Technical Support", "question": "What kind of support is available?", "sort_order": 20, "category_slug": "technical-support"}, {"pk": 97, "page": 62, "answer": "Yes, Resident eServices has a dedicated mobile app available for both iOS and Android devices, providing full functionality on the go.", "category": "Technical Support", "question": "Is the platform available on mobile devices?", "sort_order": 21, "category_slug": "technical-support"}, {"pk": 98, "page": 62, "answer": "We regularly release updates with new features, improvements, and security patches. All updates are automatically applied with zero downtime.", "category": "Technical Support", "question": "How often is the platform updated?", "sort_order": 22, "category_slug": "technical-support"}, {"pk": 99, "page": 62, "answer": "We employ industry-leading security measures including SSL encryption, regular backups, and secure cloud hosting to protect all your data.", "category": "Technical Support", "question": "Is my data safe and secure?", "sort_order": 23, "category_slug": "technical-support"}, {"pk": 100, "page": 62, "answer": "Our support team is available 24/7 to resolve any issues. We also provide a comprehensive knowledge base and video tutorials for self-help.", "category": "Technical Support", "question": "What if we encounter issues after setup?", "sort_order": 24, "category_slug": "technical-support"}], "faq_title": "Frequently Asked Questions", "locked_at": null, "locked_by": null, "seo_title": "Frequently Asked Questions | Resident E-Services", "go_live_at": null, "draft_title": "FAQs", "content_type": 45, "live_revision": 45, "show_in_menus": false, "sidebar_email": "info@residenteservices.com", "sidebar_phone": "", "faq_description": "Find answers to common questions about Resident eServices, features, and pricing.", "header_bg_image": 5, "latest_revision": 45, "sidebar_address": "Islamabad, Pakistan", "translation_key": "b26391f6-83dc-42a2-8e88-af3133344076", "last_published_at": "2026-12-05T11:05:50.167Z", "first_published_at": "2026-08-24T14:17:21.038Z", "search_description": "Find clear answers about Resident E-Services setup, automated society billing, QR visitor passes, SOS alerts, mobile app access, and ongoing support.", "wagtail_admin_comments": [], "has_unpublished_changes": false, "latest_revision_created_at": "2026-12-05T11:05:50.009Z"}	\N	62	\N	45	1	FAQs
 47	2026-12-05 16:10:25.52812+05	{"pk": 63, "live": true, "path": "000100010005", "slug": "partner", "depth": 3, "owner": null, "title": "Partners", "locale": 1, "locked": false, "expired": false, "alias_of": null, "numchild": 0, "url_path": "/home/partner/", "cta_title": "Become a Partner", "expire_at": null, "locked_at": null, "locked_by": null, "seo_title": "Technology Partners & Community Network", "go_live_at": null, "hero_title": "Our Partners & Collaborations", "draft_title": "Partners", "stat1_label": "Active Partners", "stat1_value": "50+", "stat2_label": "Projects Completed", "stat2_value": "100+", "stat3_label": "Cities Covered", "stat3_value": "25+", "stat4_label": "Satisfaction Rate", "stat4_value": "99%", "content_type": 47, "hero_subtitle": "Building stronger communities through strategic partnerships and innovative collaborations.", "live_revision": null, "partner_items": [{"pk": 10, "name": "Full Stack Zone (Pvt) Ltd", "page": 63, "category": "Technology Partner", "location": "Islamabad, Pakistan", "sort_order": 0, "description": "Full Stack Zone is a leading software development company specializing in web and mobile applications. As the parent company of Resident eServices, they provide the technological backbone for all our solutions.", "established": "2016", "website_url": "https://fullstackzone.com"}, {"pk": 11, "name": "Smart Security Solutions", "page": 63, "category": "Security Partner", "location": "Lahore, Pakistan", "sort_order": 1, "description": "Providing cutting-edge security systems and integration services for residential communities. Their expertise enhances our visitor management and SOS emergency features.", "established": "2018", "website_url": ""}, {"pk": 12, "name": "DigiPay Systems", "page": 63, "category": "Payment Gateway Partner", "location": "Karachi, Pakistan", "sort_order": 2, "description": "A leading fintech company providing secure and reliable digital payment solutions. They power our e-payment integration, enabling seamless financial transactions for societies.", "established": "2019", "website_url": ""}], "section_title": "Our Trusted Partners", "show_in_menus": false, "cta_description": "Join our growing network of partners and help transform community management together.", "latest_revision": 46, "translation_key": "270ce204-a4ae-4602-a446-ff68a4689c34", "last_published_at": null, "first_published_at": null, "search_description": "Discover Resident E-Services' partner network across 25+ cities, backed by Full Stack Zone (Pvt) Ltd, payment gateways, and security providers.", "section_description": "We collaborate with industry leaders to deliver comprehensive community management solutions.", "wagtail_admin_comments": [], "has_unpublished_changes": true, "latest_revision_created_at": "2026-12-05T11:10:13.790Z"}	\N	63	1	47	1	Partners
 128	2026-12-24 19:21:00.390557+05	{"pk": 63, "live": true, "path": "000100010005", "slug": "partner", "depth": 3, "owner": null, "title": "Partners", "locale": 1, "locked": false, "expired": false, "alias_of": null, "numchild": 0, "url_path": "/home/partner/", "cta_title": "Become a Partner", "expire_at": null, "locked_at": null, "locked_by": null, "seo_title": "Partner Network & Alliances | Resident E-Services", "go_live_at": null, "hero_title": "Our Partners & Collaborations", "draft_title": "Partners", "stat1_label": "Active Partners", "stat1_value": "50+", "stat2_label": "Projects Completed", "stat2_value": "100+", "stat3_label": "Cities Covered", "stat3_value": "25+", "stat4_label": "Satisfaction Rate", "stat4_value": "99%", "content_type": 47, "hero_subtitle": "Building stronger communities through strategic partnerships and innovative collaborations.", "live_revision": 47, "partner_items": [{"pk": 10, "name": "Full Stack Zone (Pvt) Ltd", "page": 63, "category": "Technology Partner", "location": "Islamabad, Pakistan", "sort_order": 0, "description": "Full Stack Zone is a leading software development company specializing in web and mobile applications. As the parent company of Resident eServices, they provide the technological backbone for all our solutions.", "established": "2016", "website_url": "https://fullstackzone.com"}, {"pk": 11, "name": "Smart Security Solutions", "page": 63, "category": "Security Partner", "location": "Lahore, Pakistan", "sort_order": 1, "description": "Providing cutting-edge security systems and integration services for residential communities. Their expertise enhances our visitor management and SOS emergency features.", "established": "2018", "website_url": ""}, {"pk": 12, "name": "DigiPay Systems", "page": 63, "category": "Payment Gateway Partner", "location": "Karachi, Pakistan", "sort_order": 2, "description": "A leading fintech company providing secure and reliable digital payment solutions. They power our e-payment integration, enabling seamless financial transactions for societies.", "established": "2019", "website_url": ""}], "section_title": "Our Trusted Partners", "show_in_menus": false, "cta_description": "Join our growing network of partners and help transform community management together.", "latest_revision": 47, "translation_key": "270ce204-a4ae-4602-a446-ff68a4689c34", "last_published_at": "2026-12-05T11:10:25.626Z", "first_published_at": "2026-12-05T11:10:25.626Z", "search_description": "Discover the Resident E-Services partner network across 25+ cities, backed by Full Stack Zone (Pvt) Ltd to modernize gated communities worldwide.", "section_description": "We collaborate with industry leaders to deliver comprehensive community management solutions.", "wagtail_admin_comments": [], "has_unpublished_changes": false, "latest_revision_created_at": "2026-12-05T11:10:25.528Z"}	\N	63	\N	47	1	Partners
 49	2026-12-05 16:13:04.924832+05	{"pk": 64, "live": true, "path": "000100010006", "slug": "blog", "depth": 3, "intro": "Smart insights & practical solutions for modern community living.", "owner": null, "title": "Blog", "locale": 1, "locked": false, "expired": false, "alias_of": null, "numchild": 3, "url_path": "/home/blog/", "expire_at": null, "locked_at": null, "locked_by": null, "seo_title": "Smart Community & Society Management Insights", "go_live_at": null, "draft_title": "Blog", "content_type": 48, "live_revision": 35, "show_in_menus": false, "header_bg_image": 4, "latest_revision": 48, "translation_key": "efa01b8d-a677-466c-bf25-1ac9fd92cb71", "last_published_at": "2026-11-30T10:56:16.798Z", "first_published_at": "2026-08-22T14:28:12.035Z", "search_description": "Read expert guides on digital society billing, touchless QR visitor security, and modern housing society management automation in Pakistan.", "wagtail_admin_comments": [], "has_unpublished_changes": true, "latest_revision_created_at": "2026-12-05T11:12:46.641Z"}	\N	64	1	48	1	Blog
+127	2026-12-24 19:21:00.166051+05	{"pk": 62, "live": true, "path": "000100010004", "slug": "faqs", "depth": 3, "owner": null, "title": "FAQs", "locale": 1, "locked": false, "expired": false, "alias_of": null, "numchild": 0, "url_path": "/home/faqs/", "expire_at": null, "faq_items": [{"pk": 76, "page": 62, "answer": "Resident eServices is an all-in-one SaaS platform designed to streamline society and building management operations. It integrates complaint management, e-payments, visitor tracking, medical services, and more into a single digital solution.", "category": "General Information", "question": "What is Resident eServices?", "sort_order": 0, "category_slug": "general-information"}, {"pk": 77, "page": 62, "answer": "Our platform is designed for housing societies, building management companies, property administrators, and community associations of all sizes.", "category": "General Information", "question": "Who can use Resident eServices?", "sort_order": 1, "category_slug": "general-information"}, {"pk": 78, "page": 62, "answer": "Simply visit our Contact page or email us at info@residenteservices.com. Our team will assess your needs and provide a tailored quote.", "category": "General Information", "question": "How do I get a quote for my society?", "sort_order": 2, "category_slug": "general-information"}, {"pk": 79, "page": 62, "answer": "Yes, Resident eServices is a cloud-based platform accessible from anywhere. We currently serve communities across Pakistan and internationally.", "category": "General Information", "question": "Is Resident eServices available in my city?", "sort_order": 3, "category_slug": "general-information"}, {"pk": 80, "page": 62, "answer": "We offer a comprehensive, customizable solution with 12+ features, backed by 12+ years of industry experience and dedicated 24/7 support.", "category": "General Information", "question": "What makes Resident eServices different from other platforms?", "sort_order": 4, "category_slug": "general-information"}, {"pk": 81, "page": 62, "answer": "Our typical onboarding takes 1-2 weeks depending on the size of your society and the features you need. Our team handles the complete setup process.", "category": "Platform Setup", "question": "How long does the setup process take?", "sort_order": 5, "category_slug": "platform-setup"}, {"pk": 82, "page": 62, "answer": "No special hardware is required. Resident eServices is fully cloud-based and works on any device with an internet connection through a web browser or our mobile app.", "category": "Platform Setup", "question": "Do we need special hardware or software?", "sort_order": 6, "category_slug": "platform-setup"}, {"pk": 83, "page": 62, "answer": "Yes, we support bulk data import from Excel sheets and other formats. Our team will assist you with data migration during the onboarding process.", "category": "Platform Setup", "question": "Can we import existing resident data?", "sort_order": 7, "category_slug": "platform-setup"}, {"pk": 84, "page": 62, "answer": "Absolutely! We provide comprehensive training for all administrators and key staff members, along with detailed documentation and video tutorials.", "category": "Platform Setup", "question": "Is training provided for administrators?", "sort_order": 8, "category_slug": "platform-setup"}, {"pk": 85, "page": 62, "answer": "Yes, our platform is highly customizable. We tailor modules, workflows, and interfaces to match your society's unique requirements.", "category": "Platform Setup", "question": "Can the platform be customized for our specific needs?", "sort_order": 9, "category_slug": "platform-setup"}, {"pk": 86, "page": 62, "answer": "We offer flexible pricing plans based on the number of units and features needed. Contact us for a detailed pricing breakdown tailored to your community.", "category": "Account & Billing", "question": "What are the pricing plans?", "sort_order": 10, "category_slug": "account-billing"}, {"pk": 87, "page": 62, "answer": "Yes, we offer a demo and trial period so you can experience the platform before committing. Contact us to schedule your demo.", "category": "Account & Billing", "question": "Is there a free trial available?", "sort_order": 11, "category_slug": "account-billing"}, {"pk": 88, "page": 62, "answer": "All transactions are processed through bank-grade encrypted payment gateways, ensuring complete security for all financial operations.", "category": "Account & Billing", "question": "How secure are the payment processes?", "sort_order": 12, "category_slug": "account-billing"}, {"pk": 89, "page": 62, "answer": "Yes, residents can make all payments including maintenance fees, utility bills, and other charges directly through the platform using multiple payment methods.", "category": "Account & Billing", "question": "Can residents pay their dues online?", "sort_order": 13, "category_slug": "account-billing"}, {"pk": 90, "page": 62, "answer": "Setup fees vary based on the package and customization requirements. Contact our sales team for detailed pricing information.", "category": "Account & Billing", "question": "Are there any setup fees?", "sort_order": 14, "category_slug": "account-billing"}, {"pk": 91, "page": 62, "answer": "Our platform includes Complaint Management, E-Payments, Medical Services, SOS Emergency, Tenant Management, Visitor Management, Servant Management, Pet Registration, News & Announcements, Community Center, Resource Management, and Data-Driven Insights.", "category": "Features & Services", "question": "What features are included in the platform?", "sort_order": 15, "category_slug": "features-services"}, {"pk": 92, "page": 62, "answer": "Residents can easily lodge complaints through the app or web portal. Each complaint is tracked with a unique ticket number and routed to the appropriate department for resolution.", "category": "Features & Services", "question": "How does the complaint management system work?", "sort_order": 16, "category_slug": "features-services"}, {"pk": 93, "page": 62, "answer": "The SOS Emergency feature provides a panic button that residents can use in emergencies. It instantly alerts security and management, ensuring rapid response to critical situations.", "category": "Features & Services", "question": "What is the SOS Emergency feature?", "sort_order": 17, "category_slug": "features-services"}, {"pk": 94, "page": 62, "answer": "Yes, our Visitor Management module provides digital check-in/out, pre-approval for expected visitors, and real-time notifications to residents when their guests arrive.", "category": "Features & Services", "question": "Can we track visitors digitally?", "sort_order": 18, "category_slug": "features-services"}, {"pk": 95, "page": 62, "answer": "Absolutely! Our News & Announcements and Digital Communication Hub features enable management to broadcast important notices, updates, and events to all residents instantly.", "category": "Features & Services", "question": "Does the platform support community communication?", "sort_order": 19, "category_slug": "features-services"}, {"pk": 96, "page": 62, "answer": "We offer 24/7 technical support via email, phone, and live chat. Our dedicated support team is always ready to assist you with any issues.", "category": "Technical Support", "question": "What kind of support is available?", "sort_order": 20, "category_slug": "technical-support"}, {"pk": 97, "page": 62, "answer": "Yes, Resident eServices has a dedicated mobile app available for both iOS and Android devices, providing full functionality on the go.", "category": "Technical Support", "question": "Is the platform available on mobile devices?", "sort_order": 21, "category_slug": "technical-support"}, {"pk": 98, "page": 62, "answer": "We regularly release updates with new features, improvements, and security patches. All updates are automatically applied with zero downtime.", "category": "Technical Support", "question": "How often is the platform updated?", "sort_order": 22, "category_slug": "technical-support"}, {"pk": 99, "page": 62, "answer": "We employ industry-leading security measures including SSL encryption, regular backups, and secure cloud hosting to protect all your data.", "category": "Technical Support", "question": "Is my data safe and secure?", "sort_order": 23, "category_slug": "technical-support"}, {"pk": 100, "page": 62, "answer": "Our support team is available 24/7 to resolve any issues. We also provide a comprehensive knowledge base and video tutorials for self-help.", "category": "Technical Support", "question": "What if we encounter issues after setup?", "sort_order": 24, "category_slug": "technical-support"}], "faq_title": "Frequently Asked Questions", "locked_at": null, "locked_by": null, "seo_title": "Frequently Asked Questions | Resident E-Services", "go_live_at": null, "draft_title": "FAQs", "content_type": 45, "live_revision": 45, "show_in_menus": false, "sidebar_email": "info@residenteservices.com", "sidebar_phone": "", "faq_description": "Find answers to common questions about Resident eServices, features, and pricing.", "header_bg_image": 5, "latest_revision": 45, "sidebar_address": "Islamabad, Pakistan", "translation_key": "b26391f6-83dc-42a2-8e88-af3133344076", "last_published_at": "2026-12-05T11:05:50.167Z", "first_published_at": "2026-08-24T14:17:21.038Z", "search_description": "Find clear answers about Resident E-Services setup, automated society billing, QR visitor passes, SOS alerts, mobile app access, and ongoing support.", "wagtail_admin_comments": [], "has_unpublished_changes": false, "latest_revision_created_at": "2026-12-05T11:05:50.009Z"}	\N	62	\N	45	1	FAQs
 32	2026-11-30 14:41:58.802887+05	{"pk": 65, "body": "<h3>From Spreadsheets to Unified Cloud Platforms</h3>\\n<p>Modern housing societies and commercial complexes can no longer rely on scattered WhatsApp groups, paper registers, and disconnected spreadsheets. Residents expect the same digital convenience in their community that they experience in banking and e-commerce.</p>\\n<h3>Core Pillars of a Connected Society</h3>\\n<ul>\\n<li><strong>SLA-Tracked Complaint Management:</strong> Residents log maintenance issues with photos and track technician dispatch until resolution.</li>\\n<li><strong>24/7 SOS &amp; Medical Response:</strong> One-touch panic alerts notify the security control room with exact plot/unit coordinates in seconds.</li>\\n<li><strong>Centralized Communication Hub:</strong> Official announcements, mosque timings, and community center bookings reach every resident without noise.</li>\\n<li><strong>Data-Driven Executive Insights:</strong> Society committees get live dashboards covering collections, complaint SLAs, and gate traffic.</li>\\n</ul>\\n<p>Resident eServices brings all 12 essential modules together into one cohesive platform—empowering societies to operate with speed, safety, and transparency.</p>", "date": "2026-01-15", "live": true, "path": "0001000100060001", "slug": "the-future-of-smart-community-management", "depth": 4, "intro": "Discover how technology is transforming the way communities are managed and how smart solutions are enhancing resident experiences.", "owner": null, "title": "The Future of Smart Community Management", "author": "Resident eServices Team", "locale": 1, "locked": false, "expired": false, "alias_of": null, "numchild": 0, "url_path": "/home/blog/the-future-of-smart-community-management/", "expire_at": null, "locked_at": null, "locked_by": null, "seo_title": "", "go_live_at": null, "draft_title": "The Future of Smart Community Management", "content_type": 49, "live_revision": null, "show_in_menus": false, "header_bg_image": null, "latest_revision": null, "translation_key": "cb7af2a7-a722-4482-93dc-70d88815957a", "last_published_at": null, "first_published_at": null, "search_description": "", "wagtail_admin_comments": [], "has_unpublished_changes": false, "latest_revision_created_at": null}	\N	65	\N	49	1	The Future of Smart Community Management
 53	2026-12-22 17:14:29.850095+05	{"pk": 65, "body": "<h2>From Spreadsheets to Unified Cloud Platforms</h2>\\n<p>Modern housing societies and commercial complexes can no longer rely on scattered WhatsApp groups, paper registers, and disconnected spreadsheets. Residents expect the same digital convenience in their community that they experience in banking and e-commerce.</p>\\n<h2>Core Pillars of a Connected Society</h2>\\n<ul>\\n<li><strong>SLA-Tracked Complaint Management:</strong> Residents log maintenance issues with photos and track technician dispatch until resolution.</li>\\n<li><strong>24/7 SOS &amp; Medical Response:</strong> One-touch panic alerts notify the security control room with exact plot/unit coordinates in seconds.</li>\\n<li><strong>Centralized Communication Hub:</strong> Official announcements, mosque timings, and community center bookings reach every resident without noise.</li>\\n<li><strong>Data-Driven Executive Insights:</strong> Society committees get live dashboards covering collections, complaint SLAs, and gate traffic.</li>\\n</ul>\\n<p>Resident eServices brings all 12 essential modules together into one cohesive platform—empowering societies to operate with speed, safety, and transparency.</p>", "date": "2026-01-15", "live": true, "path": "0001000100060001", "slug": "the-future-of-smart-community-management", "depth": 4, "intro": "Discover how technology is transforming the way communities are managed and how smart solutions are enhancing resident experiences.", "owner": null, "title": "The Future of Smart Community Management", "author": "Resident eServices Team", "locale": 1, "locked": false, "expired": false, "alias_of": null, "numchild": 0, "url_path": "/home/blog/the-future-of-smart-community-management/", "expire_at": null, "locked_at": null, "locked_by": null, "seo_title": "", "go_live_at": null, "draft_title": "The Future of Smart Community Management", "content_type": 49, "live_revision": 32, "show_in_menus": false, "header_bg_image": null, "latest_revision": 32, "translation_key": "cb7af2a7-a722-4482-93dc-70d88815957a", "last_published_at": "2026-11-30T09:41:59.905Z", "first_published_at": "2026-11-30T09:41:59.905Z", "search_description": "", "wagtail_admin_comments": [], "has_unpublished_changes": false, "latest_revision_created_at": "2026-11-30T09:41:58.802Z"}	\N	65	\N	49	1	The Future of Smart Community Management
 130	2026-12-24 19:21:00.625127+05	{"pk": 65, "body": "<h2>From Spreadsheets to Unified Cloud Platforms</h2>\\n<p>Modern housing societies and commercial complexes can no longer rely on scattered WhatsApp groups, paper registers, and disconnected spreadsheets. Residents expect the same digital convenience in their community that they experience in banking and e-commerce.</p>\\n<h2>Core Pillars of a Connected Society</h2>\\n<ul>\\n<li><strong>SLA-Tracked Complaint Management:</strong> Residents log maintenance issues with photos and track technician dispatch until resolution.</li>\\n<li><strong>24/7 SOS &amp; Medical Response:</strong> One-touch panic alerts notify the security control room with exact plot/unit coordinates in seconds.</li>\\n<li><strong>Centralized Communication Hub:</strong> Official announcements, mosque timings, and community center bookings reach every resident without noise.</li>\\n<li><strong>Data-Driven Executive Insights:</strong> Society committees get live dashboards covering collections, complaint SLAs, and gate traffic.</li>\\n</ul>\\n<p>Resident eServices brings all 12 essential modules together into one cohesive platform—empowering societies to operate with speed, safety, and transparency.</p>", "date": "2026-01-15", "live": true, "path": "0001000100060001", "slug": "the-future-of-smart-community-management", "depth": 4, "intro": "Discover how technology is transforming the way communities are managed and how smart solutions are enhancing resident experiences.", "owner": null, "title": "The Future of Smart Community Management", "author": "Resident eServices Team", "locale": 1, "locked": false, "expired": false, "alias_of": null, "numchild": 0, "url_path": "/home/blog/the-future-of-smart-community-management/", "expire_at": null, "locked_at": null, "locked_by": null, "seo_title": "Future of Smart Community Management | Resident E-Services", "go_live_at": null, "draft_title": "The Future of Smart Community Management", "content_type": 49, "live_revision": 70, "show_in_menus": false, "header_bg_image": null, "latest_revision": 70, "translation_key": "cb7af2a7-a722-4482-93dc-70d88815957a", "last_published_at": "2026-12-23T09:16:56.081Z", "first_published_at": "2026-11-30T09:41:59.905Z", "search_description": "Explore how cloud SaaS, resident mobile apps, QR gate security, and automated billing are transforming modern housing societies and gated communities.", "wagtail_admin_comments": [], "has_unpublished_changes": false, "latest_revision_created_at": "2026-12-23T09:16:56.035Z"}	\N	65	\N	49	1	The Future of Smart Community Management
@@ -4527,7 +4176,7 @@ COPY public.wagtailcore_revision (id, created_at, content, approved_go_live_at, 
 
 
 --
--- Data for Name: wagtailcore_site; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: wagtailcore_site; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.wagtailcore_site (id, hostname, port, is_default_site, root_page_id, site_name) FROM stdin;
@@ -4536,7 +4185,7 @@ COPY public.wagtailcore_site (id, hostname, port, is_default_site, root_page_id,
 
 
 --
--- Data for Name: wagtailcore_task; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: wagtailcore_task; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.wagtailcore_task (id, name, active, content_type_id) FROM stdin;
@@ -4545,7 +4194,7 @@ COPY public.wagtailcore_task (id, name, active, content_type_id) FROM stdin;
 
 
 --
--- Data for Name: wagtailcore_taskstate; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: wagtailcore_taskstate; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.wagtailcore_taskstate (id, status, started_at, finished_at, content_type_id, revision_id, task_id, workflow_state_id, finished_by_id, comment) FROM stdin;
@@ -4553,7 +4202,7 @@ COPY public.wagtailcore_taskstate (id, status, started_at, finished_at, content_
 
 
 --
--- Data for Name: wagtailcore_uploadedfile; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: wagtailcore_uploadedfile; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.wagtailcore_uploadedfile (id, file, for_content_type_id, uploaded_by_user_id) FROM stdin;
@@ -4561,7 +4210,7 @@ COPY public.wagtailcore_uploadedfile (id, file, for_content_type_id, uploaded_by
 
 
 --
--- Data for Name: wagtailcore_workflow; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: wagtailcore_workflow; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.wagtailcore_workflow (id, name, active) FROM stdin;
@@ -4570,7 +4219,7 @@ COPY public.wagtailcore_workflow (id, name, active) FROM stdin;
 
 
 --
--- Data for Name: wagtailcore_workflowcontenttype; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: wagtailcore_workflowcontenttype; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.wagtailcore_workflowcontenttype (content_type_id, workflow_id) FROM stdin;
@@ -4578,7 +4227,7 @@ COPY public.wagtailcore_workflowcontenttype (content_type_id, workflow_id) FROM 
 
 
 --
--- Data for Name: wagtailcore_workflowpage; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: wagtailcore_workflowpage; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.wagtailcore_workflowpage (page_id, workflow_id) FROM stdin;
@@ -4587,7 +4236,7 @@ COPY public.wagtailcore_workflowpage (page_id, workflow_id) FROM stdin;
 
 
 --
--- Data for Name: wagtailcore_workflowstate; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: wagtailcore_workflowstate; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.wagtailcore_workflowstate (id, status, created_at, current_task_state_id, object_id, requested_by_id, workflow_id, content_type_id, base_content_type_id) FROM stdin;
@@ -4595,7 +4244,7 @@ COPY public.wagtailcore_workflowstate (id, status, created_at, current_task_stat
 
 
 --
--- Data for Name: wagtailcore_workflowtask; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: wagtailcore_workflowtask; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.wagtailcore_workflowtask (id, sort_order, task_id, workflow_id) FROM stdin;
@@ -4604,7 +4253,7 @@ COPY public.wagtailcore_workflowtask (id, sort_order, task_id, workflow_id) FROM
 
 
 --
--- Data for Name: wagtaildocs_document; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: wagtaildocs_document; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.wagtaildocs_document (id, title, file, created_at, uploaded_by_user_id, collection_id, file_size, file_hash) FROM stdin;
@@ -4612,7 +4261,7 @@ COPY public.wagtaildocs_document (id, title, file, created_at, uploaded_by_user_
 
 
 --
--- Data for Name: wagtailembeds_embed; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: wagtailembeds_embed; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.wagtailembeds_embed (id, url, max_width, type, html, title, author_name, provider_name, thumbnail_url, width, height, last_updated, hash, cache_until) FROM stdin;
@@ -4620,7 +4269,7 @@ COPY public.wagtailembeds_embed (id, url, max_width, type, html, title, author_n
 
 
 --
--- Data for Name: wagtailforms_formsubmission; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: wagtailforms_formsubmission; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.wagtailforms_formsubmission (id, form_data, submit_time, page_id) FROM stdin;
@@ -4628,7 +4277,7 @@ COPY public.wagtailforms_formsubmission (id, form_data, submit_time, page_id) FR
 
 
 --
--- Data for Name: wagtailimages_image; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: wagtailimages_image; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.wagtailimages_image (id, title, file, width, height, created_at, focal_point_x, focal_point_y, focal_point_width, focal_point_height, uploaded_by_user_id, file_size, collection_id, file_hash, description) FROM stdin;
@@ -4659,7 +4308,7 @@ COPY public.wagtailimages_image (id, title, file, width, height, created_at, foc
 
 
 --
--- Data for Name: wagtailimages_rendition; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: wagtailimages_rendition; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.wagtailimages_rendition (id, file, width, height, focal_point_key, filter_spec, image_id) FROM stdin;
@@ -4700,7 +4349,7 @@ COPY public.wagtailimages_rendition (id, file, width, height, focal_point_key, f
 
 
 --
--- Data for Name: wagtailredirects_redirect; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: wagtailredirects_redirect; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.wagtailredirects_redirect (id, old_path, is_permanent, redirect_link, redirect_page_id, site_id, automatically_created, created_at, redirect_page_route_path) FROM stdin;
@@ -4708,7 +4357,7 @@ COPY public.wagtailredirects_redirect (id, old_path, is_permanent, redirect_link
 
 
 --
--- Data for Name: wagtailsearch_indexentry; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: wagtailsearch_indexentry; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.wagtailsearch_indexentry (id, object_id, title_norm, content_type_id, autocomplete, title, body, title_text, body_text) FROM stdin;
@@ -4726,7 +4375,6 @@ COPY public.wagtailsearch_indexentry (id, object_id, title_norm, content_type_id
 44	47	3.8478260869565215	37	'features':1	'featur':1B		Features	
 53	56	1.9239130434782608	67	'pet':1 'registration':2	'pet':1B 'registr':2B		Pet Registration	
 49	52	1.9239130434782608	67	'management':2 'tenant':1	'manag':2B 'tenant':1B		Tenant Management	
-59	62	3.8478260869565215	45	'faqs':1	'faq':1B		FAQs	
 56	59	0.8125	67	'data':2 'data-driven':1 'driven':3 'insights':4	'data':2B 'data-driven':1B 'driven':3B 'insight':4B		Data-Driven Insights	
 45	48	1.9239130434782608	67	'complaint':1 'management':2	'complaint':1B 'manag':2B		Complaint Management	
 54	57	1.9239130434782608	67	'announcements':2 'news':1	'announc':2B 'news':1B		News & Announcements	
@@ -4738,6 +4386,7 @@ COPY public.wagtailsearch_indexentry (id, object_id, title_norm, content_type_id
 61	64	3.8478260869565215	48	'blog':1	'blog':1B		Blog	
 47	50	1.9239130434782608	67	'medical':1 'services':2	'medic':1B 'servic':2B		Medical Services	
 57	60	3.8478260869565215	40	'about':1 'us':2	'us':2B		About Us	
+59	62	3.8478260869565215	45	'faqs':1	'faq':1B		FAQs	
 71	2	0.5416666666666667	29	'feature':2 'feature-motion-img-v3':1 'img':4 'motion':3 'v3':5	'featur':2A 'feature-motion-img-v3':1A 'img':4A 'motion':3A 'v3':5A		feature-motion-img-v3	
 65	1	0.5217391304347826	29	'feature':2 'feature-motion-img-v3':1 'img':4 'motion':3 'v3':5	'featur':2A 'feature-motion-img-v3':1A 'img':4A 'motion':3A 'v3':5A		feature-motion-img-v3	
 125	8	0.5166666666666667	29	'202608252045':6 '2k':5 'app':3 'dashboard':4 'displaying':2 'tablet':1	'202608252045':6A '2k':5A 'app':3A 'dashboard':4A 'display':2A 'tablet':1A		Tablet_displaying_app_dashboard_2K_202608252045	
@@ -4762,7 +4411,7 @@ COPY public.wagtailsearch_indexentry (id, object_id, title_norm, content_type_id
 
 
 --
--- Data for Name: wagtailusers_userprofile; Type: TABLE DATA; Schema: public; Owner: -
+-- Data for Name: wagtailusers_userprofile; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.wagtailusers_userprofile (id, submitted_notifications, approved_notifications, rejected_notifications, user_id, preferred_language, current_time_zone, avatar, updated_comments_notifications, dismissibles, theme, density, contrast, keyboard_shortcuts) FROM stdin;
@@ -4770,469 +4419,469 @@ COPY public.wagtailusers_userprofile (id, submitted_notifications, approved_noti
 
 
 --
--- Name: about_aboutbenefititem_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: about_aboutbenefititem_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.about_aboutbenefititem_id_seq', 16, true);
 
 
 --
--- Name: about_aboutcapabilityitem_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: about_aboutcapabilityitem_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.about_aboutcapabilityitem_id_seq', 1, false);
 
 
 --
--- Name: about_aboutfacilityitem_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: about_aboutfacilityitem_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.about_aboutfacilityitem_id_seq', 24, true);
 
 
 --
--- Name: about_aboutfaqitem_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: about_aboutfaqitem_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.about_aboutfaqitem_id_seq', 1, false);
 
 
 --
--- Name: about_aboutsolutionfeatureitem_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: about_aboutsolutionfeatureitem_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.about_aboutsolutionfeatureitem_id_seq', 1, false);
 
 
 --
--- Name: about_abouttestimonialitem_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: about_abouttestimonialitem_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.about_abouttestimonialitem_id_seq', 16, true);
 
 
 --
--- Name: auth_group_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: auth_group_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.auth_group_id_seq', 2, true);
 
 
 --
--- Name: auth_group_permissions_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: auth_group_permissions_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.auth_group_permissions_id_seq', 18, true);
 
 
 --
--- Name: auth_permission_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: auth_permission_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.auth_permission_id_seq', 295, true);
 
 
 --
--- Name: auth_user_groups_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: auth_user_groups_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.auth_user_groups_id_seq', 1, false);
 
 
 --
--- Name: auth_user_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: auth_user_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.auth_user_id_seq', 1, true);
 
 
 --
--- Name: auth_user_user_permissions_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: auth_user_user_permissions_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.auth_user_user_permissions_id_seq', 1, false);
 
 
 --
--- Name: contact_contactformsubmission_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: contact_contactformsubmission_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.contact_contactformsubmission_id_seq', 15, true);
 
 
 --
--- Name: contact_contactlocation_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: contact_contactlocation_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.contact_contactlocation_id_seq', 1, false);
 
 
 --
--- Name: django_admin_log_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: django_admin_log_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.django_admin_log_id_seq', 1, false);
 
 
 --
--- Name: django_content_type_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: django_content_type_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.django_content_type_id_seq', 73, true);
 
 
 --
--- Name: django_migrations_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: django_migrations_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.django_migrations_id_seq', 244, true);
+SELECT pg_catalog.setval('public.django_migrations_id_seq', 245, true);
 
 
 --
--- Name: faqs_faqitem_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: faqs_faqitem_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.faqs_faqitem_id_seq', 100, true);
 
 
 --
--- Name: features_featurebenefititem_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: features_featurebenefititem_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.features_featurebenefititem_id_seq', 76, true);
 
 
 --
--- Name: features_featureflowstep_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: features_featureflowstep_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.features_featureflowstep_id_seq', 157, true);
 
 
 --
--- Name: home_globalsettings_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: home_globalsettings_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.home_globalsettings_id_seq', 1, false);
 
 
 --
--- Name: home_homebenefititem_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: home_homebenefititem_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.home_homebenefititem_id_seq', 16, true);
 
 
 --
--- Name: home_homefacilityitem_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: home_homefacilityitem_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.home_homefacilityitem_id_seq', 24, true);
 
 
 --
--- Name: home_homefaqitem_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: home_homefaqitem_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.home_homefaqitem_id_seq', 20, true);
 
 
 --
--- Name: home_homefeatureitem_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: home_homefeatureitem_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.home_homefeatureitem_id_seq', 24, true);
 
 
 --
--- Name: home_hometestimonialitem_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: home_hometestimonialitem_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.home_hometestimonialitem_id_seq', 16, true);
 
 
 --
--- Name: home_homeworkfacilityitem_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: home_homeworkfacilityitem_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.home_homeworkfacilityitem_id_seq', 1, false);
 
 
 --
--- Name: partner_partneritem_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: partner_partneritem_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.partner_partneritem_id_seq', 12, true);
 
 
 --
--- Name: taggit_tag_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: taggit_tag_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.taggit_tag_id_seq', 1, false);
 
 
 --
--- Name: taggit_taggeditem_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: taggit_taggeditem_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.taggit_taggeditem_id_seq', 1, false);
 
 
 --
--- Name: wagtailadmin_admin_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: wagtailadmin_admin_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.wagtailadmin_admin_id_seq', 1, false);
 
 
 --
--- Name: wagtailadmin_editingsession_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: wagtailadmin_editingsession_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.wagtailadmin_editingsession_id_seq', 34, true);
 
 
 --
--- Name: wagtailadmin_formstate_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: wagtailadmin_formstate_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.wagtailadmin_formstate_id_seq', 1, false);
 
 
 --
--- Name: wagtailcore_collection_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: wagtailcore_collection_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.wagtailcore_collection_id_seq', 1, true);
 
 
 --
--- Name: wagtailcore_collectionviewrestriction_groups_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: wagtailcore_collectionviewrestriction_groups_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.wagtailcore_collectionviewrestriction_groups_id_seq', 1, false);
 
 
 --
--- Name: wagtailcore_collectionviewrestriction_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: wagtailcore_collectionviewrestriction_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.wagtailcore_collectionviewrestriction_id_seq', 1, false);
 
 
 --
--- Name: wagtailcore_comment_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: wagtailcore_comment_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.wagtailcore_comment_id_seq', 1, false);
 
 
 --
--- Name: wagtailcore_commentreply_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: wagtailcore_commentreply_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.wagtailcore_commentreply_id_seq', 1, false);
 
 
 --
--- Name: wagtailcore_groupapprovaltask_groups_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: wagtailcore_groupapprovaltask_groups_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.wagtailcore_groupapprovaltask_groups_id_seq', 1, true);
 
 
 --
--- Name: wagtailcore_groupcollectionpermission_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: wagtailcore_groupcollectionpermission_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.wagtailcore_groupcollectionpermission_id_seq', 12, true);
 
 
 --
--- Name: wagtailcore_grouppagepermission_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: wagtailcore_grouppagepermission_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.wagtailcore_grouppagepermission_id_seq', 7, true);
 
 
 --
--- Name: wagtailcore_groupsitepermission_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: wagtailcore_groupsitepermission_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.wagtailcore_groupsitepermission_id_seq', 1, false);
 
 
 --
--- Name: wagtailcore_locale_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: wagtailcore_locale_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.wagtailcore_locale_id_seq', 1, true);
 
 
 --
--- Name: wagtailcore_modellogentry_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: wagtailcore_modellogentry_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.wagtailcore_modellogentry_id_seq', 1, false);
 
 
 --
--- Name: wagtailcore_page_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: wagtailcore_page_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.wagtailcore_page_id_seq', 68, true);
 
 
 --
--- Name: wagtailcore_pagelogentry_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: wagtailcore_pagelogentry_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.wagtailcore_pagelogentry_id_seq', 280, true);
 
 
 --
--- Name: wagtailcore_pagerevision_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: wagtailcore_pagerevision_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.wagtailcore_pagerevision_id_seq', 133, true);
+SELECT pg_catalog.setval('public.wagtailcore_pagerevision_id_seq', 134, true);
 
 
 --
--- Name: wagtailcore_pagesubscription_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: wagtailcore_pagesubscription_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.wagtailcore_pagesubscription_id_seq', 8, true);
 
 
 --
--- Name: wagtailcore_pageviewrestriction_groups_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: wagtailcore_pageviewrestriction_groups_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.wagtailcore_pageviewrestriction_groups_id_seq', 1, false);
 
 
 --
--- Name: wagtailcore_pageviewrestriction_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: wagtailcore_pageviewrestriction_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.wagtailcore_pageviewrestriction_id_seq', 1, false);
 
 
 --
--- Name: wagtailcore_referenceindex_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: wagtailcore_referenceindex_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.wagtailcore_referenceindex_id_seq', 53, true);
 
 
 --
--- Name: wagtailcore_site_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: wagtailcore_site_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.wagtailcore_site_id_seq', 5, true);
 
 
 --
--- Name: wagtailcore_task_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: wagtailcore_task_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.wagtailcore_task_id_seq', 1, true);
 
 
 --
--- Name: wagtailcore_taskstate_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: wagtailcore_taskstate_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.wagtailcore_taskstate_id_seq', 1, false);
 
 
 --
--- Name: wagtailcore_uploadedfile_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: wagtailcore_uploadedfile_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.wagtailcore_uploadedfile_id_seq', 1, false);
 
 
 --
--- Name: wagtailcore_workflow_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: wagtailcore_workflow_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.wagtailcore_workflow_id_seq', 1, true);
 
 
 --
--- Name: wagtailcore_workflowstate_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: wagtailcore_workflowstate_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.wagtailcore_workflowstate_id_seq', 1, false);
 
 
 --
--- Name: wagtailcore_workflowtask_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: wagtailcore_workflowtask_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.wagtailcore_workflowtask_id_seq', 1, true);
 
 
 --
--- Name: wagtaildocs_document_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: wagtaildocs_document_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.wagtaildocs_document_id_seq', 1, false);
 
 
 --
--- Name: wagtailembeds_embed_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: wagtailembeds_embed_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.wagtailembeds_embed_id_seq', 1, false);
 
 
 --
--- Name: wagtailforms_formsubmission_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: wagtailforms_formsubmission_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.wagtailforms_formsubmission_id_seq', 1, false);
 
 
 --
--- Name: wagtailimages_image_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: wagtailimages_image_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.wagtailimages_image_id_seq', 23, true);
 
 
 --
--- Name: wagtailimages_rendition_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: wagtailimages_rendition_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.wagtailimages_rendition_id_seq', 33, true);
 
 
 --
--- Name: wagtailredirects_redirect_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: wagtailredirects_redirect_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.wagtailredirects_redirect_id_seq', 1, false);
 
 
 --
--- Name: wagtailsearch_indexentry_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: wagtailsearch_indexentry_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.wagtailsearch_indexentry_id_seq', 357, true);
+SELECT pg_catalog.setval('public.wagtailsearch_indexentry_id_seq', 360, true);
 
 
 --
--- Name: wagtailusers_userprofile_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+-- Name: wagtailusers_userprofile_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.wagtailusers_userprofile_id_seq', 1, false);
 
 
 --
--- Name: about_aboutbenefititem about_aboutbenefititem_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: about_aboutbenefititem about_aboutbenefititem_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.about_aboutbenefititem
@@ -5240,7 +4889,7 @@ ALTER TABLE ONLY public.about_aboutbenefititem
 
 
 --
--- Name: about_aboutcapabilityitem about_aboutcapabilityitem_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: about_aboutcapabilityitem about_aboutcapabilityitem_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.about_aboutcapabilityitem
@@ -5248,7 +4897,7 @@ ALTER TABLE ONLY public.about_aboutcapabilityitem
 
 
 --
--- Name: about_aboutfacilityitem about_aboutfacilityitem_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: about_aboutfacilityitem about_aboutfacilityitem_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.about_aboutfacilityitem
@@ -5256,7 +4905,7 @@ ALTER TABLE ONLY public.about_aboutfacilityitem
 
 
 --
--- Name: about_aboutfaqitem about_aboutfaqitem_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: about_aboutfaqitem about_aboutfaqitem_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.about_aboutfaqitem
@@ -5264,7 +4913,7 @@ ALTER TABLE ONLY public.about_aboutfaqitem
 
 
 --
--- Name: about_aboutpage about_aboutpage_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: about_aboutpage about_aboutpage_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.about_aboutpage
@@ -5272,7 +4921,7 @@ ALTER TABLE ONLY public.about_aboutpage
 
 
 --
--- Name: about_aboutsolutionfeatureitem about_aboutsolutionfeatureitem_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: about_aboutsolutionfeatureitem about_aboutsolutionfeatureitem_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.about_aboutsolutionfeatureitem
@@ -5280,7 +4929,7 @@ ALTER TABLE ONLY public.about_aboutsolutionfeatureitem
 
 
 --
--- Name: about_abouttestimonialitem about_abouttestimonialitem_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: about_abouttestimonialitem about_abouttestimonialitem_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.about_abouttestimonialitem
@@ -5288,7 +4937,7 @@ ALTER TABLE ONLY public.about_abouttestimonialitem
 
 
 --
--- Name: auth_group auth_group_name_key; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: auth_group auth_group_name_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.auth_group
@@ -5296,7 +4945,7 @@ ALTER TABLE ONLY public.auth_group
 
 
 --
--- Name: auth_group_permissions auth_group_permissions_group_id_permission_id_0cd325b0_uniq; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: auth_group_permissions auth_group_permissions_group_id_permission_id_0cd325b0_uniq; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.auth_group_permissions
@@ -5304,7 +4953,7 @@ ALTER TABLE ONLY public.auth_group_permissions
 
 
 --
--- Name: auth_group_permissions auth_group_permissions_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: auth_group_permissions auth_group_permissions_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.auth_group_permissions
@@ -5312,7 +4961,7 @@ ALTER TABLE ONLY public.auth_group_permissions
 
 
 --
--- Name: auth_group auth_group_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: auth_group auth_group_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.auth_group
@@ -5320,7 +4969,7 @@ ALTER TABLE ONLY public.auth_group
 
 
 --
--- Name: auth_permission auth_permission_content_type_id_codename_01ab375a_uniq; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: auth_permission auth_permission_content_type_id_codename_01ab375a_uniq; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.auth_permission
@@ -5328,7 +4977,7 @@ ALTER TABLE ONLY public.auth_permission
 
 
 --
--- Name: auth_permission auth_permission_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: auth_permission auth_permission_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.auth_permission
@@ -5336,7 +4985,7 @@ ALTER TABLE ONLY public.auth_permission
 
 
 --
--- Name: auth_user_groups auth_user_groups_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: auth_user_groups auth_user_groups_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.auth_user_groups
@@ -5344,7 +4993,7 @@ ALTER TABLE ONLY public.auth_user_groups
 
 
 --
--- Name: auth_user_groups auth_user_groups_user_id_group_id_94350c0c_uniq; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: auth_user_groups auth_user_groups_user_id_group_id_94350c0c_uniq; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.auth_user_groups
@@ -5352,7 +5001,7 @@ ALTER TABLE ONLY public.auth_user_groups
 
 
 --
--- Name: auth_user auth_user_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: auth_user auth_user_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.auth_user
@@ -5360,7 +5009,7 @@ ALTER TABLE ONLY public.auth_user
 
 
 --
--- Name: auth_user_user_permissions auth_user_user_permissions_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: auth_user_user_permissions auth_user_user_permissions_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.auth_user_user_permissions
@@ -5368,7 +5017,7 @@ ALTER TABLE ONLY public.auth_user_user_permissions
 
 
 --
--- Name: auth_user_user_permissions auth_user_user_permissions_user_id_permission_id_14a6b632_uniq; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: auth_user_user_permissions auth_user_user_permissions_user_id_permission_id_14a6b632_uniq; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.auth_user_user_permissions
@@ -5376,7 +5025,7 @@ ALTER TABLE ONLY public.auth_user_user_permissions
 
 
 --
--- Name: auth_user auth_user_username_key; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: auth_user auth_user_username_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.auth_user
@@ -5384,7 +5033,7 @@ ALTER TABLE ONLY public.auth_user
 
 
 --
--- Name: blog_blogindexpage blog_blogindexpage_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: blog_blogindexpage blog_blogindexpage_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.blog_blogindexpage
@@ -5392,7 +5041,7 @@ ALTER TABLE ONLY public.blog_blogindexpage
 
 
 --
--- Name: blog_blogpage blog_blogpage_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: blog_blogpage blog_blogpage_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.blog_blogpage
@@ -5400,7 +5049,7 @@ ALTER TABLE ONLY public.blog_blogpage
 
 
 --
--- Name: contact_contactformsubmission contact_contactformsubmission_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: contact_contactformsubmission contact_contactformsubmission_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.contact_contactformsubmission
@@ -5408,7 +5057,7 @@ ALTER TABLE ONLY public.contact_contactformsubmission
 
 
 --
--- Name: contact_contactlocation contact_contactlocation_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: contact_contactlocation contact_contactlocation_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.contact_contactlocation
@@ -5416,7 +5065,7 @@ ALTER TABLE ONLY public.contact_contactlocation
 
 
 --
--- Name: contact_contactpage contact_contactpage_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: contact_contactpage contact_contactpage_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.contact_contactpage
@@ -5424,7 +5073,7 @@ ALTER TABLE ONLY public.contact_contactpage
 
 
 --
--- Name: django_admin_log django_admin_log_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: django_admin_log django_admin_log_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.django_admin_log
@@ -5432,7 +5081,7 @@ ALTER TABLE ONLY public.django_admin_log
 
 
 --
--- Name: django_content_type django_content_type_app_label_model_76bd3d3b_uniq; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: django_content_type django_content_type_app_label_model_76bd3d3b_uniq; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.django_content_type
@@ -5440,7 +5089,7 @@ ALTER TABLE ONLY public.django_content_type
 
 
 --
--- Name: django_content_type django_content_type_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: django_content_type django_content_type_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.django_content_type
@@ -5448,7 +5097,7 @@ ALTER TABLE ONLY public.django_content_type
 
 
 --
--- Name: django_migrations django_migrations_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: django_migrations django_migrations_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.django_migrations
@@ -5456,7 +5105,7 @@ ALTER TABLE ONLY public.django_migrations
 
 
 --
--- Name: django_session django_session_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: django_session django_session_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.django_session
@@ -5464,7 +5113,7 @@ ALTER TABLE ONLY public.django_session
 
 
 --
--- Name: faqs_faqitem faqs_faqitem_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: faqs_faqitem faqs_faqitem_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.faqs_faqitem
@@ -5472,7 +5121,7 @@ ALTER TABLE ONLY public.faqs_faqitem
 
 
 --
--- Name: faqs_faqpage faqs_faqpage_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: faqs_faqpage faqs_faqpage_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.faqs_faqpage
@@ -5480,7 +5129,7 @@ ALTER TABLE ONLY public.faqs_faqpage
 
 
 --
--- Name: features_featurebenefititem features_featurebenefititem_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: features_featurebenefititem features_featurebenefititem_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.features_featurebenefititem
@@ -5488,7 +5137,7 @@ ALTER TABLE ONLY public.features_featurebenefititem
 
 
 --
--- Name: features_featuredetailpage features_featuredetailpage_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: features_featuredetailpage features_featuredetailpage_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.features_featuredetailpage
@@ -5496,7 +5145,7 @@ ALTER TABLE ONLY public.features_featuredetailpage
 
 
 --
--- Name: features_featureflowstep features_featureflowstep_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: features_featureflowstep features_featureflowstep_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.features_featureflowstep
@@ -5504,7 +5153,7 @@ ALTER TABLE ONLY public.features_featureflowstep
 
 
 --
--- Name: features_featurepage features_featurepage_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: features_featurepage features_featurepage_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.features_featurepage
@@ -5512,7 +5161,7 @@ ALTER TABLE ONLY public.features_featurepage
 
 
 --
--- Name: home_globalsettings home_globalsettings_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: home_globalsettings home_globalsettings_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.home_globalsettings
@@ -5520,7 +5169,7 @@ ALTER TABLE ONLY public.home_globalsettings
 
 
 --
--- Name: home_globalsettings home_globalsettings_site_id_key; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: home_globalsettings home_globalsettings_site_id_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.home_globalsettings
@@ -5528,7 +5177,7 @@ ALTER TABLE ONLY public.home_globalsettings
 
 
 --
--- Name: home_homebenefititem home_homebenefititem_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: home_homebenefititem home_homebenefititem_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.home_homebenefititem
@@ -5536,7 +5185,7 @@ ALTER TABLE ONLY public.home_homebenefititem
 
 
 --
--- Name: home_homefacilityitem home_homefacilityitem_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: home_homefacilityitem home_homefacilityitem_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.home_homefacilityitem
@@ -5544,7 +5193,7 @@ ALTER TABLE ONLY public.home_homefacilityitem
 
 
 --
--- Name: home_homefaqitem home_homefaqitem_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: home_homefaqitem home_homefaqitem_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.home_homefaqitem
@@ -5552,7 +5201,7 @@ ALTER TABLE ONLY public.home_homefaqitem
 
 
 --
--- Name: home_homefeatureitem home_homefeatureitem_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: home_homefeatureitem home_homefeatureitem_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.home_homefeatureitem
@@ -5560,7 +5209,7 @@ ALTER TABLE ONLY public.home_homefeatureitem
 
 
 --
--- Name: home_homepage home_homepage_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: home_homepage home_homepage_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.home_homepage
@@ -5568,7 +5217,7 @@ ALTER TABLE ONLY public.home_homepage
 
 
 --
--- Name: home_hometestimonialitem home_hometestimonialitem_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: home_hometestimonialitem home_hometestimonialitem_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.home_hometestimonialitem
@@ -5576,7 +5225,7 @@ ALTER TABLE ONLY public.home_hometestimonialitem
 
 
 --
--- Name: home_homeworkfacilityitem home_homeworkfacilityitem_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: home_homeworkfacilityitem home_homeworkfacilityitem_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.home_homeworkfacilityitem
@@ -5584,7 +5233,7 @@ ALTER TABLE ONLY public.home_homeworkfacilityitem
 
 
 --
--- Name: partner_partneritem partner_partneritem_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: partner_partneritem partner_partneritem_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.partner_partneritem
@@ -5592,7 +5241,7 @@ ALTER TABLE ONLY public.partner_partneritem
 
 
 --
--- Name: partner_partnerpage partner_partnerpage_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: partner_partnerpage partner_partnerpage_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.partner_partnerpage
@@ -5600,7 +5249,7 @@ ALTER TABLE ONLY public.partner_partnerpage
 
 
 --
--- Name: taggit_tag taggit_tag_name_key; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: taggit_tag taggit_tag_name_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.taggit_tag
@@ -5608,7 +5257,7 @@ ALTER TABLE ONLY public.taggit_tag
 
 
 --
--- Name: taggit_tag taggit_tag_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: taggit_tag taggit_tag_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.taggit_tag
@@ -5616,7 +5265,7 @@ ALTER TABLE ONLY public.taggit_tag
 
 
 --
--- Name: taggit_tag taggit_tag_slug_key; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: taggit_tag taggit_tag_slug_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.taggit_tag
@@ -5624,7 +5273,7 @@ ALTER TABLE ONLY public.taggit_tag
 
 
 --
--- Name: taggit_taggeditem taggit_taggeditem_content_type_id_object_id_tag_id_4bb97a8e_uni; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: taggit_taggeditem taggit_taggeditem_content_type_id_object_id_tag_id_4bb97a8e_uni; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.taggit_taggeditem
@@ -5632,7 +5281,7 @@ ALTER TABLE ONLY public.taggit_taggeditem
 
 
 --
--- Name: taggit_taggeditem taggit_taggeditem_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: taggit_taggeditem taggit_taggeditem_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.taggit_taggeditem
@@ -5640,7 +5289,7 @@ ALTER TABLE ONLY public.taggit_taggeditem
 
 
 --
--- Name: wagtailcore_grouppagepermission unique_permission; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_grouppagepermission unique_permission; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_grouppagepermission
@@ -5648,7 +5297,7 @@ ALTER TABLE ONLY public.wagtailcore_grouppagepermission
 
 
 --
--- Name: wagtailadmin_admin wagtailadmin_admin_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailadmin_admin wagtailadmin_admin_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailadmin_admin
@@ -5656,7 +5305,7 @@ ALTER TABLE ONLY public.wagtailadmin_admin
 
 
 --
--- Name: wagtailadmin_editingsession wagtailadmin_editingsession_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailadmin_editingsession wagtailadmin_editingsession_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailadmin_editingsession
@@ -5664,7 +5313,7 @@ ALTER TABLE ONLY public.wagtailadmin_editingsession
 
 
 --
--- Name: wagtailadmin_formstate wagtailadmin_formstate_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailadmin_formstate wagtailadmin_formstate_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailadmin_formstate
@@ -5672,7 +5321,7 @@ ALTER TABLE ONLY public.wagtailadmin_formstate
 
 
 --
--- Name: wagtailcore_collection wagtailcore_collection_path_key; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_collection wagtailcore_collection_path_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_collection
@@ -5680,7 +5329,7 @@ ALTER TABLE ONLY public.wagtailcore_collection
 
 
 --
--- Name: wagtailcore_collection wagtailcore_collection_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_collection wagtailcore_collection_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_collection
@@ -5688,7 +5337,7 @@ ALTER TABLE ONLY public.wagtailcore_collection
 
 
 --
--- Name: wagtailcore_collectionviewrestriction_groups wagtailcore_collectionvi_collectionviewrestrictio_988995ae_uniq; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_collectionviewrestriction_groups wagtailcore_collectionvi_collectionviewrestrictio_988995ae_uniq; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_collectionviewrestriction_groups
@@ -5696,7 +5345,7 @@ ALTER TABLE ONLY public.wagtailcore_collectionviewrestriction_groups
 
 
 --
--- Name: wagtailcore_collectionviewrestriction_groups wagtailcore_collectionviewrestriction_groups_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_collectionviewrestriction_groups wagtailcore_collectionviewrestriction_groups_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_collectionviewrestriction_groups
@@ -5704,7 +5353,7 @@ ALTER TABLE ONLY public.wagtailcore_collectionviewrestriction_groups
 
 
 --
--- Name: wagtailcore_collectionviewrestriction wagtailcore_collectionviewrestriction_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_collectionviewrestriction wagtailcore_collectionviewrestriction_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_collectionviewrestriction
@@ -5712,7 +5361,7 @@ ALTER TABLE ONLY public.wagtailcore_collectionviewrestriction
 
 
 --
--- Name: wagtailcore_comment wagtailcore_comment_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_comment wagtailcore_comment_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_comment
@@ -5720,7 +5369,7 @@ ALTER TABLE ONLY public.wagtailcore_comment
 
 
 --
--- Name: wagtailcore_commentreply wagtailcore_commentreply_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_commentreply wagtailcore_commentreply_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_commentreply
@@ -5728,7 +5377,7 @@ ALTER TABLE ONLY public.wagtailcore_commentreply
 
 
 --
--- Name: wagtailcore_groupapprovaltask_groups wagtailcore_groupapprova_groupapprovaltask_id_gro_bb5ee7eb_uniq; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_groupapprovaltask_groups wagtailcore_groupapprova_groupapprovaltask_id_gro_bb5ee7eb_uniq; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_groupapprovaltask_groups
@@ -5736,7 +5385,7 @@ ALTER TABLE ONLY public.wagtailcore_groupapprovaltask_groups
 
 
 --
--- Name: wagtailcore_groupapprovaltask_groups wagtailcore_groupapprovaltask_groups_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_groupapprovaltask_groups wagtailcore_groupapprovaltask_groups_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_groupapprovaltask_groups
@@ -5744,7 +5393,7 @@ ALTER TABLE ONLY public.wagtailcore_groupapprovaltask_groups
 
 
 --
--- Name: wagtailcore_groupapprovaltask wagtailcore_groupapprovaltask_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_groupapprovaltask wagtailcore_groupapprovaltask_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_groupapprovaltask
@@ -5752,7 +5401,7 @@ ALTER TABLE ONLY public.wagtailcore_groupapprovaltask
 
 
 --
--- Name: wagtailcore_groupcollectionpermission wagtailcore_groupcollect_group_id_collection_id_p_a21cefe9_uniq; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_groupcollectionpermission wagtailcore_groupcollect_group_id_collection_id_p_a21cefe9_uniq; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_groupcollectionpermission
@@ -5760,7 +5409,7 @@ ALTER TABLE ONLY public.wagtailcore_groupcollectionpermission
 
 
 --
--- Name: wagtailcore_groupcollectionpermission wagtailcore_groupcollectionpermission_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_groupcollectionpermission wagtailcore_groupcollectionpermission_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_groupcollectionpermission
@@ -5768,7 +5417,7 @@ ALTER TABLE ONLY public.wagtailcore_groupcollectionpermission
 
 
 --
--- Name: wagtailcore_grouppagepermission wagtailcore_grouppagepermission_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_grouppagepermission wagtailcore_grouppagepermission_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_grouppagepermission
@@ -5776,7 +5425,7 @@ ALTER TABLE ONLY public.wagtailcore_grouppagepermission
 
 
 --
--- Name: wagtailcore_groupsitepermission wagtailcore_groupsiteper_group_id_site_id_permiss_a58ee30d_uniq; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_groupsitepermission wagtailcore_groupsiteper_group_id_site_id_permiss_a58ee30d_uniq; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_groupsitepermission
@@ -5784,7 +5433,7 @@ ALTER TABLE ONLY public.wagtailcore_groupsitepermission
 
 
 --
--- Name: wagtailcore_groupsitepermission wagtailcore_groupsitepermission_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_groupsitepermission wagtailcore_groupsitepermission_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_groupsitepermission
@@ -5792,7 +5441,7 @@ ALTER TABLE ONLY public.wagtailcore_groupsitepermission
 
 
 --
--- Name: wagtailcore_locale wagtailcore_locale_language_code_key; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_locale wagtailcore_locale_language_code_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_locale
@@ -5800,7 +5449,7 @@ ALTER TABLE ONLY public.wagtailcore_locale
 
 
 --
--- Name: wagtailcore_locale wagtailcore_locale_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_locale wagtailcore_locale_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_locale
@@ -5808,7 +5457,7 @@ ALTER TABLE ONLY public.wagtailcore_locale
 
 
 --
--- Name: wagtailcore_modellogentry wagtailcore_modellogentry_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_modellogentry wagtailcore_modellogentry_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_modellogentry
@@ -5816,7 +5465,7 @@ ALTER TABLE ONLY public.wagtailcore_modellogentry
 
 
 --
--- Name: wagtailcore_page wagtailcore_page_path_key; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_page wagtailcore_page_path_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_page
@@ -5824,7 +5473,7 @@ ALTER TABLE ONLY public.wagtailcore_page
 
 
 --
--- Name: wagtailcore_page wagtailcore_page_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_page wagtailcore_page_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_page
@@ -5832,7 +5481,7 @@ ALTER TABLE ONLY public.wagtailcore_page
 
 
 --
--- Name: wagtailcore_page wagtailcore_page_translation_key_locale_id_9b041bad_uniq; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_page wagtailcore_page_translation_key_locale_id_9b041bad_uniq; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_page
@@ -5840,7 +5489,7 @@ ALTER TABLE ONLY public.wagtailcore_page
 
 
 --
--- Name: wagtailcore_pagelogentry wagtailcore_pagelogentry_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_pagelogentry wagtailcore_pagelogentry_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_pagelogentry
@@ -5848,7 +5497,7 @@ ALTER TABLE ONLY public.wagtailcore_pagelogentry
 
 
 --
--- Name: wagtailcore_revision wagtailcore_pagerevision_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_revision wagtailcore_pagerevision_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_revision
@@ -5856,7 +5505,7 @@ ALTER TABLE ONLY public.wagtailcore_revision
 
 
 --
--- Name: wagtailcore_pagesubscription wagtailcore_pagesubscription_page_id_user_id_0cef73ed_uniq; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_pagesubscription wagtailcore_pagesubscription_page_id_user_id_0cef73ed_uniq; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_pagesubscription
@@ -5864,7 +5513,7 @@ ALTER TABLE ONLY public.wagtailcore_pagesubscription
 
 
 --
--- Name: wagtailcore_pagesubscription wagtailcore_pagesubscription_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_pagesubscription wagtailcore_pagesubscription_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_pagesubscription
@@ -5872,7 +5521,7 @@ ALTER TABLE ONLY public.wagtailcore_pagesubscription
 
 
 --
--- Name: wagtailcore_pageviewrestriction_groups wagtailcore_pageviewrest_pageviewrestriction_id_g_d23f80bb_uniq; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_pageviewrestriction_groups wagtailcore_pageviewrest_pageviewrestriction_id_g_d23f80bb_uniq; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_pageviewrestriction_groups
@@ -5880,7 +5529,7 @@ ALTER TABLE ONLY public.wagtailcore_pageviewrestriction_groups
 
 
 --
--- Name: wagtailcore_pageviewrestriction_groups wagtailcore_pageviewrestriction_groups_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_pageviewrestriction_groups wagtailcore_pageviewrestriction_groups_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_pageviewrestriction_groups
@@ -5888,7 +5537,7 @@ ALTER TABLE ONLY public.wagtailcore_pageviewrestriction_groups
 
 
 --
--- Name: wagtailcore_pageviewrestriction wagtailcore_pageviewrestriction_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_pageviewrestriction wagtailcore_pageviewrestriction_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_pageviewrestriction
@@ -5896,7 +5545,7 @@ ALTER TABLE ONLY public.wagtailcore_pageviewrestriction
 
 
 --
--- Name: wagtailcore_referenceindex wagtailcore_referenceind_base_content_type_id_obj_9e6ccd6a_uniq; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_referenceindex wagtailcore_referenceind_base_content_type_id_obj_9e6ccd6a_uniq; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_referenceindex
@@ -5904,7 +5553,7 @@ ALTER TABLE ONLY public.wagtailcore_referenceindex
 
 
 --
--- Name: wagtailcore_referenceindex wagtailcore_referenceindex_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_referenceindex wagtailcore_referenceindex_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_referenceindex
@@ -5912,7 +5561,7 @@ ALTER TABLE ONLY public.wagtailcore_referenceindex
 
 
 --
--- Name: wagtailcore_site wagtailcore_site_hostname_port_2c626d70_uniq; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_site wagtailcore_site_hostname_port_2c626d70_uniq; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_site
@@ -5920,7 +5569,7 @@ ALTER TABLE ONLY public.wagtailcore_site
 
 
 --
--- Name: wagtailcore_site wagtailcore_site_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_site wagtailcore_site_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_site
@@ -5928,7 +5577,7 @@ ALTER TABLE ONLY public.wagtailcore_site
 
 
 --
--- Name: wagtailcore_task wagtailcore_task_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_task wagtailcore_task_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_task
@@ -5936,7 +5585,7 @@ ALTER TABLE ONLY public.wagtailcore_task
 
 
 --
--- Name: wagtailcore_taskstate wagtailcore_taskstate_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_taskstate wagtailcore_taskstate_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_taskstate
@@ -5944,7 +5593,7 @@ ALTER TABLE ONLY public.wagtailcore_taskstate
 
 
 --
--- Name: wagtailcore_uploadedfile wagtailcore_uploadedfile_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_uploadedfile wagtailcore_uploadedfile_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_uploadedfile
@@ -5952,7 +5601,7 @@ ALTER TABLE ONLY public.wagtailcore_uploadedfile
 
 
 --
--- Name: wagtailcore_workflow wagtailcore_workflow_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_workflow wagtailcore_workflow_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_workflow
@@ -5960,7 +5609,7 @@ ALTER TABLE ONLY public.wagtailcore_workflow
 
 
 --
--- Name: wagtailcore_workflowcontenttype wagtailcore_workflowcontenttype_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_workflowcontenttype wagtailcore_workflowcontenttype_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_workflowcontenttype
@@ -5968,7 +5617,7 @@ ALTER TABLE ONLY public.wagtailcore_workflowcontenttype
 
 
 --
--- Name: wagtailcore_workflowpage wagtailcore_workflowpage_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_workflowpage wagtailcore_workflowpage_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_workflowpage
@@ -5976,7 +5625,7 @@ ALTER TABLE ONLY public.wagtailcore_workflowpage
 
 
 --
--- Name: wagtailcore_workflowstate wagtailcore_workflowstate_current_task_state_id_key; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_workflowstate wagtailcore_workflowstate_current_task_state_id_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_workflowstate
@@ -5984,7 +5633,7 @@ ALTER TABLE ONLY public.wagtailcore_workflowstate
 
 
 --
--- Name: wagtailcore_workflowstate wagtailcore_workflowstate_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_workflowstate wagtailcore_workflowstate_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_workflowstate
@@ -5992,7 +5641,7 @@ ALTER TABLE ONLY public.wagtailcore_workflowstate
 
 
 --
--- Name: wagtailcore_workflowtask wagtailcore_workflowtask_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_workflowtask wagtailcore_workflowtask_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_workflowtask
@@ -6000,7 +5649,7 @@ ALTER TABLE ONLY public.wagtailcore_workflowtask
 
 
 --
--- Name: wagtailcore_workflowtask wagtailcore_workflowtask_workflow_id_task_id_4ec7a62b_uniq; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_workflowtask wagtailcore_workflowtask_workflow_id_task_id_4ec7a62b_uniq; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_workflowtask
@@ -6008,7 +5657,7 @@ ALTER TABLE ONLY public.wagtailcore_workflowtask
 
 
 --
--- Name: wagtaildocs_document wagtaildocs_document_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtaildocs_document wagtaildocs_document_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtaildocs_document
@@ -6016,7 +5665,7 @@ ALTER TABLE ONLY public.wagtaildocs_document
 
 
 --
--- Name: wagtailembeds_embed wagtailembeds_embed_hash_c9bd8c9a_uniq; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailembeds_embed wagtailembeds_embed_hash_c9bd8c9a_uniq; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailembeds_embed
@@ -6024,7 +5673,7 @@ ALTER TABLE ONLY public.wagtailembeds_embed
 
 
 --
--- Name: wagtailembeds_embed wagtailembeds_embed_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailembeds_embed wagtailembeds_embed_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailembeds_embed
@@ -6032,7 +5681,7 @@ ALTER TABLE ONLY public.wagtailembeds_embed
 
 
 --
--- Name: wagtailforms_formsubmission wagtailforms_formsubmission_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailforms_formsubmission wagtailforms_formsubmission_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailforms_formsubmission
@@ -6040,7 +5689,7 @@ ALTER TABLE ONLY public.wagtailforms_formsubmission
 
 
 --
--- Name: wagtailimages_image wagtailimages_image_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailimages_image wagtailimages_image_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailimages_image
@@ -6048,7 +5697,7 @@ ALTER TABLE ONLY public.wagtailimages_image
 
 
 --
--- Name: wagtailimages_rendition wagtailimages_rendition_image_id_filter_spec_foc_323c8fe0_uniq; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailimages_rendition wagtailimages_rendition_image_id_filter_spec_foc_323c8fe0_uniq; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailimages_rendition
@@ -6056,7 +5705,7 @@ ALTER TABLE ONLY public.wagtailimages_rendition
 
 
 --
--- Name: wagtailimages_rendition wagtailimages_rendition_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailimages_rendition wagtailimages_rendition_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailimages_rendition
@@ -6064,7 +5713,7 @@ ALTER TABLE ONLY public.wagtailimages_rendition
 
 
 --
--- Name: wagtailredirects_redirect wagtailredirects_redirect_old_path_site_id_783622d7_uniq; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailredirects_redirect wagtailredirects_redirect_old_path_site_id_783622d7_uniq; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailredirects_redirect
@@ -6072,7 +5721,7 @@ ALTER TABLE ONLY public.wagtailredirects_redirect
 
 
 --
--- Name: wagtailredirects_redirect wagtailredirects_redirect_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailredirects_redirect wagtailredirects_redirect_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailredirects_redirect
@@ -6080,7 +5729,7 @@ ALTER TABLE ONLY public.wagtailredirects_redirect
 
 
 --
--- Name: wagtailsearch_indexentry wagtailsearch_indexentry_content_type_id_object_i_bcd7ba73_uniq; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailsearch_indexentry wagtailsearch_indexentry_content_type_id_object_i_bcd7ba73_uniq; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailsearch_indexentry
@@ -6088,7 +5737,7 @@ ALTER TABLE ONLY public.wagtailsearch_indexentry
 
 
 --
--- Name: wagtailsearch_indexentry wagtailsearch_indexentry_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailsearch_indexentry wagtailsearch_indexentry_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailsearch_indexentry
@@ -6096,7 +5745,7 @@ ALTER TABLE ONLY public.wagtailsearch_indexentry
 
 
 --
--- Name: wagtailusers_userprofile wagtailusers_userprofile_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailusers_userprofile wagtailusers_userprofile_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailusers_userprofile
@@ -6104,7 +5753,7 @@ ALTER TABLE ONLY public.wagtailusers_userprofile
 
 
 --
--- Name: wagtailusers_userprofile wagtailusers_userprofile_user_id_key; Type: CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailusers_userprofile wagtailusers_userprofile_user_id_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailusers_userprofile
@@ -6112,1288 +5761,1295 @@ ALTER TABLE ONLY public.wagtailusers_userprofile
 
 
 --
--- Name: about_aboutbenefititem_page_id_1cc4fc2d; Type: INDEX; Schema: public; Owner: -
+-- Name: about_aboutbenefititem_page_id_1cc4fc2d; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX about_aboutbenefititem_page_id_1cc4fc2d ON public.about_aboutbenefititem USING btree (page_id);
 
 
 --
--- Name: about_aboutcapabilityitem_page_id_f9980335; Type: INDEX; Schema: public; Owner: -
+-- Name: about_aboutcapabilityitem_page_id_f9980335; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX about_aboutcapabilityitem_page_id_f9980335 ON public.about_aboutcapabilityitem USING btree (page_id);
 
 
 --
--- Name: about_aboutfacilityitem_page_id_cb24c541; Type: INDEX; Schema: public; Owner: -
+-- Name: about_aboutfacilityitem_page_id_cb24c541; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX about_aboutfacilityitem_page_id_cb24c541 ON public.about_aboutfacilityitem USING btree (page_id);
 
 
 --
--- Name: about_aboutfaqitem_page_id_46b9289b; Type: INDEX; Schema: public; Owner: -
+-- Name: about_aboutfaqitem_page_id_46b9289b; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX about_aboutfaqitem_page_id_46b9289b ON public.about_aboutfaqitem USING btree (page_id);
 
 
 --
--- Name: about_aboutpage_about_image_id_dbbfd871; Type: INDEX; Schema: public; Owner: -
+-- Name: about_aboutpage_about_image_id_dbbfd871; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX about_aboutpage_about_image_id_dbbfd871 ON public.about_aboutpage USING btree (about_image_id);
 
 
 --
--- Name: about_aboutpage_header_bg_image_id_6c0dce08; Type: INDEX; Schema: public; Owner: -
+-- Name: about_aboutpage_header_bg_image_id_6c0dce08; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX about_aboutpage_header_bg_image_id_6c0dce08 ON public.about_aboutpage USING btree (header_bg_image_id);
 
 
 --
--- Name: about_aboutpage_solution_image_id_82778e34; Type: INDEX; Schema: public; Owner: -
+-- Name: about_aboutpage_solution_image_id_82778e34; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX about_aboutpage_solution_image_id_82778e34 ON public.about_aboutpage USING btree (solution_image_id);
 
 
 --
--- Name: about_aboutsolutionfeatureitem_page_id_22636383; Type: INDEX; Schema: public; Owner: -
+-- Name: about_aboutsolutionfeatureitem_page_id_22636383; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX about_aboutsolutionfeatureitem_page_id_22636383 ON public.about_aboutsolutionfeatureitem USING btree (page_id);
 
 
 --
--- Name: about_abouttestimonialitem_page_id_a542b3d6; Type: INDEX; Schema: public; Owner: -
+-- Name: about_abouttestimonialitem_page_id_a542b3d6; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX about_abouttestimonialitem_page_id_a542b3d6 ON public.about_abouttestimonialitem USING btree (page_id);
 
 
 --
--- Name: auth_group_name_a6ea08ec_like; Type: INDEX; Schema: public; Owner: -
+-- Name: auth_group_name_a6ea08ec_like; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX auth_group_name_a6ea08ec_like ON public.auth_group USING btree (name varchar_pattern_ops);
 
 
 --
--- Name: auth_group_permissions_group_id_b120cbf9; Type: INDEX; Schema: public; Owner: -
+-- Name: auth_group_permissions_group_id_b120cbf9; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX auth_group_permissions_group_id_b120cbf9 ON public.auth_group_permissions USING btree (group_id);
 
 
 --
--- Name: auth_group_permissions_permission_id_84c5c92e; Type: INDEX; Schema: public; Owner: -
+-- Name: auth_group_permissions_permission_id_84c5c92e; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX auth_group_permissions_permission_id_84c5c92e ON public.auth_group_permissions USING btree (permission_id);
 
 
 --
--- Name: auth_permission_content_type_id_2f476e4b; Type: INDEX; Schema: public; Owner: -
+-- Name: auth_permission_content_type_id_2f476e4b; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX auth_permission_content_type_id_2f476e4b ON public.auth_permission USING btree (content_type_id);
 
 
 --
--- Name: auth_user_groups_group_id_97559544; Type: INDEX; Schema: public; Owner: -
+-- Name: auth_user_groups_group_id_97559544; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX auth_user_groups_group_id_97559544 ON public.auth_user_groups USING btree (group_id);
 
 
 --
--- Name: auth_user_groups_user_id_6a12ed8b; Type: INDEX; Schema: public; Owner: -
+-- Name: auth_user_groups_user_id_6a12ed8b; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX auth_user_groups_user_id_6a12ed8b ON public.auth_user_groups USING btree (user_id);
 
 
 --
--- Name: auth_user_user_permissions_permission_id_1fbb5f2c; Type: INDEX; Schema: public; Owner: -
+-- Name: auth_user_user_permissions_permission_id_1fbb5f2c; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX auth_user_user_permissions_permission_id_1fbb5f2c ON public.auth_user_user_permissions USING btree (permission_id);
 
 
 --
--- Name: auth_user_user_permissions_user_id_a95ead1b; Type: INDEX; Schema: public; Owner: -
+-- Name: auth_user_user_permissions_user_id_a95ead1b; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX auth_user_user_permissions_user_id_a95ead1b ON public.auth_user_user_permissions USING btree (user_id);
 
 
 --
--- Name: auth_user_username_6821ab7c_like; Type: INDEX; Schema: public; Owner: -
+-- Name: auth_user_username_6821ab7c_like; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX auth_user_username_6821ab7c_like ON public.auth_user USING btree (username varchar_pattern_ops);
 
 
 --
--- Name: base_content_object_idx; Type: INDEX; Schema: public; Owner: -
+-- Name: base_content_object_idx; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX base_content_object_idx ON public.wagtailcore_revision USING btree (base_content_type_id, object_id);
 
 
 --
--- Name: blog_blogindexpage_header_bg_image_id_66b95c8d; Type: INDEX; Schema: public; Owner: -
+-- Name: blog_blogindexpage_header_bg_image_id_66b95c8d; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX blog_blogindexpage_header_bg_image_id_66b95c8d ON public.blog_blogindexpage USING btree (header_bg_image_id);
 
 
 --
--- Name: blog_blogpage_header_bg_image_id_fdc15bb5; Type: INDEX; Schema: public; Owner: -
+-- Name: blog_blogpage_header_bg_image_id_fdc15bb5; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX blog_blogpage_header_bg_image_id_fdc15bb5 ON public.blog_blogpage USING btree (header_bg_image_id);
 
 
 --
--- Name: contact_contactlocation_page_id_f122be20; Type: INDEX; Schema: public; Owner: -
+-- Name: contact_contactlocation_page_id_f122be20; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX contact_contactlocation_page_id_f122be20 ON public.contact_contactlocation USING btree (page_id);
 
 
 --
--- Name: contact_contactpage_header_bg_image_id_e21a6b22; Type: INDEX; Schema: public; Owner: -
+-- Name: contact_contactpage_header_bg_image_id_e21a6b22; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX contact_contactpage_header_bg_image_id_e21a6b22 ON public.contact_contactpage USING btree (header_bg_image_id);
 
 
 --
--- Name: content_object_idx; Type: INDEX; Schema: public; Owner: -
+-- Name: content_object_idx; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX content_object_idx ON public.wagtailcore_revision USING btree (content_type_id, object_id);
 
 
 --
--- Name: django_admin_log_content_type_id_c4bce8eb; Type: INDEX; Schema: public; Owner: -
+-- Name: django_admin_log_content_type_id_c4bce8eb; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX django_admin_log_content_type_id_c4bce8eb ON public.django_admin_log USING btree (content_type_id);
 
 
 --
--- Name: django_admin_log_user_id_c564eba6; Type: INDEX; Schema: public; Owner: -
+-- Name: django_admin_log_user_id_c564eba6; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX django_admin_log_user_id_c564eba6 ON public.django_admin_log USING btree (user_id);
 
 
 --
--- Name: django_session_expire_date_a5c62663; Type: INDEX; Schema: public; Owner: -
+-- Name: django_session_expire_date_a5c62663; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX django_session_expire_date_a5c62663 ON public.django_session USING btree (expire_date);
 
 
 --
--- Name: django_session_session_key_c0390e0f_like; Type: INDEX; Schema: public; Owner: -
+-- Name: django_session_session_key_c0390e0f_like; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX django_session_session_key_c0390e0f_like ON public.django_session USING btree (session_key varchar_pattern_ops);
 
 
 --
--- Name: faqs_faqitem_category_slug_93aa2b66; Type: INDEX; Schema: public; Owner: -
+-- Name: faqs_faqitem_category_slug_93aa2b66; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX faqs_faqitem_category_slug_93aa2b66 ON public.faqs_faqitem USING btree (category_slug);
 
 
 --
--- Name: faqs_faqitem_category_slug_93aa2b66_like; Type: INDEX; Schema: public; Owner: -
+-- Name: faqs_faqitem_category_slug_93aa2b66_like; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX faqs_faqitem_category_slug_93aa2b66_like ON public.faqs_faqitem USING btree (category_slug varchar_pattern_ops);
 
 
 --
--- Name: faqs_faqitem_page_id_703c28ff; Type: INDEX; Schema: public; Owner: -
+-- Name: faqs_faqitem_page_id_703c28ff; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX faqs_faqitem_page_id_703c28ff ON public.faqs_faqitem USING btree (page_id);
 
 
 --
--- Name: faqs_faqpage_header_bg_image_id_1d14eed0; Type: INDEX; Schema: public; Owner: -
+-- Name: faqs_faqpage_header_bg_image_id_1d14eed0; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX faqs_faqpage_header_bg_image_id_1d14eed0 ON public.faqs_faqpage USING btree (header_bg_image_id);
 
 
 --
--- Name: features_featurebenefititem_page_id_fb4309d9; Type: INDEX; Schema: public; Owner: -
+-- Name: features_featurebenefititem_page_id_fb4309d9; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX features_featurebenefititem_page_id_fb4309d9 ON public.features_featurebenefititem USING btree (page_id);
 
 
 --
--- Name: features_featuredetailpage_header_bg_image_id_e05e06ce; Type: INDEX; Schema: public; Owner: -
+-- Name: features_featuredetailpage_header_bg_image_id_e05e06ce; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX features_featuredetailpage_header_bg_image_id_e05e06ce ON public.features_featuredetailpage USING btree (header_bg_image_id);
 
 
 --
--- Name: features_featureflowstep_page_id_1f3ad957; Type: INDEX; Schema: public; Owner: -
+-- Name: features_featureflowstep_page_id_1f3ad957; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX features_featureflowstep_page_id_1f3ad957 ON public.features_featureflowstep USING btree (page_id);
 
 
 --
--- Name: features_featurepage_header_bg_image_id_e451aaac; Type: INDEX; Schema: public; Owner: -
+-- Name: features_featurepage_cta_image_id_bb148dab; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX features_featurepage_cta_image_id_bb148dab ON public.features_featurepage USING btree (cta_image_id);
+
+
+--
+-- Name: features_featurepage_header_bg_image_id_e451aaac; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX features_featurepage_header_bg_image_id_e451aaac ON public.features_featurepage USING btree (header_bg_image_id);
 
 
 --
--- Name: formstate_user_object; Type: INDEX; Schema: public; Owner: -
+-- Name: formstate_user_object; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX formstate_user_object ON public.wagtailadmin_formstate USING btree (user_id, content_type_id, object_id, parent_object_id);
 
 
 --
--- Name: home_globalsettings_site_favicon_id_913b4f43; Type: INDEX; Schema: public; Owner: -
+-- Name: home_globalsettings_site_favicon_id_913b4f43; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX home_globalsettings_site_favicon_id_913b4f43 ON public.home_globalsettings USING btree (site_favicon_id);
 
 
 --
--- Name: home_homebenefititem_page_id_7e060151; Type: INDEX; Schema: public; Owner: -
+-- Name: home_homebenefititem_page_id_7e060151; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX home_homebenefititem_page_id_7e060151 ON public.home_homebenefititem USING btree (page_id);
 
 
 --
--- Name: home_homefacilityitem_icon_image_id_9a1ea7e7; Type: INDEX; Schema: public; Owner: -
+-- Name: home_homefacilityitem_icon_image_id_9a1ea7e7; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX home_homefacilityitem_icon_image_id_9a1ea7e7 ON public.home_homefacilityitem USING btree (icon_image_id);
 
 
 --
--- Name: home_homefacilityitem_page_id_ecdf6965; Type: INDEX; Schema: public; Owner: -
+-- Name: home_homefacilityitem_page_id_ecdf6965; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX home_homefacilityitem_page_id_ecdf6965 ON public.home_homefacilityitem USING btree (page_id);
 
 
 --
--- Name: home_homefaqitem_page_id_4990205a; Type: INDEX; Schema: public; Owner: -
+-- Name: home_homefaqitem_page_id_4990205a; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX home_homefaqitem_page_id_4990205a ON public.home_homefaqitem USING btree (page_id);
 
 
 --
--- Name: home_homefeatureitem_icon_image_id_b535dffb; Type: INDEX; Schema: public; Owner: -
+-- Name: home_homefeatureitem_icon_image_id_b535dffb; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX home_homefeatureitem_icon_image_id_b535dffb ON public.home_homefeatureitem USING btree (icon_image_id);
 
 
 --
--- Name: home_homefeatureitem_page_id_b260fbaa; Type: INDEX; Schema: public; Owner: -
+-- Name: home_homefeatureitem_page_id_b260fbaa; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX home_homefeatureitem_page_id_b260fbaa ON public.home_homefeatureitem USING btree (page_id);
 
 
 --
--- Name: home_homepage_about_image_id_0d0692dd; Type: INDEX; Schema: public; Owner: -
+-- Name: home_homepage_about_image_id_0d0692dd; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX home_homepage_about_image_id_0d0692dd ON public.home_homepage USING btree (about_image_id);
 
 
 --
--- Name: home_homepage_about_item1_icon_id_8f2bfe39; Type: INDEX; Schema: public; Owner: -
+-- Name: home_homepage_about_item1_icon_id_8f2bfe39; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX home_homepage_about_item1_icon_id_8f2bfe39 ON public.home_homepage USING btree (about_item1_icon_id);
 
 
 --
--- Name: home_homepage_about_item2_icon_id_c6b15cd9; Type: INDEX; Schema: public; Owner: -
+-- Name: home_homepage_about_item2_icon_id_c6b15cd9; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX home_homepage_about_item2_icon_id_c6b15cd9 ON public.home_homepage USING btree (about_item2_icon_id);
 
 
 --
--- Name: home_homepage_benefits_image_1_id_555d5ab9; Type: INDEX; Schema: public; Owner: -
+-- Name: home_homepage_benefits_image_1_id_555d5ab9; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX home_homepage_benefits_image_1_id_555d5ab9 ON public.home_homepage USING btree (benefits_image_1_id);
 
 
 --
--- Name: home_homepage_benefits_image_2_id_1f631ac0; Type: INDEX; Schema: public; Owner: -
+-- Name: home_homepage_benefits_image_2_id_1f631ac0; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX home_homepage_benefits_image_2_id_1f631ac0 ON public.home_homepage USING btree (benefits_image_2_id);
 
 
 --
--- Name: home_homepage_faq_image_id_56e5f2c9; Type: INDEX; Schema: public; Owner: -
+-- Name: home_homepage_faq_image_id_56e5f2c9; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX home_homepage_faq_image_id_56e5f2c9 ON public.home_homepage USING btree (faq_image_id);
 
 
 --
--- Name: home_homepage_features_image_id_9b67ceaf; Type: INDEX; Schema: public; Owner: -
+-- Name: home_homepage_features_image_id_9b67ceaf; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX home_homepage_features_image_id_9b67ceaf ON public.home_homepage USING btree (features_image_id);
 
 
 --
--- Name: home_homepage_hero_bg_image_id_b6502c14; Type: INDEX; Schema: public; Owner: -
+-- Name: home_homepage_hero_bg_image_id_b6502c14; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX home_homepage_hero_bg_image_id_b6502c14 ON public.home_homepage USING btree (hero_bg_image_id);
 
 
 --
--- Name: home_homepage_hero_image_1_id_fbd8c469; Type: INDEX; Schema: public; Owner: -
+-- Name: home_homepage_hero_image_1_id_fbd8c469; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX home_homepage_hero_image_1_id_fbd8c469 ON public.home_homepage USING btree (hero_image_1_id);
 
 
 --
--- Name: home_homepage_hero_image_2_id_af43be0d; Type: INDEX; Schema: public; Owner: -
+-- Name: home_homepage_hero_image_2_id_af43be0d; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX home_homepage_hero_image_2_id_af43be0d ON public.home_homepage USING btree (hero_image_2_id);
 
 
 --
--- Name: home_homepage_hero_image_3_id_8f1bb091; Type: INDEX; Schema: public; Owner: -
+-- Name: home_homepage_hero_image_3_id_8f1bb091; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX home_homepage_hero_image_3_id_8f1bb091 ON public.home_homepage USING btree (hero_image_3_id);
 
 
 --
--- Name: home_homepage_hero_image_4_id_b787aa37; Type: INDEX; Schema: public; Owner: -
+-- Name: home_homepage_hero_image_4_id_b787aa37; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX home_homepage_hero_image_4_id_b787aa37 ON public.home_homepage USING btree (hero_image_4_id);
 
 
 --
--- Name: home_homepage_video_bg_image_id_bd30c52d; Type: INDEX; Schema: public; Owner: -
+-- Name: home_homepage_video_bg_image_id_bd30c52d; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX home_homepage_video_bg_image_id_bd30c52d ON public.home_homepage USING btree (video_bg_image_id);
 
 
 --
--- Name: home_hometestimonialitem_author_image_id_a2105d2c; Type: INDEX; Schema: public; Owner: -
+-- Name: home_hometestimonialitem_author_image_id_a2105d2c; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX home_hometestimonialitem_author_image_id_a2105d2c ON public.home_hometestimonialitem USING btree (author_image_id);
 
 
 --
--- Name: home_hometestimonialitem_page_id_d5286953; Type: INDEX; Schema: public; Owner: -
+-- Name: home_hometestimonialitem_page_id_d5286953; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX home_hometestimonialitem_page_id_d5286953 ON public.home_hometestimonialitem USING btree (page_id);
 
 
 --
--- Name: home_homeworkfacilityitem_icon_image_id_96901f48; Type: INDEX; Schema: public; Owner: -
+-- Name: home_homeworkfacilityitem_icon_image_id_96901f48; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX home_homeworkfacilityitem_icon_image_id_96901f48 ON public.home_homeworkfacilityitem USING btree (icon_image_id);
 
 
 --
--- Name: home_homeworkfacilityitem_page_id_d1e8cb74; Type: INDEX; Schema: public; Owner: -
+-- Name: home_homeworkfacilityitem_page_id_d1e8cb74; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX home_homeworkfacilityitem_page_id_d1e8cb74 ON public.home_homeworkfacilityitem USING btree (page_id);
 
 
 --
--- Name: partner_partneritem_page_id_9b90cde4; Type: INDEX; Schema: public; Owner: -
+-- Name: partner_partneritem_page_id_9b90cde4; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX partner_partneritem_page_id_9b90cde4 ON public.partner_partneritem USING btree (page_id);
 
 
 --
--- Name: referenceindex_source_object; Type: INDEX; Schema: public; Owner: -
+-- Name: referenceindex_source_object; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX referenceindex_source_object ON public.wagtailcore_referenceindex USING btree (base_content_type_id, object_id);
 
 
 --
--- Name: referenceindex_target_object; Type: INDEX; Schema: public; Owner: -
+-- Name: referenceindex_target_object; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX referenceindex_target_object ON public.wagtailcore_referenceindex USING btree (to_content_type_id, to_object_id);
 
 
 --
--- Name: taggit_tag_name_58eb2ed9_like; Type: INDEX; Schema: public; Owner: -
+-- Name: taggit_tag_name_58eb2ed9_like; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX taggit_tag_name_58eb2ed9_like ON public.taggit_tag USING btree (name varchar_pattern_ops);
 
 
 --
--- Name: taggit_tag_slug_6be58b2c_like; Type: INDEX; Schema: public; Owner: -
+-- Name: taggit_tag_slug_6be58b2c_like; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX taggit_tag_slug_6be58b2c_like ON public.taggit_tag USING btree (slug varchar_pattern_ops);
 
 
 --
--- Name: taggit_tagg_content_8fc721_idx; Type: INDEX; Schema: public; Owner: -
+-- Name: taggit_tagg_content_8fc721_idx; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX taggit_tagg_content_8fc721_idx ON public.taggit_taggeditem USING btree (content_type_id, object_id);
 
 
 --
--- Name: taggit_taggeditem_content_type_id_9957a03c; Type: INDEX; Schema: public; Owner: -
+-- Name: taggit_taggeditem_content_type_id_9957a03c; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX taggit_taggeditem_content_type_id_9957a03c ON public.taggit_taggeditem USING btree (content_type_id);
 
 
 --
--- Name: taggit_taggeditem_object_id_e2d7d1df; Type: INDEX; Schema: public; Owner: -
+-- Name: taggit_taggeditem_object_id_e2d7d1df; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX taggit_taggeditem_object_id_e2d7d1df ON public.taggit_taggeditem USING btree (object_id);
 
 
 --
--- Name: taggit_taggeditem_tag_id_f4f5b767; Type: INDEX; Schema: public; Owner: -
+-- Name: taggit_taggeditem_tag_id_f4f5b767; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX taggit_taggeditem_tag_id_f4f5b767 ON public.taggit_taggeditem USING btree (tag_id);
 
 
 --
--- Name: unique_in_progress_workflow; Type: INDEX; Schema: public; Owner: -
+-- Name: unique_in_progress_workflow; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE UNIQUE INDEX unique_in_progress_workflow ON public.wagtailcore_workflowstate USING btree (base_content_type_id, object_id) WHERE ((status)::text = ANY (ARRAY[('in_progress'::character varying)::text, ('needs_changes'::character varying)::text]));
 
 
 --
--- Name: wagtailadmi_content_717955_idx; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailadmi_content_717955_idx; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailadmi_content_717955_idx ON public.wagtailadmin_editingsession USING btree (content_type_id, object_id);
 
 
 --
--- Name: wagtailadmin_editingsession_content_type_id_4df7730e; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailadmin_editingsession_content_type_id_4df7730e; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailadmin_editingsession_content_type_id_4df7730e ON public.wagtailadmin_editingsession USING btree (content_type_id);
 
 
 --
--- Name: wagtailadmin_editingsession_user_id_6e1a9b70; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailadmin_editingsession_user_id_6e1a9b70; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailadmin_editingsession_user_id_6e1a9b70 ON public.wagtailadmin_editingsession USING btree (user_id);
 
 
 --
--- Name: wagtailadmin_formstate_content_type_id_e32438b3; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailadmin_formstate_content_type_id_e32438b3; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailadmin_formstate_content_type_id_e32438b3 ON public.wagtailadmin_formstate USING btree (content_type_id);
 
 
 --
--- Name: wagtailadmin_formstate_user_id_b910adc2; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailadmin_formstate_user_id_b910adc2; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailadmin_formstate_user_id_b910adc2 ON public.wagtailadmin_formstate USING btree (user_id);
 
 
 --
--- Name: wagtailcore_collection_path_d848dc19_like; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_collection_path_d848dc19_like; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_collection_path_d848dc19_like ON public.wagtailcore_collection USING btree (path varchar_pattern_ops);
 
 
 --
--- Name: wagtailcore_collectionview_collectionviewrestriction__47320efd; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_collectionview_collectionviewrestriction__47320efd; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_collectionview_collectionviewrestriction__47320efd ON public.wagtailcore_collectionviewrestriction_groups USING btree (collectionviewrestriction_id);
 
 
 --
--- Name: wagtailcore_collectionviewrestriction_collection_id_761908ec; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_collectionviewrestriction_collection_id_761908ec; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_collectionviewrestriction_collection_id_761908ec ON public.wagtailcore_collectionviewrestriction USING btree (collection_id);
 
 
 --
--- Name: wagtailcore_collectionviewrestriction_groups_group_id_1823f2a3; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_collectionviewrestriction_groups_group_id_1823f2a3; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_collectionviewrestriction_groups_group_id_1823f2a3 ON public.wagtailcore_collectionviewrestriction_groups USING btree (group_id);
 
 
 --
--- Name: wagtailcore_comment_page_id_108444b5; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_comment_page_id_108444b5; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_comment_page_id_108444b5 ON public.wagtailcore_comment USING btree (page_id);
 
 
 --
--- Name: wagtailcore_comment_resolved_by_id_a282aa0e; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_comment_resolved_by_id_a282aa0e; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_comment_resolved_by_id_a282aa0e ON public.wagtailcore_comment USING btree (resolved_by_id);
 
 
 --
--- Name: wagtailcore_comment_revision_created_id_1d058279; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_comment_revision_created_id_1d058279; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_comment_revision_created_id_1d058279 ON public.wagtailcore_comment USING btree (revision_created_id);
 
 
 --
--- Name: wagtailcore_comment_user_id_0c577ca6; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_comment_user_id_0c577ca6; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_comment_user_id_0c577ca6 ON public.wagtailcore_comment USING btree (user_id);
 
 
 --
--- Name: wagtailcore_commentreply_comment_id_afc7e027; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_commentreply_comment_id_afc7e027; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_commentreply_comment_id_afc7e027 ON public.wagtailcore_commentreply USING btree (comment_id);
 
 
 --
--- Name: wagtailcore_commentreply_user_id_d0b3b9c3; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_commentreply_user_id_d0b3b9c3; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_commentreply_user_id_d0b3b9c3 ON public.wagtailcore_commentreply USING btree (user_id);
 
 
 --
--- Name: wagtailcore_groupapprovalt_groupapprovaltask_id_9a9255ea; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_groupapprovalt_groupapprovaltask_id_9a9255ea; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_groupapprovalt_groupapprovaltask_id_9a9255ea ON public.wagtailcore_groupapprovaltask_groups USING btree (groupapprovaltask_id);
 
 
 --
--- Name: wagtailcore_groupapprovaltask_groups_group_id_2e64b61f; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_groupapprovaltask_groups_group_id_2e64b61f; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_groupapprovaltask_groups_group_id_2e64b61f ON public.wagtailcore_groupapprovaltask_groups USING btree (group_id);
 
 
 --
--- Name: wagtailcore_groupcollectionpermission_collection_id_5423575a; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_groupcollectionpermission_collection_id_5423575a; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_groupcollectionpermission_collection_id_5423575a ON public.wagtailcore_groupcollectionpermission USING btree (collection_id);
 
 
 --
--- Name: wagtailcore_groupcollectionpermission_group_id_05d61460; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_groupcollectionpermission_group_id_05d61460; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_groupcollectionpermission_group_id_05d61460 ON public.wagtailcore_groupcollectionpermission USING btree (group_id);
 
 
 --
--- Name: wagtailcore_groupcollectionpermission_permission_id_1b626275; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_groupcollectionpermission_permission_id_1b626275; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_groupcollectionpermission_permission_id_1b626275 ON public.wagtailcore_groupcollectionpermission USING btree (permission_id);
 
 
 --
--- Name: wagtailcore_grouppagepermission_group_id_fc07e671; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_grouppagepermission_group_id_fc07e671; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_grouppagepermission_group_id_fc07e671 ON public.wagtailcore_grouppagepermission USING btree (group_id);
 
 
 --
--- Name: wagtailcore_grouppagepermission_page_id_710b114a; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_grouppagepermission_page_id_710b114a; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_grouppagepermission_page_id_710b114a ON public.wagtailcore_grouppagepermission USING btree (page_id);
 
 
 --
--- Name: wagtailcore_grouppagepermission_permission_id_05acb22e; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_grouppagepermission_permission_id_05acb22e; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_grouppagepermission_permission_id_05acb22e ON public.wagtailcore_grouppagepermission USING btree (permission_id);
 
 
 --
--- Name: wagtailcore_groupsitepermission_group_id_e5cdbee4; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_groupsitepermission_group_id_e5cdbee4; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_groupsitepermission_group_id_e5cdbee4 ON public.wagtailcore_groupsitepermission USING btree (group_id);
 
 
 --
--- Name: wagtailcore_groupsitepermission_permission_id_459b1f38; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_groupsitepermission_permission_id_459b1f38; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_groupsitepermission_permission_id_459b1f38 ON public.wagtailcore_groupsitepermission USING btree (permission_id);
 
 
 --
--- Name: wagtailcore_groupsitepermission_site_id_245de488; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_groupsitepermission_site_id_245de488; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_groupsitepermission_site_id_245de488 ON public.wagtailcore_groupsitepermission USING btree (site_id);
 
 
 --
--- Name: wagtailcore_locale_language_code_03149338_like; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_locale_language_code_03149338_like; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_locale_language_code_03149338_like ON public.wagtailcore_locale USING btree (language_code varchar_pattern_ops);
 
 
 --
--- Name: wagtailcore_modellogentry_action_d2d856ee; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_modellogentry_action_d2d856ee; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_modellogentry_action_d2d856ee ON public.wagtailcore_modellogentry USING btree (action);
 
 
 --
--- Name: wagtailcore_modellogentry_action_d2d856ee_like; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_modellogentry_action_d2d856ee_like; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_modellogentry_action_d2d856ee_like ON public.wagtailcore_modellogentry USING btree (action varchar_pattern_ops);
 
 
 --
--- Name: wagtailcore_modellogentry_content_changed_8bc39742; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_modellogentry_content_changed_8bc39742; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_modellogentry_content_changed_8bc39742 ON public.wagtailcore_modellogentry USING btree (content_changed);
 
 
 --
--- Name: wagtailcore_modellogentry_content_type_id_68849e77; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_modellogentry_content_type_id_68849e77; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_modellogentry_content_type_id_68849e77 ON public.wagtailcore_modellogentry USING btree (content_type_id);
 
 
 --
--- Name: wagtailcore_modellogentry_object_id_e0e7d4ef; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_modellogentry_object_id_e0e7d4ef; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_modellogentry_object_id_e0e7d4ef ON public.wagtailcore_modellogentry USING btree (object_id);
 
 
 --
--- Name: wagtailcore_modellogentry_object_id_e0e7d4ef_like; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_modellogentry_object_id_e0e7d4ef_like; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_modellogentry_object_id_e0e7d4ef_like ON public.wagtailcore_modellogentry USING btree (object_id varchar_pattern_ops);
 
 
 --
--- Name: wagtailcore_modellogentry_revision_id_df6ca33a; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_modellogentry_revision_id_df6ca33a; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_modellogentry_revision_id_df6ca33a ON public.wagtailcore_modellogentry USING btree (revision_id);
 
 
 --
--- Name: wagtailcore_modellogentry_timestamp_9694521b; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_modellogentry_timestamp_9694521b; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_modellogentry_timestamp_9694521b ON public.wagtailcore_modellogentry USING btree ("timestamp");
 
 
 --
--- Name: wagtailcore_modellogentry_user_id_0278d1bf; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_modellogentry_user_id_0278d1bf; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_modellogentry_user_id_0278d1bf ON public.wagtailcore_modellogentry USING btree (user_id);
 
 
 --
--- Name: wagtailcore_page_alias_of_id_12945502; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_page_alias_of_id_12945502; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_page_alias_of_id_12945502 ON public.wagtailcore_page USING btree (alias_of_id);
 
 
 --
--- Name: wagtailcore_page_content_type_id_c28424df; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_page_content_type_id_c28424df; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_page_content_type_id_c28424df ON public.wagtailcore_page USING btree (content_type_id);
 
 
 --
--- Name: wagtailcore_page_first_published_at_2b5dd637; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_page_first_published_at_2b5dd637; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_page_first_published_at_2b5dd637 ON public.wagtailcore_page USING btree (first_published_at);
 
 
 --
--- Name: wagtailcore_page_latest_revision_id_e60fef51; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_page_latest_revision_id_e60fef51; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_page_latest_revision_id_e60fef51 ON public.wagtailcore_page USING btree (latest_revision_id);
 
 
 --
--- Name: wagtailcore_page_live_revision_id_930bd822; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_page_live_revision_id_930bd822; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_page_live_revision_id_930bd822 ON public.wagtailcore_page USING btree (live_revision_id);
 
 
 --
--- Name: wagtailcore_page_locale_id_3c7e30a6; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_page_locale_id_3c7e30a6; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_page_locale_id_3c7e30a6 ON public.wagtailcore_page USING btree (locale_id);
 
 
 --
--- Name: wagtailcore_page_locked_by_id_bcb86245; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_page_locked_by_id_bcb86245; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_page_locked_by_id_bcb86245 ON public.wagtailcore_page USING btree (locked_by_id);
 
 
 --
--- Name: wagtailcore_page_owner_id_fbf7c332; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_page_owner_id_fbf7c332; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_page_owner_id_fbf7c332 ON public.wagtailcore_page USING btree (owner_id);
 
 
 --
--- Name: wagtailcore_page_path_98eba2c8_like; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_page_path_98eba2c8_like; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_page_path_98eba2c8_like ON public.wagtailcore_page USING btree (path varchar_pattern_ops);
 
 
 --
--- Name: wagtailcore_page_slug_e7c11b8f; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_page_slug_e7c11b8f; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_page_slug_e7c11b8f ON public.wagtailcore_page USING btree (slug);
 
 
 --
--- Name: wagtailcore_page_slug_e7c11b8f_like; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_page_slug_e7c11b8f_like; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_page_slug_e7c11b8f_like ON public.wagtailcore_page USING btree (slug varchar_pattern_ops);
 
 
 --
--- Name: wagtailcore_pagelogentry_action_c2408198; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_pagelogentry_action_c2408198; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_pagelogentry_action_c2408198 ON public.wagtailcore_pagelogentry USING btree (action);
 
 
 --
--- Name: wagtailcore_pagelogentry_action_c2408198_like; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_pagelogentry_action_c2408198_like; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_pagelogentry_action_c2408198_like ON public.wagtailcore_pagelogentry USING btree (action varchar_pattern_ops);
 
 
 --
--- Name: wagtailcore_pagelogentry_content_changed_99f27ade; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_pagelogentry_content_changed_99f27ade; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_pagelogentry_content_changed_99f27ade ON public.wagtailcore_pagelogentry USING btree (content_changed);
 
 
 --
--- Name: wagtailcore_pagelogentry_content_type_id_74e7708a; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_pagelogentry_content_type_id_74e7708a; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_pagelogentry_content_type_id_74e7708a ON public.wagtailcore_pagelogentry USING btree (content_type_id);
 
 
 --
--- Name: wagtailcore_pagelogentry_page_id_8464e327; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_pagelogentry_page_id_8464e327; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_pagelogentry_page_id_8464e327 ON public.wagtailcore_pagelogentry USING btree (page_id);
 
 
 --
--- Name: wagtailcore_pagelogentry_revision_id_8043d103; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_pagelogentry_revision_id_8043d103; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_pagelogentry_revision_id_8043d103 ON public.wagtailcore_pagelogentry USING btree (revision_id);
 
 
 --
--- Name: wagtailcore_pagelogentry_timestamp_deb774c4; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_pagelogentry_timestamp_deb774c4; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_pagelogentry_timestamp_deb774c4 ON public.wagtailcore_pagelogentry USING btree ("timestamp");
 
 
 --
--- Name: wagtailcore_pagelogentry_user_id_604ccfd8; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_pagelogentry_user_id_604ccfd8; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_pagelogentry_user_id_604ccfd8 ON public.wagtailcore_pagelogentry USING btree (user_id);
 
 
 --
--- Name: wagtailcore_pagerevision_approved_go_live_at_e56afc67; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_pagerevision_approved_go_live_at_e56afc67; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_pagerevision_approved_go_live_at_e56afc67 ON public.wagtailcore_revision USING btree (approved_go_live_at);
 
 
 --
--- Name: wagtailcore_pagerevision_created_at_66954e3b; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_pagerevision_created_at_66954e3b; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_pagerevision_created_at_66954e3b ON public.wagtailcore_revision USING btree (created_at);
 
 
 --
--- Name: wagtailcore_pagerevision_user_id_2409d2f4; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_pagerevision_user_id_2409d2f4; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_pagerevision_user_id_2409d2f4 ON public.wagtailcore_revision USING btree (user_id);
 
 
 --
--- Name: wagtailcore_pagesubscription_page_id_a085e7a6; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_pagesubscription_page_id_a085e7a6; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_pagesubscription_page_id_a085e7a6 ON public.wagtailcore_pagesubscription USING btree (page_id);
 
 
 --
--- Name: wagtailcore_pagesubscription_user_id_89d7def9; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_pagesubscription_user_id_89d7def9; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_pagesubscription_user_id_89d7def9 ON public.wagtailcore_pagesubscription USING btree (user_id);
 
 
 --
--- Name: wagtailcore_pageviewrestri_pageviewrestriction_id_f147a99a; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_pageviewrestri_pageviewrestriction_id_f147a99a; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_pageviewrestri_pageviewrestriction_id_f147a99a ON public.wagtailcore_pageviewrestriction_groups USING btree (pageviewrestriction_id);
 
 
 --
--- Name: wagtailcore_pageviewrestriction_groups_group_id_6460f223; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_pageviewrestriction_groups_group_id_6460f223; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_pageviewrestriction_groups_group_id_6460f223 ON public.wagtailcore_pageviewrestriction_groups USING btree (group_id);
 
 
 --
--- Name: wagtailcore_pageviewrestriction_page_id_15a8bea6; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_pageviewrestriction_page_id_15a8bea6; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_pageviewrestriction_page_id_15a8bea6 ON public.wagtailcore_pageviewrestriction USING btree (page_id);
 
 
 --
--- Name: wagtailcore_referenceindex_base_content_type_id_313cf40f; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_referenceindex_base_content_type_id_313cf40f; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_referenceindex_base_content_type_id_313cf40f ON public.wagtailcore_referenceindex USING btree (base_content_type_id);
 
 
 --
--- Name: wagtailcore_referenceindex_content_type_id_766e0336; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_referenceindex_content_type_id_766e0336; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_referenceindex_content_type_id_766e0336 ON public.wagtailcore_referenceindex USING btree (content_type_id);
 
 
 --
--- Name: wagtailcore_referenceindex_to_content_type_id_93690bbd; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_referenceindex_to_content_type_id_93690bbd; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_referenceindex_to_content_type_id_93690bbd ON public.wagtailcore_referenceindex USING btree (to_content_type_id);
 
 
 --
--- Name: wagtailcore_revision_base_content_type_id_5b4ef7bd; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_revision_base_content_type_id_5b4ef7bd; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_revision_base_content_type_id_5b4ef7bd ON public.wagtailcore_revision USING btree (base_content_type_id);
 
 
 --
--- Name: wagtailcore_revision_content_type_id_c8cb69c0; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_revision_content_type_id_c8cb69c0; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_revision_content_type_id_c8cb69c0 ON public.wagtailcore_revision USING btree (content_type_id);
 
 
 --
--- Name: wagtailcore_site_hostname_96b20b46; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_site_hostname_96b20b46; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_site_hostname_96b20b46 ON public.wagtailcore_site USING btree (hostname);
 
 
 --
--- Name: wagtailcore_site_hostname_96b20b46_like; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_site_hostname_96b20b46_like; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_site_hostname_96b20b46_like ON public.wagtailcore_site USING btree (hostname varchar_pattern_ops);
 
 
 --
--- Name: wagtailcore_site_root_page_id_e02fb95c; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_site_root_page_id_e02fb95c; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_site_root_page_id_e02fb95c ON public.wagtailcore_site USING btree (root_page_id);
 
 
 --
--- Name: wagtailcore_task_content_type_id_249ab8ba; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_task_content_type_id_249ab8ba; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_task_content_type_id_249ab8ba ON public.wagtailcore_task USING btree (content_type_id);
 
 
 --
--- Name: wagtailcore_taskstate_content_type_id_0a758fdc; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_taskstate_content_type_id_0a758fdc; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_taskstate_content_type_id_0a758fdc ON public.wagtailcore_taskstate USING btree (content_type_id);
 
 
 --
--- Name: wagtailcore_taskstate_finished_by_id_13f98229; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_taskstate_finished_by_id_13f98229; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_taskstate_finished_by_id_13f98229 ON public.wagtailcore_taskstate USING btree (finished_by_id);
 
 
 --
--- Name: wagtailcore_taskstate_page_revision_id_9f52c88e; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_taskstate_page_revision_id_9f52c88e; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_taskstate_page_revision_id_9f52c88e ON public.wagtailcore_taskstate USING btree (revision_id);
 
 
 --
--- Name: wagtailcore_taskstate_task_id_c3677c34; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_taskstate_task_id_c3677c34; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_taskstate_task_id_c3677c34 ON public.wagtailcore_taskstate USING btree (task_id);
 
 
 --
--- Name: wagtailcore_taskstate_workflow_state_id_9239a775; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_taskstate_workflow_state_id_9239a775; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_taskstate_workflow_state_id_9239a775 ON public.wagtailcore_taskstate USING btree (workflow_state_id);
 
 
 --
--- Name: wagtailcore_uploadedfile_for_content_type_id_b0fc87b2; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_uploadedfile_for_content_type_id_b0fc87b2; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_uploadedfile_for_content_type_id_b0fc87b2 ON public.wagtailcore_uploadedfile USING btree (for_content_type_id);
 
 
 --
--- Name: wagtailcore_uploadedfile_uploaded_by_user_id_c7580fe8; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_uploadedfile_uploaded_by_user_id_c7580fe8; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_uploadedfile_uploaded_by_user_id_c7580fe8 ON public.wagtailcore_uploadedfile USING btree (uploaded_by_user_id);
 
 
 --
--- Name: wagtailcore_uuid_06a44d_idx; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_uuid_06a44d_idx; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_uuid_06a44d_idx ON public.wagtailcore_pagelogentry USING btree (uuid, action, "timestamp" DESC);
 
 
 --
--- Name: wagtailcore_uuid_d6363b_idx; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_uuid_d6363b_idx; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_uuid_d6363b_idx ON public.wagtailcore_modellogentry USING btree (uuid, action, "timestamp" DESC);
 
 
 --
--- Name: wagtailcore_workflowcontenttype_workflow_id_9aad7cd2; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_workflowcontenttype_workflow_id_9aad7cd2; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_workflowcontenttype_workflow_id_9aad7cd2 ON public.wagtailcore_workflowcontenttype USING btree (workflow_id);
 
 
 --
--- Name: wagtailcore_workflowpage_workflow_id_56f56ff6; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_workflowpage_workflow_id_56f56ff6; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_workflowpage_workflow_id_56f56ff6 ON public.wagtailcore_workflowpage USING btree (workflow_id);
 
 
 --
--- Name: wagtailcore_workflowstate_base_content_type_id_a30dc576; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_workflowstate_base_content_type_id_a30dc576; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_workflowstate_base_content_type_id_a30dc576 ON public.wagtailcore_workflowstate USING btree (base_content_type_id);
 
 
 --
--- Name: wagtailcore_workflowstate_content_type_id_2bb78ce1; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_workflowstate_content_type_id_2bb78ce1; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_workflowstate_content_type_id_2bb78ce1 ON public.wagtailcore_workflowstate USING btree (content_type_id);
 
 
 --
--- Name: wagtailcore_workflowstate_requested_by_id_4090bca3; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_workflowstate_requested_by_id_4090bca3; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_workflowstate_requested_by_id_4090bca3 ON public.wagtailcore_workflowstate USING btree (requested_by_id);
 
 
 --
--- Name: wagtailcore_workflowstate_workflow_id_1f18378f; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_workflowstate_workflow_id_1f18378f; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_workflowstate_workflow_id_1f18378f ON public.wagtailcore_workflowstate USING btree (workflow_id);
 
 
 --
--- Name: wagtailcore_workflowtask_task_id_ce7716fe; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_workflowtask_task_id_ce7716fe; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_workflowtask_task_id_ce7716fe ON public.wagtailcore_workflowtask USING btree (task_id);
 
 
 --
--- Name: wagtailcore_workflowtask_workflow_id_b9717175; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailcore_workflowtask_workflow_id_b9717175; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailcore_workflowtask_workflow_id_b9717175 ON public.wagtailcore_workflowtask USING btree (workflow_id);
 
 
 --
--- Name: wagtaildocs_document_collection_id_23881625; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtaildocs_document_collection_id_23881625; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtaildocs_document_collection_id_23881625 ON public.wagtaildocs_document USING btree (collection_id);
 
 
 --
--- Name: wagtaildocs_document_uploaded_by_user_id_17258b41; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtaildocs_document_uploaded_by_user_id_17258b41; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtaildocs_document_uploaded_by_user_id_17258b41 ON public.wagtaildocs_document USING btree (uploaded_by_user_id);
 
 
 --
--- Name: wagtailembeds_embed_cache_until_26c94bb0; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailembeds_embed_cache_until_26c94bb0; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailembeds_embed_cache_until_26c94bb0 ON public.wagtailembeds_embed USING btree (cache_until);
 
 
 --
--- Name: wagtailembeds_embed_hash_c9bd8c9a_like; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailembeds_embed_hash_c9bd8c9a_like; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailembeds_embed_hash_c9bd8c9a_like ON public.wagtailembeds_embed USING btree (hash varchar_pattern_ops);
 
 
 --
--- Name: wagtailforms_formsubmission_page_id_e48e93e7; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailforms_formsubmission_page_id_e48e93e7; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailforms_formsubmission_page_id_e48e93e7 ON public.wagtailforms_formsubmission USING btree (page_id);
 
 
 --
--- Name: wagtailimages_image_collection_id_c2f8af7e; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailimages_image_collection_id_c2f8af7e; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailimages_image_collection_id_c2f8af7e ON public.wagtailimages_image USING btree (collection_id);
 
 
 --
--- Name: wagtailimages_image_created_at_86fa6cd4; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailimages_image_created_at_86fa6cd4; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailimages_image_created_at_86fa6cd4 ON public.wagtailimages_image USING btree (created_at);
 
 
 --
--- Name: wagtailimages_image_file_hash_fb5bbb23; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailimages_image_file_hash_fb5bbb23; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailimages_image_file_hash_fb5bbb23 ON public.wagtailimages_image USING btree (file_hash);
 
 
 --
--- Name: wagtailimages_image_file_hash_fb5bbb23_like; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailimages_image_file_hash_fb5bbb23_like; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailimages_image_file_hash_fb5bbb23_like ON public.wagtailimages_image USING btree (file_hash varchar_pattern_ops);
 
 
 --
--- Name: wagtailimages_image_uploaded_by_user_id_5d73dc75; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailimages_image_uploaded_by_user_id_5d73dc75; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailimages_image_uploaded_by_user_id_5d73dc75 ON public.wagtailimages_image USING btree (uploaded_by_user_id);
 
 
 --
--- Name: wagtailimages_rendition_filter_spec_1cba3201; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailimages_rendition_filter_spec_1cba3201; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailimages_rendition_filter_spec_1cba3201 ON public.wagtailimages_rendition USING btree (filter_spec);
 
 
 --
--- Name: wagtailimages_rendition_filter_spec_1cba3201_like; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailimages_rendition_filter_spec_1cba3201_like; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailimages_rendition_filter_spec_1cba3201_like ON public.wagtailimages_rendition USING btree (filter_spec varchar_pattern_ops);
 
 
 --
--- Name: wagtailimages_rendition_image_id_3e1fd774; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailimages_rendition_image_id_3e1fd774; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailimages_rendition_image_id_3e1fd774 ON public.wagtailimages_rendition USING btree (image_id);
 
 
 --
--- Name: wagtailredirects_redirect_old_path_bb35247b; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailredirects_redirect_old_path_bb35247b; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailredirects_redirect_old_path_bb35247b ON public.wagtailredirects_redirect USING btree (old_path);
 
 
 --
--- Name: wagtailredirects_redirect_old_path_bb35247b_like; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailredirects_redirect_old_path_bb35247b_like; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailredirects_redirect_old_path_bb35247b_like ON public.wagtailredirects_redirect USING btree (old_path varchar_pattern_ops);
 
 
 --
--- Name: wagtailredirects_redirect_redirect_page_id_b5728a8f; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailredirects_redirect_redirect_page_id_b5728a8f; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailredirects_redirect_redirect_page_id_b5728a8f ON public.wagtailredirects_redirect USING btree (redirect_page_id);
 
 
 --
--- Name: wagtailredirects_redirect_site_id_780a0e1e; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailredirects_redirect_site_id_780a0e1e; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailredirects_redirect_site_id_780a0e1e ON public.wagtailredirects_redirect USING btree (site_id);
 
 
 --
--- Name: wagtailsear_autocom_476c89_gin; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailsear_autocom_476c89_gin; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailsear_autocom_476c89_gin ON public.wagtailsearch_indexentry USING gin (autocomplete);
 
 
 --
--- Name: wagtailsear_body_90c85d_gin; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailsear_body_90c85d_gin; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailsear_body_90c85d_gin ON public.wagtailsearch_indexentry USING gin (body);
 
 
 --
--- Name: wagtailsear_title_9caae0_gin; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailsear_title_9caae0_gin; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailsear_title_9caae0_gin ON public.wagtailsearch_indexentry USING gin (title);
 
 
 --
--- Name: wagtailsearch_indexentry_content_type_id_62ed694f; Type: INDEX; Schema: public; Owner: -
+-- Name: wagtailsearch_indexentry_content_type_id_62ed694f; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX wagtailsearch_indexentry_content_type_id_62ed694f ON public.wagtailsearch_indexentry USING btree (content_type_id);
 
 
 --
--- Name: workflowstate_base_ct_id_idx; Type: INDEX; Schema: public; Owner: -
+-- Name: workflowstate_base_ct_id_idx; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX workflowstate_base_ct_id_idx ON public.wagtailcore_workflowstate USING btree (base_content_type_id, object_id);
 
 
 --
--- Name: workflowstate_ct_id_idx; Type: INDEX; Schema: public; Owner: -
+-- Name: workflowstate_ct_id_idx; Type: INDEX; Schema: public; Owner: postgres
 --
 
 CREATE INDEX workflowstate_ct_id_idx ON public.wagtailcore_workflowstate USING btree (content_type_id, object_id);
 
 
 --
--- Name: about_aboutbenefititem about_aboutbenefitit_page_id_1cc4fc2d_fk_about_abo; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: about_aboutbenefititem about_aboutbenefitit_page_id_1cc4fc2d_fk_about_abo; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.about_aboutbenefititem
@@ -7401,7 +7057,7 @@ ALTER TABLE ONLY public.about_aboutbenefititem
 
 
 --
--- Name: about_aboutcapabilityitem about_aboutcapabilit_page_id_f9980335_fk_about_abo; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: about_aboutcapabilityitem about_aboutcapabilit_page_id_f9980335_fk_about_abo; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.about_aboutcapabilityitem
@@ -7409,7 +7065,7 @@ ALTER TABLE ONLY public.about_aboutcapabilityitem
 
 
 --
--- Name: about_aboutfacilityitem about_aboutfacilityi_page_id_cb24c541_fk_about_abo; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: about_aboutfacilityitem about_aboutfacilityi_page_id_cb24c541_fk_about_abo; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.about_aboutfacilityitem
@@ -7417,7 +7073,7 @@ ALTER TABLE ONLY public.about_aboutfacilityitem
 
 
 --
--- Name: about_aboutfaqitem about_aboutfaqitem_page_id_46b9289b_fk_about_abo; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: about_aboutfaqitem about_aboutfaqitem_page_id_46b9289b_fk_about_abo; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.about_aboutfaqitem
@@ -7425,7 +7081,7 @@ ALTER TABLE ONLY public.about_aboutfaqitem
 
 
 --
--- Name: about_aboutpage about_aboutpage_about_image_id_dbbfd871_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: about_aboutpage about_aboutpage_about_image_id_dbbfd871_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.about_aboutpage
@@ -7433,7 +7089,7 @@ ALTER TABLE ONLY public.about_aboutpage
 
 
 --
--- Name: about_aboutpage about_aboutpage_header_bg_image_id_6c0dce08_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: about_aboutpage about_aboutpage_header_bg_image_id_6c0dce08_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.about_aboutpage
@@ -7441,7 +7097,7 @@ ALTER TABLE ONLY public.about_aboutpage
 
 
 --
--- Name: about_aboutpage about_aboutpage_page_ptr_id_4b8dd3ec_fk_wagtailcore_page_id; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: about_aboutpage about_aboutpage_page_ptr_id_4b8dd3ec_fk_wagtailcore_page_id; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.about_aboutpage
@@ -7449,7 +7105,7 @@ ALTER TABLE ONLY public.about_aboutpage
 
 
 --
--- Name: about_aboutpage about_aboutpage_solution_image_id_82778e34_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: about_aboutpage about_aboutpage_solution_image_id_82778e34_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.about_aboutpage
@@ -7457,7 +7113,7 @@ ALTER TABLE ONLY public.about_aboutpage
 
 
 --
--- Name: about_aboutsolutionfeatureitem about_aboutsolutionf_page_id_22636383_fk_about_abo; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: about_aboutsolutionfeatureitem about_aboutsolutionf_page_id_22636383_fk_about_abo; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.about_aboutsolutionfeatureitem
@@ -7465,7 +7121,7 @@ ALTER TABLE ONLY public.about_aboutsolutionfeatureitem
 
 
 --
--- Name: about_abouttestimonialitem about_abouttestimoni_page_id_a542b3d6_fk_about_abo; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: about_abouttestimonialitem about_abouttestimoni_page_id_a542b3d6_fk_about_abo; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.about_abouttestimonialitem
@@ -7473,7 +7129,7 @@ ALTER TABLE ONLY public.about_abouttestimonialitem
 
 
 --
--- Name: auth_group_permissions auth_group_permissio_permission_id_84c5c92e_fk_auth_perm; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: auth_group_permissions auth_group_permissio_permission_id_84c5c92e_fk_auth_perm; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.auth_group_permissions
@@ -7481,7 +7137,7 @@ ALTER TABLE ONLY public.auth_group_permissions
 
 
 --
--- Name: auth_group_permissions auth_group_permissions_group_id_b120cbf9_fk_auth_group_id; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: auth_group_permissions auth_group_permissions_group_id_b120cbf9_fk_auth_group_id; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.auth_group_permissions
@@ -7489,7 +7145,7 @@ ALTER TABLE ONLY public.auth_group_permissions
 
 
 --
--- Name: auth_permission auth_permission_content_type_id_2f476e4b_fk_django_co; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: auth_permission auth_permission_content_type_id_2f476e4b_fk_django_co; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.auth_permission
@@ -7497,7 +7153,7 @@ ALTER TABLE ONLY public.auth_permission
 
 
 --
--- Name: auth_user_groups auth_user_groups_group_id_97559544_fk_auth_group_id; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: auth_user_groups auth_user_groups_group_id_97559544_fk_auth_group_id; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.auth_user_groups
@@ -7505,7 +7161,7 @@ ALTER TABLE ONLY public.auth_user_groups
 
 
 --
--- Name: auth_user_groups auth_user_groups_user_id_6a12ed8b_fk_auth_user_id; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: auth_user_groups auth_user_groups_user_id_6a12ed8b_fk_auth_user_id; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.auth_user_groups
@@ -7513,7 +7169,7 @@ ALTER TABLE ONLY public.auth_user_groups
 
 
 --
--- Name: auth_user_user_permissions auth_user_user_permi_permission_id_1fbb5f2c_fk_auth_perm; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: auth_user_user_permissions auth_user_user_permi_permission_id_1fbb5f2c_fk_auth_perm; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.auth_user_user_permissions
@@ -7521,7 +7177,7 @@ ALTER TABLE ONLY public.auth_user_user_permissions
 
 
 --
--- Name: auth_user_user_permissions auth_user_user_permissions_user_id_a95ead1b_fk_auth_user_id; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: auth_user_user_permissions auth_user_user_permissions_user_id_a95ead1b_fk_auth_user_id; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.auth_user_user_permissions
@@ -7529,7 +7185,7 @@ ALTER TABLE ONLY public.auth_user_user_permissions
 
 
 --
--- Name: blog_blogindexpage blog_blogindexpage_header_bg_image_id_66b95c8d_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: blog_blogindexpage blog_blogindexpage_header_bg_image_id_66b95c8d_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.blog_blogindexpage
@@ -7537,7 +7193,7 @@ ALTER TABLE ONLY public.blog_blogindexpage
 
 
 --
--- Name: blog_blogindexpage blog_blogindexpage_page_ptr_id_d87c3ac2_fk_wagtailcore_page_id; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: blog_blogindexpage blog_blogindexpage_page_ptr_id_d87c3ac2_fk_wagtailcore_page_id; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.blog_blogindexpage
@@ -7545,7 +7201,7 @@ ALTER TABLE ONLY public.blog_blogindexpage
 
 
 --
--- Name: blog_blogpage blog_blogpage_header_bg_image_id_fdc15bb5_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: blog_blogpage blog_blogpage_header_bg_image_id_fdc15bb5_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.blog_blogpage
@@ -7553,7 +7209,7 @@ ALTER TABLE ONLY public.blog_blogpage
 
 
 --
--- Name: blog_blogpage blog_blogpage_page_ptr_id_1d78e2b7_fk_wagtailcore_page_id; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: blog_blogpage blog_blogpage_page_ptr_id_1d78e2b7_fk_wagtailcore_page_id; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.blog_blogpage
@@ -7561,7 +7217,7 @@ ALTER TABLE ONLY public.blog_blogpage
 
 
 --
--- Name: contact_contactlocation contact_contactlocat_page_id_f122be20_fk_contact_c; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: contact_contactlocation contact_contactlocat_page_id_f122be20_fk_contact_c; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.contact_contactlocation
@@ -7569,7 +7225,7 @@ ALTER TABLE ONLY public.contact_contactlocation
 
 
 --
--- Name: contact_contactpage contact_contactpage_header_bg_image_id_e21a6b22_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: contact_contactpage contact_contactpage_header_bg_image_id_e21a6b22_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.contact_contactpage
@@ -7577,7 +7233,7 @@ ALTER TABLE ONLY public.contact_contactpage
 
 
 --
--- Name: contact_contactpage contact_contactpage_page_ptr_id_143c93c1_fk_wagtailcore_page_id; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: contact_contactpage contact_contactpage_page_ptr_id_143c93c1_fk_wagtailcore_page_id; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.contact_contactpage
@@ -7585,7 +7241,7 @@ ALTER TABLE ONLY public.contact_contactpage
 
 
 --
--- Name: django_admin_log django_admin_log_content_type_id_c4bce8eb_fk_django_co; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: django_admin_log django_admin_log_content_type_id_c4bce8eb_fk_django_co; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.django_admin_log
@@ -7593,7 +7249,7 @@ ALTER TABLE ONLY public.django_admin_log
 
 
 --
--- Name: django_admin_log django_admin_log_user_id_c564eba6_fk_auth_user_id; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: django_admin_log django_admin_log_user_id_c564eba6_fk_auth_user_id; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.django_admin_log
@@ -7601,7 +7257,7 @@ ALTER TABLE ONLY public.django_admin_log
 
 
 --
--- Name: faqs_faqitem faqs_faqitem_page_id_703c28ff_fk_faqs_faqpage_page_ptr_id; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: faqs_faqitem faqs_faqitem_page_id_703c28ff_fk_faqs_faqpage_page_ptr_id; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.faqs_faqitem
@@ -7609,7 +7265,7 @@ ALTER TABLE ONLY public.faqs_faqitem
 
 
 --
--- Name: faqs_faqpage faqs_faqpage_header_bg_image_id_1d14eed0_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: faqs_faqpage faqs_faqpage_header_bg_image_id_1d14eed0_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.faqs_faqpage
@@ -7617,7 +7273,7 @@ ALTER TABLE ONLY public.faqs_faqpage
 
 
 --
--- Name: faqs_faqpage faqs_faqpage_page_ptr_id_940f9eff_fk_wagtailcore_page_id; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: faqs_faqpage faqs_faqpage_page_ptr_id_940f9eff_fk_wagtailcore_page_id; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.faqs_faqpage
@@ -7625,7 +7281,7 @@ ALTER TABLE ONLY public.faqs_faqpage
 
 
 --
--- Name: features_featurebenefititem features_featurebene_page_id_fb4309d9_fk_features_; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: features_featurebenefititem features_featurebene_page_id_fb4309d9_fk_features_; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.features_featurebenefititem
@@ -7633,7 +7289,7 @@ ALTER TABLE ONLY public.features_featurebenefititem
 
 
 --
--- Name: features_featuredetailpage features_featuredeta_header_bg_image_id_e05e06ce_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: features_featuredetailpage features_featuredeta_header_bg_image_id_e05e06ce_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.features_featuredetailpage
@@ -7641,7 +7297,7 @@ ALTER TABLE ONLY public.features_featuredetailpage
 
 
 --
--- Name: features_featuredetailpage features_featuredeta_page_ptr_id_3c755a18_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: features_featuredetailpage features_featuredeta_page_ptr_id_3c755a18_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.features_featuredetailpage
@@ -7649,7 +7305,7 @@ ALTER TABLE ONLY public.features_featuredetailpage
 
 
 --
--- Name: features_featureflowstep features_featureflow_page_id_1f3ad957_fk_features_; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: features_featureflowstep features_featureflow_page_id_1f3ad957_fk_features_; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.features_featureflowstep
@@ -7657,7 +7313,15 @@ ALTER TABLE ONLY public.features_featureflowstep
 
 
 --
--- Name: features_featurepage features_featurepage_header_bg_image_id_e451aaac_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: features_featurepage features_featurepage_cta_image_id_bb148dab_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.features_featurepage
+    ADD CONSTRAINT features_featurepage_cta_image_id_bb148dab_fk_wagtailim FOREIGN KEY (cta_image_id) REFERENCES public.wagtailimages_image(id) DEFERRABLE INITIALLY DEFERRED;
+
+
+--
+-- Name: features_featurepage features_featurepage_header_bg_image_id_e451aaac_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.features_featurepage
@@ -7665,7 +7329,7 @@ ALTER TABLE ONLY public.features_featurepage
 
 
 --
--- Name: features_featurepage features_featurepage_page_ptr_id_bb17573d_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: features_featurepage features_featurepage_page_ptr_id_bb17573d_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.features_featurepage
@@ -7673,7 +7337,7 @@ ALTER TABLE ONLY public.features_featurepage
 
 
 --
--- Name: home_globalsettings home_globalsettings_site_favicon_id_913b4f43_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: home_globalsettings home_globalsettings_site_favicon_id_913b4f43_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.home_globalsettings
@@ -7681,7 +7345,7 @@ ALTER TABLE ONLY public.home_globalsettings
 
 
 --
--- Name: home_globalsettings home_globalsettings_site_id_1b1ee126_fk_wagtailcore_site_id; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: home_globalsettings home_globalsettings_site_id_1b1ee126_fk_wagtailcore_site_id; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.home_globalsettings
@@ -7689,7 +7353,7 @@ ALTER TABLE ONLY public.home_globalsettings
 
 
 --
--- Name: home_homebenefititem home_homebenefititem_page_id_7e060151_fk_home_home; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: home_homebenefititem home_homebenefititem_page_id_7e060151_fk_home_home; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.home_homebenefititem
@@ -7697,7 +7361,7 @@ ALTER TABLE ONLY public.home_homebenefititem
 
 
 --
--- Name: home_homefacilityitem home_homefacilityite_icon_image_id_9a1ea7e7_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: home_homefacilityitem home_homefacilityite_icon_image_id_9a1ea7e7_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.home_homefacilityitem
@@ -7705,7 +7369,7 @@ ALTER TABLE ONLY public.home_homefacilityitem
 
 
 --
--- Name: home_homefacilityitem home_homefacilityite_page_id_ecdf6965_fk_home_home; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: home_homefacilityitem home_homefacilityite_page_id_ecdf6965_fk_home_home; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.home_homefacilityitem
@@ -7713,7 +7377,7 @@ ALTER TABLE ONLY public.home_homefacilityitem
 
 
 --
--- Name: home_homefaqitem home_homefaqitem_page_id_4990205a_fk_home_homepage_page_ptr_id; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: home_homefaqitem home_homefaqitem_page_id_4990205a_fk_home_homepage_page_ptr_id; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.home_homefaqitem
@@ -7721,7 +7385,7 @@ ALTER TABLE ONLY public.home_homefaqitem
 
 
 --
--- Name: home_homefeatureitem home_homefeatureitem_icon_image_id_b535dffb_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: home_homefeatureitem home_homefeatureitem_icon_image_id_b535dffb_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.home_homefeatureitem
@@ -7729,7 +7393,7 @@ ALTER TABLE ONLY public.home_homefeatureitem
 
 
 --
--- Name: home_homefeatureitem home_homefeatureitem_page_id_b260fbaa_fk_home_home; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: home_homefeatureitem home_homefeatureitem_page_id_b260fbaa_fk_home_home; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.home_homefeatureitem
@@ -7737,7 +7401,7 @@ ALTER TABLE ONLY public.home_homefeatureitem
 
 
 --
--- Name: home_homepage home_homepage_about_image_id_0d0692dd_fk_wagtailimages_image_id; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: home_homepage home_homepage_about_image_id_0d0692dd_fk_wagtailimages_image_id; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.home_homepage
@@ -7745,7 +7409,7 @@ ALTER TABLE ONLY public.home_homepage
 
 
 --
--- Name: home_homepage home_homepage_about_item1_icon_id_8f2bfe39_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: home_homepage home_homepage_about_item1_icon_id_8f2bfe39_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.home_homepage
@@ -7753,7 +7417,7 @@ ALTER TABLE ONLY public.home_homepage
 
 
 --
--- Name: home_homepage home_homepage_about_item2_icon_id_c6b15cd9_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: home_homepage home_homepage_about_item2_icon_id_c6b15cd9_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.home_homepage
@@ -7761,7 +7425,7 @@ ALTER TABLE ONLY public.home_homepage
 
 
 --
--- Name: home_homepage home_homepage_benefits_image_1_id_555d5ab9_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: home_homepage home_homepage_benefits_image_1_id_555d5ab9_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.home_homepage
@@ -7769,7 +7433,7 @@ ALTER TABLE ONLY public.home_homepage
 
 
 --
--- Name: home_homepage home_homepage_benefits_image_2_id_1f631ac0_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: home_homepage home_homepage_benefits_image_2_id_1f631ac0_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.home_homepage
@@ -7777,7 +7441,7 @@ ALTER TABLE ONLY public.home_homepage
 
 
 --
--- Name: home_homepage home_homepage_faq_image_id_56e5f2c9_fk_wagtailimages_image_id; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: home_homepage home_homepage_faq_image_id_56e5f2c9_fk_wagtailimages_image_id; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.home_homepage
@@ -7785,7 +7449,7 @@ ALTER TABLE ONLY public.home_homepage
 
 
 --
--- Name: home_homepage home_homepage_features_image_id_9b67ceaf_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: home_homepage home_homepage_features_image_id_9b67ceaf_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.home_homepage
@@ -7793,7 +7457,7 @@ ALTER TABLE ONLY public.home_homepage
 
 
 --
--- Name: home_homepage home_homepage_hero_bg_image_id_b6502c14_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: home_homepage home_homepage_hero_bg_image_id_b6502c14_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.home_homepage
@@ -7801,7 +7465,7 @@ ALTER TABLE ONLY public.home_homepage
 
 
 --
--- Name: home_homepage home_homepage_hero_image_1_id_fbd8c469_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: home_homepage home_homepage_hero_image_1_id_fbd8c469_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.home_homepage
@@ -7809,7 +7473,7 @@ ALTER TABLE ONLY public.home_homepage
 
 
 --
--- Name: home_homepage home_homepage_hero_image_2_id_af43be0d_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: home_homepage home_homepage_hero_image_2_id_af43be0d_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.home_homepage
@@ -7817,7 +7481,7 @@ ALTER TABLE ONLY public.home_homepage
 
 
 --
--- Name: home_homepage home_homepage_hero_image_3_id_8f1bb091_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: home_homepage home_homepage_hero_image_3_id_8f1bb091_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.home_homepage
@@ -7825,7 +7489,7 @@ ALTER TABLE ONLY public.home_homepage
 
 
 --
--- Name: home_homepage home_homepage_hero_image_4_id_b787aa37_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: home_homepage home_homepage_hero_image_4_id_b787aa37_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.home_homepage
@@ -7833,7 +7497,7 @@ ALTER TABLE ONLY public.home_homepage
 
 
 --
--- Name: home_homepage home_homepage_page_ptr_id_e5b77cf7_fk_wagtailcore_page_id; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: home_homepage home_homepage_page_ptr_id_e5b77cf7_fk_wagtailcore_page_id; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.home_homepage
@@ -7841,7 +7505,7 @@ ALTER TABLE ONLY public.home_homepage
 
 
 --
--- Name: home_homepage home_homepage_video_bg_image_id_bd30c52d_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: home_homepage home_homepage_video_bg_image_id_bd30c52d_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.home_homepage
@@ -7849,7 +7513,7 @@ ALTER TABLE ONLY public.home_homepage
 
 
 --
--- Name: home_hometestimonialitem home_hometestimonial_author_image_id_a2105d2c_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: home_hometestimonialitem home_hometestimonial_author_image_id_a2105d2c_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.home_hometestimonialitem
@@ -7857,7 +7521,7 @@ ALTER TABLE ONLY public.home_hometestimonialitem
 
 
 --
--- Name: home_hometestimonialitem home_hometestimonial_page_id_d5286953_fk_home_home; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: home_hometestimonialitem home_hometestimonial_page_id_d5286953_fk_home_home; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.home_hometestimonialitem
@@ -7865,7 +7529,7 @@ ALTER TABLE ONLY public.home_hometestimonialitem
 
 
 --
--- Name: home_homeworkfacilityitem home_homeworkfacilit_icon_image_id_96901f48_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: home_homeworkfacilityitem home_homeworkfacilit_icon_image_id_96901f48_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.home_homeworkfacilityitem
@@ -7873,7 +7537,7 @@ ALTER TABLE ONLY public.home_homeworkfacilityitem
 
 
 --
--- Name: home_homeworkfacilityitem home_homeworkfacilit_page_id_d1e8cb74_fk_home_home; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: home_homeworkfacilityitem home_homeworkfacilit_page_id_d1e8cb74_fk_home_home; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.home_homeworkfacilityitem
@@ -7881,7 +7545,7 @@ ALTER TABLE ONLY public.home_homeworkfacilityitem
 
 
 --
--- Name: partner_partneritem partner_partneritem_page_id_9b90cde4_fk_partner_p; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: partner_partneritem partner_partneritem_page_id_9b90cde4_fk_partner_p; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.partner_partneritem
@@ -7889,7 +7553,7 @@ ALTER TABLE ONLY public.partner_partneritem
 
 
 --
--- Name: partner_partnerpage partner_partnerpage_page_ptr_id_2a1749de_fk_wagtailcore_page_id; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: partner_partnerpage partner_partnerpage_page_ptr_id_2a1749de_fk_wagtailcore_page_id; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.partner_partnerpage
@@ -7897,7 +7561,7 @@ ALTER TABLE ONLY public.partner_partnerpage
 
 
 --
--- Name: taggit_taggeditem taggit_taggeditem_content_type_id_9957a03c_fk_django_co; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: taggit_taggeditem taggit_taggeditem_content_type_id_9957a03c_fk_django_co; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.taggit_taggeditem
@@ -7905,7 +7569,7 @@ ALTER TABLE ONLY public.taggit_taggeditem
 
 
 --
--- Name: taggit_taggeditem taggit_taggeditem_tag_id_f4f5b767_fk_taggit_tag_id; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: taggit_taggeditem taggit_taggeditem_tag_id_f4f5b767_fk_taggit_tag_id; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.taggit_taggeditem
@@ -7913,7 +7577,7 @@ ALTER TABLE ONLY public.taggit_taggeditem
 
 
 --
--- Name: wagtailadmin_editingsession wagtailadmin_editing_content_type_id_4df7730e_fk_django_co; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailadmin_editingsession wagtailadmin_editing_content_type_id_4df7730e_fk_django_co; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailadmin_editingsession
@@ -7921,7 +7585,7 @@ ALTER TABLE ONLY public.wagtailadmin_editingsession
 
 
 --
--- Name: wagtailadmin_editingsession wagtailadmin_editingsession_user_id_6e1a9b70_fk_auth_user_id; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailadmin_editingsession wagtailadmin_editingsession_user_id_6e1a9b70_fk_auth_user_id; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailadmin_editingsession
@@ -7929,7 +7593,7 @@ ALTER TABLE ONLY public.wagtailadmin_editingsession
 
 
 --
--- Name: wagtailadmin_formstate wagtailadmin_formsta_content_type_id_e32438b3_fk_django_co; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailadmin_formstate wagtailadmin_formsta_content_type_id_e32438b3_fk_django_co; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailadmin_formstate
@@ -7937,7 +7601,7 @@ ALTER TABLE ONLY public.wagtailadmin_formstate
 
 
 --
--- Name: wagtailadmin_formstate wagtailadmin_formstate_user_id_b910adc2_fk_auth_user_id; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailadmin_formstate wagtailadmin_formstate_user_id_b910adc2_fk_auth_user_id; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailadmin_formstate
@@ -7945,7 +7609,7 @@ ALTER TABLE ONLY public.wagtailadmin_formstate
 
 
 --
--- Name: wagtailcore_collectionviewrestriction wagtailcore_collecti_collection_id_761908ec_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_collectionviewrestriction wagtailcore_collecti_collection_id_761908ec_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_collectionviewrestriction
@@ -7953,7 +7617,7 @@ ALTER TABLE ONLY public.wagtailcore_collectionviewrestriction
 
 
 --
--- Name: wagtailcore_collectionviewrestriction_groups wagtailcore_collecti_collectionviewrestri_47320efd_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_collectionviewrestriction_groups wagtailcore_collecti_collectionviewrestri_47320efd_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_collectionviewrestriction_groups
@@ -7961,7 +7625,7 @@ ALTER TABLE ONLY public.wagtailcore_collectionviewrestriction_groups
 
 
 --
--- Name: wagtailcore_collectionviewrestriction_groups wagtailcore_collecti_group_id_1823f2a3_fk_auth_grou; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_collectionviewrestriction_groups wagtailcore_collecti_group_id_1823f2a3_fk_auth_grou; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_collectionviewrestriction_groups
@@ -7969,7 +7633,7 @@ ALTER TABLE ONLY public.wagtailcore_collectionviewrestriction_groups
 
 
 --
--- Name: wagtailcore_comment wagtailcore_comment_page_id_108444b5_fk_wagtailcore_page_id; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_comment wagtailcore_comment_page_id_108444b5_fk_wagtailcore_page_id; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_comment
@@ -7977,7 +7641,7 @@ ALTER TABLE ONLY public.wagtailcore_comment
 
 
 --
--- Name: wagtailcore_comment wagtailcore_comment_resolved_by_id_a282aa0e_fk_auth_user_id; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_comment wagtailcore_comment_resolved_by_id_a282aa0e_fk_auth_user_id; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_comment
@@ -7985,7 +7649,7 @@ ALTER TABLE ONLY public.wagtailcore_comment
 
 
 --
--- Name: wagtailcore_comment wagtailcore_comment_revision_created_id_1d058279_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_comment wagtailcore_comment_revision_created_id_1d058279_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_comment
@@ -7993,7 +7657,7 @@ ALTER TABLE ONLY public.wagtailcore_comment
 
 
 --
--- Name: wagtailcore_comment wagtailcore_comment_user_id_0c577ca6_fk_auth_user_id; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_comment wagtailcore_comment_user_id_0c577ca6_fk_auth_user_id; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_comment
@@ -8001,7 +7665,7 @@ ALTER TABLE ONLY public.wagtailcore_comment
 
 
 --
--- Name: wagtailcore_commentreply wagtailcore_commentr_comment_id_afc7e027_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_commentreply wagtailcore_commentr_comment_id_afc7e027_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_commentreply
@@ -8009,7 +7673,7 @@ ALTER TABLE ONLY public.wagtailcore_commentreply
 
 
 --
--- Name: wagtailcore_commentreply wagtailcore_commentreply_user_id_d0b3b9c3_fk_auth_user_id; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_commentreply wagtailcore_commentreply_user_id_d0b3b9c3_fk_auth_user_id; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_commentreply
@@ -8017,7 +7681,7 @@ ALTER TABLE ONLY public.wagtailcore_commentreply
 
 
 --
--- Name: wagtailcore_groupapprovaltask_groups wagtailcore_groupapp_group_id_2e64b61f_fk_auth_grou; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_groupapprovaltask_groups wagtailcore_groupapp_group_id_2e64b61f_fk_auth_grou; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_groupapprovaltask_groups
@@ -8025,7 +7689,7 @@ ALTER TABLE ONLY public.wagtailcore_groupapprovaltask_groups
 
 
 --
--- Name: wagtailcore_groupapprovaltask_groups wagtailcore_groupapp_groupapprovaltask_id_9a9255ea_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_groupapprovaltask_groups wagtailcore_groupapp_groupapprovaltask_id_9a9255ea_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_groupapprovaltask_groups
@@ -8033,7 +7697,7 @@ ALTER TABLE ONLY public.wagtailcore_groupapprovaltask_groups
 
 
 --
--- Name: wagtailcore_groupapprovaltask wagtailcore_groupapp_task_ptr_id_cfe58781_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_groupapprovaltask wagtailcore_groupapp_task_ptr_id_cfe58781_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_groupapprovaltask
@@ -8041,7 +7705,7 @@ ALTER TABLE ONLY public.wagtailcore_groupapprovaltask
 
 
 --
--- Name: wagtailcore_groupcollectionpermission wagtailcore_groupcol_collection_id_5423575a_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_groupcollectionpermission wagtailcore_groupcol_collection_id_5423575a_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_groupcollectionpermission
@@ -8049,7 +7713,7 @@ ALTER TABLE ONLY public.wagtailcore_groupcollectionpermission
 
 
 --
--- Name: wagtailcore_groupcollectionpermission wagtailcore_groupcol_group_id_05d61460_fk_auth_grou; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_groupcollectionpermission wagtailcore_groupcol_group_id_05d61460_fk_auth_grou; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_groupcollectionpermission
@@ -8057,7 +7721,7 @@ ALTER TABLE ONLY public.wagtailcore_groupcollectionpermission
 
 
 --
--- Name: wagtailcore_groupcollectionpermission wagtailcore_groupcol_permission_id_1b626275_fk_auth_perm; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_groupcollectionpermission wagtailcore_groupcol_permission_id_1b626275_fk_auth_perm; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_groupcollectionpermission
@@ -8065,7 +7729,7 @@ ALTER TABLE ONLY public.wagtailcore_groupcollectionpermission
 
 
 --
--- Name: wagtailcore_grouppagepermission wagtailcore_grouppag_group_id_fc07e671_fk_auth_grou; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_grouppagepermission wagtailcore_grouppag_group_id_fc07e671_fk_auth_grou; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_grouppagepermission
@@ -8073,7 +7737,7 @@ ALTER TABLE ONLY public.wagtailcore_grouppagepermission
 
 
 --
--- Name: wagtailcore_grouppagepermission wagtailcore_grouppag_page_id_710b114a_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_grouppagepermission wagtailcore_grouppag_page_id_710b114a_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_grouppagepermission
@@ -8081,7 +7745,7 @@ ALTER TABLE ONLY public.wagtailcore_grouppagepermission
 
 
 --
--- Name: wagtailcore_grouppagepermission wagtailcore_grouppag_permission_id_05acb22e_fk_auth_perm; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_grouppagepermission wagtailcore_grouppag_permission_id_05acb22e_fk_auth_perm; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_grouppagepermission
@@ -8089,7 +7753,7 @@ ALTER TABLE ONLY public.wagtailcore_grouppagepermission
 
 
 --
--- Name: wagtailcore_groupsitepermission wagtailcore_groupsit_group_id_e5cdbee4_fk_auth_grou; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_groupsitepermission wagtailcore_groupsit_group_id_e5cdbee4_fk_auth_grou; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_groupsitepermission
@@ -8097,7 +7761,7 @@ ALTER TABLE ONLY public.wagtailcore_groupsitepermission
 
 
 --
--- Name: wagtailcore_groupsitepermission wagtailcore_groupsit_permission_id_459b1f38_fk_auth_perm; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_groupsitepermission wagtailcore_groupsit_permission_id_459b1f38_fk_auth_perm; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_groupsitepermission
@@ -8105,7 +7769,7 @@ ALTER TABLE ONLY public.wagtailcore_groupsitepermission
 
 
 --
--- Name: wagtailcore_groupsitepermission wagtailcore_groupsit_site_id_245de488_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_groupsitepermission wagtailcore_groupsit_site_id_245de488_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_groupsitepermission
@@ -8113,7 +7777,7 @@ ALTER TABLE ONLY public.wagtailcore_groupsitepermission
 
 
 --
--- Name: wagtailcore_modellogentry wagtailcore_modellog_content_type_id_68849e77_fk_django_co; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_modellogentry wagtailcore_modellog_content_type_id_68849e77_fk_django_co; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_modellogentry
@@ -8121,7 +7785,7 @@ ALTER TABLE ONLY public.wagtailcore_modellogentry
 
 
 --
--- Name: wagtailcore_page wagtailcore_page_alias_of_id_12945502_fk_wagtailcore_page_id; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_page wagtailcore_page_alias_of_id_12945502_fk_wagtailcore_page_id; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_page
@@ -8129,7 +7793,7 @@ ALTER TABLE ONLY public.wagtailcore_page
 
 
 --
--- Name: wagtailcore_page wagtailcore_page_content_type_id_c28424df_fk_django_co; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_page wagtailcore_page_content_type_id_c28424df_fk_django_co; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_page
@@ -8137,7 +7801,7 @@ ALTER TABLE ONLY public.wagtailcore_page
 
 
 --
--- Name: wagtailcore_page wagtailcore_page_latest_revision_id_e60fef51_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_page wagtailcore_page_latest_revision_id_e60fef51_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_page
@@ -8145,7 +7809,7 @@ ALTER TABLE ONLY public.wagtailcore_page
 
 
 --
--- Name: wagtailcore_page wagtailcore_page_live_revision_id_930bd822_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_page wagtailcore_page_live_revision_id_930bd822_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_page
@@ -8153,7 +7817,7 @@ ALTER TABLE ONLY public.wagtailcore_page
 
 
 --
--- Name: wagtailcore_page wagtailcore_page_locale_id_3c7e30a6_fk_wagtailcore_locale_id; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_page wagtailcore_page_locale_id_3c7e30a6_fk_wagtailcore_locale_id; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_page
@@ -8161,7 +7825,7 @@ ALTER TABLE ONLY public.wagtailcore_page
 
 
 --
--- Name: wagtailcore_page wagtailcore_page_locked_by_id_bcb86245_fk_auth_user_id; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_page wagtailcore_page_locked_by_id_bcb86245_fk_auth_user_id; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_page
@@ -8169,7 +7833,7 @@ ALTER TABLE ONLY public.wagtailcore_page
 
 
 --
--- Name: wagtailcore_page wagtailcore_page_owner_id_fbf7c332_fk_auth_user_id; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_page wagtailcore_page_owner_id_fbf7c332_fk_auth_user_id; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_page
@@ -8177,7 +7841,7 @@ ALTER TABLE ONLY public.wagtailcore_page
 
 
 --
--- Name: wagtailcore_pagelogentry wagtailcore_pageloge_content_type_id_74e7708a_fk_django_co; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_pagelogentry wagtailcore_pageloge_content_type_id_74e7708a_fk_django_co; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_pagelogentry
@@ -8185,7 +7849,7 @@ ALTER TABLE ONLY public.wagtailcore_pagelogentry
 
 
 --
--- Name: wagtailcore_revision wagtailcore_pagerevision_user_id_2409d2f4_fk_auth_user_id; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_revision wagtailcore_pagerevision_user_id_2409d2f4_fk_auth_user_id; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_revision
@@ -8193,7 +7857,7 @@ ALTER TABLE ONLY public.wagtailcore_revision
 
 
 --
--- Name: wagtailcore_pagesubscription wagtailcore_pagesubs_page_id_a085e7a6_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_pagesubscription wagtailcore_pagesubs_page_id_a085e7a6_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_pagesubscription
@@ -8201,7 +7865,7 @@ ALTER TABLE ONLY public.wagtailcore_pagesubscription
 
 
 --
--- Name: wagtailcore_pagesubscription wagtailcore_pagesubscription_user_id_89d7def9_fk_auth_user_id; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_pagesubscription wagtailcore_pagesubscription_user_id_89d7def9_fk_auth_user_id; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_pagesubscription
@@ -8209,7 +7873,7 @@ ALTER TABLE ONLY public.wagtailcore_pagesubscription
 
 
 --
--- Name: wagtailcore_pageviewrestriction_groups wagtailcore_pageview_group_id_6460f223_fk_auth_grou; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_pageviewrestriction_groups wagtailcore_pageview_group_id_6460f223_fk_auth_grou; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_pageviewrestriction_groups
@@ -8217,7 +7881,7 @@ ALTER TABLE ONLY public.wagtailcore_pageviewrestriction_groups
 
 
 --
--- Name: wagtailcore_pageviewrestriction wagtailcore_pageview_page_id_15a8bea6_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_pageviewrestriction wagtailcore_pageview_page_id_15a8bea6_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_pageviewrestriction
@@ -8225,7 +7889,7 @@ ALTER TABLE ONLY public.wagtailcore_pageviewrestriction
 
 
 --
--- Name: wagtailcore_pageviewrestriction_groups wagtailcore_pageview_pageviewrestriction__f147a99a_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_pageviewrestriction_groups wagtailcore_pageview_pageviewrestriction__f147a99a_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_pageviewrestriction_groups
@@ -8233,7 +7897,7 @@ ALTER TABLE ONLY public.wagtailcore_pageviewrestriction_groups
 
 
 --
--- Name: wagtailcore_referenceindex wagtailcore_referenc_base_content_type_id_313cf40f_fk_django_co; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_referenceindex wagtailcore_referenc_base_content_type_id_313cf40f_fk_django_co; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_referenceindex
@@ -8241,7 +7905,7 @@ ALTER TABLE ONLY public.wagtailcore_referenceindex
 
 
 --
--- Name: wagtailcore_referenceindex wagtailcore_referenc_content_type_id_766e0336_fk_django_co; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_referenceindex wagtailcore_referenc_content_type_id_766e0336_fk_django_co; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_referenceindex
@@ -8249,7 +7913,7 @@ ALTER TABLE ONLY public.wagtailcore_referenceindex
 
 
 --
--- Name: wagtailcore_referenceindex wagtailcore_referenc_to_content_type_id_93690bbd_fk_django_co; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_referenceindex wagtailcore_referenc_to_content_type_id_93690bbd_fk_django_co; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_referenceindex
@@ -8257,7 +7921,7 @@ ALTER TABLE ONLY public.wagtailcore_referenceindex
 
 
 --
--- Name: wagtailcore_revision wagtailcore_revision_base_content_type_id_5b4ef7bd_fk_django_co; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_revision wagtailcore_revision_base_content_type_id_5b4ef7bd_fk_django_co; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_revision
@@ -8265,7 +7929,7 @@ ALTER TABLE ONLY public.wagtailcore_revision
 
 
 --
--- Name: wagtailcore_revision wagtailcore_revision_content_type_id_c8cb69c0_fk_django_co; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_revision wagtailcore_revision_content_type_id_c8cb69c0_fk_django_co; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_revision
@@ -8273,7 +7937,7 @@ ALTER TABLE ONLY public.wagtailcore_revision
 
 
 --
--- Name: wagtailcore_site wagtailcore_site_root_page_id_e02fb95c_fk_wagtailcore_page_id; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_site wagtailcore_site_root_page_id_e02fb95c_fk_wagtailcore_page_id; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_site
@@ -8281,7 +7945,7 @@ ALTER TABLE ONLY public.wagtailcore_site
 
 
 --
--- Name: wagtailcore_task wagtailcore_task_content_type_id_249ab8ba_fk_django_co; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_task wagtailcore_task_content_type_id_249ab8ba_fk_django_co; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_task
@@ -8289,7 +7953,7 @@ ALTER TABLE ONLY public.wagtailcore_task
 
 
 --
--- Name: wagtailcore_taskstate wagtailcore_taskstat_content_type_id_0a758fdc_fk_django_co; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_taskstate wagtailcore_taskstat_content_type_id_0a758fdc_fk_django_co; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_taskstate
@@ -8297,7 +7961,7 @@ ALTER TABLE ONLY public.wagtailcore_taskstate
 
 
 --
--- Name: wagtailcore_taskstate wagtailcore_taskstat_revision_id_df25a499_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_taskstate wagtailcore_taskstat_revision_id_df25a499_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_taskstate
@@ -8305,7 +7969,7 @@ ALTER TABLE ONLY public.wagtailcore_taskstate
 
 
 --
--- Name: wagtailcore_taskstate wagtailcore_taskstat_workflow_state_id_9239a775_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_taskstate wagtailcore_taskstat_workflow_state_id_9239a775_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_taskstate
@@ -8313,7 +7977,7 @@ ALTER TABLE ONLY public.wagtailcore_taskstate
 
 
 --
--- Name: wagtailcore_taskstate wagtailcore_taskstate_finished_by_id_13f98229_fk_auth_user_id; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_taskstate wagtailcore_taskstate_finished_by_id_13f98229_fk_auth_user_id; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_taskstate
@@ -8321,7 +7985,7 @@ ALTER TABLE ONLY public.wagtailcore_taskstate
 
 
 --
--- Name: wagtailcore_taskstate wagtailcore_taskstate_task_id_c3677c34_fk_wagtailcore_task_id; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_taskstate wagtailcore_taskstate_task_id_c3677c34_fk_wagtailcore_task_id; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_taskstate
@@ -8329,7 +7993,7 @@ ALTER TABLE ONLY public.wagtailcore_taskstate
 
 
 --
--- Name: wagtailcore_uploadedfile wagtailcore_uploaded_for_content_type_id_b0fc87b2_fk_django_co; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_uploadedfile wagtailcore_uploaded_for_content_type_id_b0fc87b2_fk_django_co; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_uploadedfile
@@ -8337,7 +8001,7 @@ ALTER TABLE ONLY public.wagtailcore_uploadedfile
 
 
 --
--- Name: wagtailcore_uploadedfile wagtailcore_uploaded_uploaded_by_user_id_c7580fe8_fk_auth_user; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_uploadedfile wagtailcore_uploaded_uploaded_by_user_id_c7580fe8_fk_auth_user; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_uploadedfile
@@ -8345,7 +8009,7 @@ ALTER TABLE ONLY public.wagtailcore_uploadedfile
 
 
 --
--- Name: wagtailcore_workflowstate wagtailcore_workflow_base_content_type_id_a30dc576_fk_django_co; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_workflowstate wagtailcore_workflow_base_content_type_id_a30dc576_fk_django_co; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_workflowstate
@@ -8353,7 +8017,7 @@ ALTER TABLE ONLY public.wagtailcore_workflowstate
 
 
 --
--- Name: wagtailcore_workflowstate wagtailcore_workflow_content_type_id_2bb78ce1_fk_django_co; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_workflowstate wagtailcore_workflow_content_type_id_2bb78ce1_fk_django_co; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_workflowstate
@@ -8361,7 +8025,7 @@ ALTER TABLE ONLY public.wagtailcore_workflowstate
 
 
 --
--- Name: wagtailcore_workflowcontenttype wagtailcore_workflow_content_type_id_b261bb37_fk_django_co; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_workflowcontenttype wagtailcore_workflow_content_type_id_b261bb37_fk_django_co; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_workflowcontenttype
@@ -8369,7 +8033,7 @@ ALTER TABLE ONLY public.wagtailcore_workflowcontenttype
 
 
 --
--- Name: wagtailcore_workflowstate wagtailcore_workflow_current_task_state_i_3a1a0632_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_workflowstate wagtailcore_workflow_current_task_state_i_3a1a0632_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_workflowstate
@@ -8377,7 +8041,7 @@ ALTER TABLE ONLY public.wagtailcore_workflowstate
 
 
 --
--- Name: wagtailcore_workflowpage wagtailcore_workflow_page_id_81e7bab6_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_workflowpage wagtailcore_workflow_page_id_81e7bab6_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_workflowpage
@@ -8385,7 +8049,7 @@ ALTER TABLE ONLY public.wagtailcore_workflowpage
 
 
 --
--- Name: wagtailcore_workflowstate wagtailcore_workflow_requested_by_id_4090bca3_fk_auth_user; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_workflowstate wagtailcore_workflow_requested_by_id_4090bca3_fk_auth_user; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_workflowstate
@@ -8393,7 +8057,7 @@ ALTER TABLE ONLY public.wagtailcore_workflowstate
 
 
 --
--- Name: wagtailcore_workflowtask wagtailcore_workflow_task_id_ce7716fe_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_workflowtask wagtailcore_workflow_task_id_ce7716fe_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_workflowtask
@@ -8401,7 +8065,7 @@ ALTER TABLE ONLY public.wagtailcore_workflowtask
 
 
 --
--- Name: wagtailcore_workflowstate wagtailcore_workflow_workflow_id_1f18378f_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_workflowstate wagtailcore_workflow_workflow_id_1f18378f_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_workflowstate
@@ -8409,7 +8073,7 @@ ALTER TABLE ONLY public.wagtailcore_workflowstate
 
 
 --
--- Name: wagtailcore_workflowpage wagtailcore_workflow_workflow_id_56f56ff6_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_workflowpage wagtailcore_workflow_workflow_id_56f56ff6_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_workflowpage
@@ -8417,7 +8081,7 @@ ALTER TABLE ONLY public.wagtailcore_workflowpage
 
 
 --
--- Name: wagtailcore_workflowcontenttype wagtailcore_workflow_workflow_id_9aad7cd2_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_workflowcontenttype wagtailcore_workflow_workflow_id_9aad7cd2_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_workflowcontenttype
@@ -8425,7 +8089,7 @@ ALTER TABLE ONLY public.wagtailcore_workflowcontenttype
 
 
 --
--- Name: wagtailcore_workflowtask wagtailcore_workflow_workflow_id_b9717175_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailcore_workflowtask wagtailcore_workflow_workflow_id_b9717175_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailcore_workflowtask
@@ -8433,7 +8097,7 @@ ALTER TABLE ONLY public.wagtailcore_workflowtask
 
 
 --
--- Name: wagtaildocs_document wagtaildocs_document_collection_id_23881625_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtaildocs_document wagtaildocs_document_collection_id_23881625_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtaildocs_document
@@ -8441,7 +8105,7 @@ ALTER TABLE ONLY public.wagtaildocs_document
 
 
 --
--- Name: wagtaildocs_document wagtaildocs_document_uploaded_by_user_id_17258b41_fk_auth_user; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtaildocs_document wagtaildocs_document_uploaded_by_user_id_17258b41_fk_auth_user; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtaildocs_document
@@ -8449,7 +8113,7 @@ ALTER TABLE ONLY public.wagtaildocs_document
 
 
 --
--- Name: wagtailforms_formsubmission wagtailforms_formsub_page_id_e48e93e7_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailforms_formsubmission wagtailforms_formsub_page_id_e48e93e7_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailforms_formsubmission
@@ -8457,7 +8121,7 @@ ALTER TABLE ONLY public.wagtailforms_formsubmission
 
 
 --
--- Name: wagtailimages_image wagtailimages_image_collection_id_c2f8af7e_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailimages_image wagtailimages_image_collection_id_c2f8af7e_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailimages_image
@@ -8465,7 +8129,7 @@ ALTER TABLE ONLY public.wagtailimages_image
 
 
 --
--- Name: wagtailimages_image wagtailimages_image_uploaded_by_user_id_5d73dc75_fk_auth_user; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailimages_image wagtailimages_image_uploaded_by_user_id_5d73dc75_fk_auth_user; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailimages_image
@@ -8473,7 +8137,7 @@ ALTER TABLE ONLY public.wagtailimages_image
 
 
 --
--- Name: wagtailimages_rendition wagtailimages_rendit_image_id_3e1fd774_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailimages_rendition wagtailimages_rendit_image_id_3e1fd774_fk_wagtailim; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailimages_rendition
@@ -8481,7 +8145,7 @@ ALTER TABLE ONLY public.wagtailimages_rendition
 
 
 --
--- Name: wagtailredirects_redirect wagtailredirects_red_redirect_page_id_b5728a8f_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailredirects_redirect wagtailredirects_red_redirect_page_id_b5728a8f_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailredirects_redirect
@@ -8489,7 +8153,7 @@ ALTER TABLE ONLY public.wagtailredirects_redirect
 
 
 --
--- Name: wagtailredirects_redirect wagtailredirects_red_site_id_780a0e1e_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailredirects_redirect wagtailredirects_red_site_id_780a0e1e_fk_wagtailco; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailredirects_redirect
@@ -8497,7 +8161,7 @@ ALTER TABLE ONLY public.wagtailredirects_redirect
 
 
 --
--- Name: wagtailsearch_indexentry wagtailsearch_indexe_content_type_id_62ed694f_fk_django_co; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailsearch_indexentry wagtailsearch_indexe_content_type_id_62ed694f_fk_django_co; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailsearch_indexentry
@@ -8505,7 +8169,7 @@ ALTER TABLE ONLY public.wagtailsearch_indexentry
 
 
 --
--- Name: wagtailusers_userprofile wagtailusers_userprofile_user_id_59c92331_fk_auth_user_id; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: wagtailusers_userprofile wagtailusers_userprofile_user_id_59c92331_fk_auth_user_id; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.wagtailusers_userprofile
@@ -8516,5 +8180,5 @@ ALTER TABLE ONLY public.wagtailusers_userprofile
 -- PostgreSQL database dump complete
 --
 
-\unrestrict BbFGRrfgbaWxDsQUclhHjrVGbKEhV5Q81A8aUNCmhT2AdR0dmQkQi4aahT2eLro
+\unrestrict jc9crDS2eL0jpLwFZPinyUClfhEN6xUhyUu5pWGZfIiflUSXEBuqBhM0j3twOOn
 

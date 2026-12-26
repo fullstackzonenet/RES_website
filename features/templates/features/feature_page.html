@@ -209,7 +209,14 @@
         <div class="row align-items-center">
             <div class="col-lg-6 order-lg-1 order-md-2 order-2">
                 <div class="cta-box-image">
-                    <img alt="Contact Resident E-Services" src="{% static 'images/generated/features-cta.jpg' %}" style="border-radius: 16px; width: 100%; object-fit: cover;"/>
+                    <figure class="image-anime reveal" style="border-radius: 16px; overflow: hidden; margin: 0;">
+                        {% if page.cta_image %}
+                            {% image page.cta_image fill-800x560 as f_cta_img %}
+                            <img alt="Contact Resident E-Services" src="{{ f_cta_img.url }}" style="border-radius: 16px; width: 100%; object-fit: cover; display: block;"/>
+                        {% else %}
+                            <img alt="Contact Resident E-Services" src="{% static 'images/generated/features-cta.jpg' %}" style="border-radius: 16px; width: 100%; object-fit: cover; display: block;"/>
+                        {% endif %}
+                    </figure>
                 </div>
             </div>
             <div class="col-lg-6 order-lg-2 order-md-1 order-1">
