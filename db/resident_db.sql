@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict WavEisgDckU69SMgq30bSvgxXCF86PhpOjrEJm13JjImbhftW1EjXdoTypndfo1
+\restrict 1wcOjx08PHSdTTwZ75QJbizMRFu1uKdr9CWY5GwdS7O5N1ysJs3hY6sQurK5Iha
 
 -- Dumped from database version 18.7 (Ubuntu 18.7-0ubuntu0.26.04.1)
 -- Dumped by pg_dump version 18.7 (Ubuntu 18.7-0ubuntu0.26.04.1)
@@ -3235,7 +3235,7 @@ COPY public.faqs_faqitem (id, sort_order, category, category_slug, question, ans
 --
 
 COPY public.faqs_faqpage (page_ptr_id, sidebar_address, sidebar_phone, sidebar_email, faq_description, faq_title, header_bg_image_id) FROM stdin;
-62	Pakistan, UAE & US		info@residenteservices.com	Find answers to common questions about Resident eServices, features, and pricing.	Frequently Asked Questions	5
+62	Pakistan, US & UAE		info@residenteservices.com	Find answers to common questions about Resident eServices, features, and pricing.	Frequently Asked Questions	5
 \.
 
 
@@ -4872,7 +4872,7 @@ SELECT pg_catalog.setval('public.wagtailredirects_redirect_id_seq', 1, false);
 -- Name: wagtailsearch_indexentry_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.wagtailsearch_indexentry_id_seq', 360, true);
+SELECT pg_catalog.setval('public.wagtailsearch_indexentry_id_seq', 361, true);
 
 
 --
@@ -8182,5 +8182,5 @@ ALTER TABLE ONLY public.wagtailusers_userprofile
 -- PostgreSQL database dump complete
 --
 
-\unrestrict WavEisgDckU69SMgq30bSvgxXCF86PhpOjrEJm13JjImbhftW1EjXdoTypndfo1
+\unrestrict 1wcOjx08PHSdTTwZ75QJbizMRFu1uKdr9CWY5GwdS7O5N1ysJs3hY6sQurK5Iha
 
